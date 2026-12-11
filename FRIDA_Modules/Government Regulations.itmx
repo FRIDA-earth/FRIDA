@@ -7,7 +7,7 @@
 		<name>Government Regulations</name>
 		<uuid>309c5090-8988-4575-b19f-edb0ca37529d</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="4.5" isee:build_number="4098" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
 		<status verified="false"/>
@@ -53,7 +53,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<isee:default_format scale_by="1"/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -2355,14 +2355,13 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 		<views>
 			<style>
 				<isee:loop_indicator text_align="left"/>
-				<slider color="#66CC66"/>
 				<isee:date_time_input background="white" font_size="10pt"/>
 				<isee:dropdown_input background="white"/>
 				<isee:data_manager_widget background="white" font_size="10pt"/>
 				<isee:chat_bot_widget background="white" font_size="10pt"/>
 				<gauge num_minor_ticks="11"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="5" isee:page_rows="7" isee:scroll_x="1842.5" isee:scroll_y="1000" zoom="40" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="6" isee:page_rows="9" isee:scroll_x="2091" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style>
 					<graph>
 						<isee:series_styles>
@@ -3537,8 +3536,8 @@ ELSE 1</eqn>
 					</isee:series_styles>
 				</graph>
 			</style>
-			<aux font_weight="bold" x="306" y="123" name="input"/>
-			<aux x="310" y="229" name="output"/>
+			<aux font_weight="bold" font_size="9pt" x="306" y="123" name="input"/>
+			<aux font_size="9pt" x="310" y="229" name="output"/>
 			<connector uid="1" angle="259.046">
 				<from>input</from>
 				<to>output</to>
@@ -3625,13 +3624,13 @@ RAMP((second_level -first_level)/time_to_implement_second_level, start_year_firs
 					</isee:series_styles>
 				</graph>
 			</style>
-			<aux x="485.651" y="284.67" name="Output"/>
-			<aux font_weight="bold" x="298.833" y="212.5" name="start\nyear first level"/>
-			<aux font_weight="bold" x="298.833" y="311.5" name="time to implement first level"/>
-			<aux font_weight="bold" x="298.833" y="396.5" name="first level"/>
-			<aux font_weight="bold" x="670.83" y="214.5" name="time to\nstart second level"/>
-			<aux font_weight="bold" x="670.83" y="313.5" name="time to implement second level"/>
-			<aux font_weight="bold" x="670.83" y="398.5" name="second level"/>
+			<aux font_size="9pt" x="485.651" y="284.67" name="Output"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="212.5" name="start\nyear first level"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="311.5" name="time to implement first level"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="396.5" name="first level"/>
+			<aux font_weight="bold" font_size="9pt" x="670.83" y="214.5" name="time to\nstart second level"/>
+			<aux font_weight="bold" font_size="9pt" x="670.83" y="313.5" name="time to implement second level"/>
+			<aux font_weight="bold" font_size="9pt" x="670.83" y="398.5" name="second level"/>
 			<connector uid="1" angle="353.82">
 				<from>start_year_first_level</from>
 				<to>Output</to>
@@ -3691,10 +3690,10 @@ RAMP((second_level -first_level)/time_to_implement_second_level, start_year_firs
 		</variables>
 		<view isee:show_pages="false" background="white" page_width="768" page_height="576" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 			<style/>
-			<aux x="485.651" y="284.67" name="Output"/>
-			<aux font_weight="bold" x="298.833" y="212.5" name="start\nyear first level"/>
-			<aux font_weight="bold" x="298.833" y="311.5" name="time to implement first level"/>
-			<aux font_weight="bold" x="298.833" y="396.5" name="first level"/>
+			<aux font_size="9pt" x="485.651" y="284.67" name="Output"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="212.5" name="start\nyear first level"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="311.5" name="time to implement first level"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="396.5" name="first level"/>
 			<connector uid="1" angle="353.82">
 				<from>start_year_first_level</from>
 				<to>Output</to>
