@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -6240,6 +6240,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#finance-fraction-of-climate-caused-defaults-not-impacting-lending-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finance.fraction_of_climate_caused_defaults_not_impacting_lending_standards
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -9033,6 +9044,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#finance-fraction-of-climate-caused-defaults-not-impacting-lending-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finance.fraction_of_climate_caused_defaults_not_impacting_lending_standards
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -9059,7 +9081,7 @@
 
 
 <h1 id="finance">Finance<a class="headerlink" href="#finance" title="Permanent link">&para;</a></h1>
-<p><code>13</code> stocks · <code>29</code> flows · <code>173</code> auxiliaries/parameters · <code>44</code> inputs · source: <code>Economy.itmx</code></p>
+<p><code>13</code> stocks · <code>29</code> flows · <code>174</code> auxiliaries/parameters · <code>44</code> inputs · source: <code>Economy.itmx</code></p>
 <p>Auto-generated reference. Variable names are fully qualified as <code>Module.variable</code>. Each entry shows the variable type, classification tags, units, range, the modeller's notes, and the model equation.</p>
 <h2 id="inputs-from-other-modules">Inputs (from other modules)<a class="headerlink" href="#inputs-from-other-modules" title="Permanent link">&para;</a></h2>
 <p>Variables this sub-model reads from elsewhere in FRIDA, shown as their fully-qualified source.</p>
@@ -10677,7 +10699,7 @@ If innovation orientation is zero or negative → conversion rate = 0.</p>
 <p>This variable is the amount of risky-asset defaults that banks perceive when deciding whether to tighten or loosen lending standards. Its equation is SMTH1(total risky asset defaults - (private insurance payouts + Central Bank insurance payout +government insurance payout), reporting delay), so it takes actual risky defaults, subtracts insurance coverage, and then smooths the result through a reporting delay. This matters because banks do not react to raw defaults instantly or perfectly; they react to a delayed and partially insured loss signal. The variable is therefore the behavioral credit-stress input used for prudential tightening, rather than a direct accounting measure of defaults.</p>
 </blockquote>
 <p><em>Equation:</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-191-1" name="__codelineno-191-1" href="#__codelineno-191-1"></a>SMTH1(Finance.total_risky_asset_defaults - Finance.insurance_payouts_recieved,
+<div class="highlight"><pre><span></span><code><a id="__codelineno-191-1" name="__codelineno-191-1" href="#__codelineno-191-1"></a>SMTH1(Finance.total_risky_asset_defaults - Finance.insurance_payouts_recieved - Finance.fraction_of_climate_caused_defaults_not_impacting_lending_standards*Finance.total_climate_caused_risky_defaults,
 <a id="__codelineno-191-2" name="__codelineno-191-2" href="#__codelineno-191-2"></a> Finance.reporting_delay)
 </code></pre></div></p>
 <h3 id="finance-measured-default-rate-of-risky-assets-for-lending-standards">Finance.measured_default_rate_of_risky_assets_for_lending_standards<a class="headerlink" href="#finance-measured-default-rate-of-risky-assets-for-lending-standards" title="Permanent link">&para;</a></h3>
@@ -10835,6 +10857,12 @@ If innovation orientation is zero or negative → conversion rate = 0.</p>
 <p><strong>Units:</strong> years  ·  <strong>Dimensions:</strong> Run  ·  <strong>Range:</strong> 8 – 15</p>
 <p><em>Equation:</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-214-1" name="__codelineno-214-1" href="#__codelineno-214-1"></a>10
+</code></pre></div></p>
+<h3 id="finance-fraction-of-climate-caused-defaults-not-impacting-lending-standards">Finance.fraction_of_climate_caused_defaults_not_impacting_lending_standards<a class="headerlink" href="#finance-fraction-of-climate-caused-defaults-not-impacting-lending-standards" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> dmnl</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-215-1" name="__codelineno-215-1" href="#__codelineno-215-1"></a>0
 </code></pre></div></p>
 
 

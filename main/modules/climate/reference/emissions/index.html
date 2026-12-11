@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -2737,6 +2737,17 @@
     <span class="md-ellipsis">
       
         Emissions.share_of_CO2_energy_emissions_captured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emissions-co2-emissions-energy-and-industrial-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emissions.CO2_Emissions_Energy_and_Industrial_Processes
       
     </span>
   </a>
@@ -6435,6 +6446,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#emissions-co2-emissions-energy-and-industrial-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emissions.CO2_Emissions_Energy_and_Industrial_Processes
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6461,7 +6483,7 @@
 
 
 <h1 id="emissions">Emissions<a class="headerlink" href="#emissions" title="Permanent link">&para;</a></h1>
-<p><code>0</code> stocks · <code>0</code> flows · <code>100</code> auxiliaries/parameters · <code>44</code> inputs · source: <code>Emissions.itmx</code></p>
+<p><code>0</code> stocks · <code>0</code> flows · <code>101</code> auxiliaries/parameters · <code>44</code> inputs · source: <code>Emissions.itmx</code></p>
 <p>Auto-generated reference. Variable names are fully qualified as <code>Module.variable</code>. Each entry shows the variable type, classification tags, units, range, the modeller's notes, and the model equation.</p>
 <h2 id="inputs-from-other-modules">Inputs (from other modules)<a class="headerlink" href="#inputs-from-other-modules" title="Permanent link">&para;</a></h2>
 <p>Variables this sub-model reads from elsewhere in FRIDA, shown as their fully-qualified source.</p>
@@ -7180,6 +7202,12 @@ Calibration from FRIDA 0.1 or from MIND</p>
 <p><strong>Units:</strong> dmnl  ·  <strong>Dimensions:</strong> Run</p>
 <p><em>Equation:</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-99-1" name="__codelineno-99-1" href="#__codelineno-99-1"></a>CCS.CO2_Energy_emissions_captured/Emissions.CO2_emissions_from_Energy
+</code></pre></div></p>
+<h3 id="emissions-co2-emissions-energy-and-industrial-processes">Emissions.CO2_Emissions_Energy_and_Industrial_Processes<a class="headerlink" href="#emissions-co2-emissions-energy-and-industrial-processes" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> MtCO2/Year  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-100-1" name="__codelineno-100-1" href="#__codelineno-100-1"></a>Emissions.Realized_CO2_emissions_from_Energy + Concrete.CO2_emissions + CCS.CO2_Emissions_from_Leakage - Emissions.CO2_emissions_from_burning_biofuels
 </code></pre></div></p>
 
 
