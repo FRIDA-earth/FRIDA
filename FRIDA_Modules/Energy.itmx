@@ -6840,7 +6840,7 @@ Arbitrary unit of energy used to calculate the differentials of cost to produce 
 				<eqn>IF (switch_energy_damage = 0) AND TIME &gt; today THEN
 PREVIOUS(SELF, 0)
 ELSE
-(Slope_of_Capital_Damage_Function*(Surface_Temperature_Anomaly_1*UNIT_deg_C_to_dmnl)^Exponent_of_Capital_Damage_Function)</eqn>
+(Slope_of_Capital_Damage_Function*(MAX(0, Surface_Temperature_Anomaly_1)*UNIT_deg_C_to_dmnl)^Exponent_of_Capital_Damage_Function)</eqn>
 				<units>1/year</units>
 			</aux>
 			<aux name="Slope of Capital Damage Function">

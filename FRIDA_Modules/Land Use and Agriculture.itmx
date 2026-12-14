@@ -6064,7 +6064,7 @@ ELSE average_yearly_demand_per_capita</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>crop_supply_for_feed_and_energy/crop_demand_for_feed_and_energy</eqn>
+				<eqn>crop_supply_for_feed_and_energy//crop_demand_for_feed_and_energy</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="share of diet from animal products" access="output">
