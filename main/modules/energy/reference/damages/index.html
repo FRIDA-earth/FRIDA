@@ -4346,7 +4346,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>IF (Climate.switch_energy_damage = 0) AND TIME &gt; Climate.climate_impact_stoptime THEN
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>PREVIOUS(SELF, 0)
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>ELSE
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>(Damages.Slope_of_Capital_Damage_Function*(Energy_Balance_Model.Surface_Temperature_Anomaly*Energy_Units.UNIT_deg_C_to_dmnl)^Damages.Exponent_of_Capital_Damage_Function)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>(Damages.Slope_of_Capital_Damage_Function*(MAX(0, Energy_Balance_Model.Surface_Temperature_Anomaly)*Energy_Units.UNIT_deg_C_to_dmnl)^Damages.Exponent_of_Capital_Damage_Function)
 </code></pre></div></p>
 <h3 id="damages-slope-of-capital-damage-function">Damages.Slope_of_Capital_Damage_Function<a class="headerlink" href="#damages-slope-of-capital-damage-function" title="Permanent link">&para;</a></h3>
 <p><span class="badge badge-aux">aux</span> <span class="tag tag-climate-impact-parameter" title="Governs how climate change translates into an impact (e.g. on crops, mortality, labour).">Climate-impact parameter</span> <span class="tag tag-internal-calibration-parameter" title="A parameter tuned internally so the model reproduces historical data.">Internal calibration parameter</span></p>
