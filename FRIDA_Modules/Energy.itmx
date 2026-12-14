@@ -18242,7 +18242,7 @@ subsidy_for_newly_installed_solar_and_wind_energy_capacity</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>SUM(depreciating_capacity[Run,*])/SUM(Solar_Energy_Installed_Capacity[Run,*])</eqn>
+				<eqn>SUM(depreciating_capacity[Run,*])//SUM(Solar_Energy_Installed_Capacity[Run,*])</eqn>
 				<units>1/year</units>
 			</aux>
 		</variables>
@@ -19143,7 +19143,7 @@ subsidy_for_newly_installed_solar_and_wind_energy_capacity</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>SUM(depreciating_capacity[Run,*])/SUM(Wind_Energy_Installed_Capacity[Run,*])</eqn>
+				<eqn>SUM(depreciating_capacity[Run,*])//SUM(Wind_Energy_Installed_Capacity[Run,*])</eqn>
 				<units>1/year</units>
 			</aux>
 		</variables>
