@@ -1,18 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+<xmile version="1.2" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
 	<header>
-		<smile version="1.0" namespace="std, isee"/>
+		<options namespace="std, isee"/>
 		<name>Behavioral Choices</name>
 		<uuid>a98fb344-3c49-4486-a2ca-cfd7fbdac9bc</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="3.8" isee:build_number="3578" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
+	<ai_information>
+		<status verified="false"/>
+	</ai_information>
 	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" isee:save_interval="1" method="RK4" time_units="Year" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="false" isee:loop_scores="false" isee:loop_exhaustive_allowed="1000">
 		<start>1980</start>
 		<stop>2100</stop>
 		<dt reciprocal="true">8</dt>
 	</sim_specs>
-	<isee:prefs saved_runs="100" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rerun_on_structure_change="false" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Assumption"/>
+			<isee:tag_style tag="Calibrated Output"/>
+			<isee:tag_style tag="Climate Impact Parameter"/>
+			<isee:tag_style tag="Discrete Outflow"/>
+			<isee:tag_style tag="Explanatory Variable"/>
+			<isee:tag_style tag="External Parameter"/>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Internal Calibration Parameter"/>
+			<isee:tag_style tag="No Sensi"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+			<isee:tag_style tag="Unit"/>
+		</isee:tag_styles>
 		<isee:ignored_words>
 			<isee:ignored_word>WolrdTrans</isee:ignored_word>
 			<isee:ignored_word>WorldTrans</isee:ignored_word>
@@ -30,7 +48,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<isee:default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -223,22 +241,18 @@
 	</model_units>
 	<model name="Behavioral_Choices">
 		<variables>
-			<aux name="food demand policy" access="output">
-				<doc>${Policy}
-</doc>
-				<eqn>TIME</eqn>
-				<gf>
-					<xscale min="2020" max="2100"/>
-					<yscale min="0" max="5000"/>
-					<ypts>2833,2833,2833,2833,2833,2833,2833,2833,2833</ypts>
-				</gf>
-				<units>kCal/Person/Day</units>
+			<aux name="use ILE mode" access="input">
+				<doc>Set by Government Regulations.use ILE mode: 1 in the ILE, 0 in FRIDA.</doc>
+				<eqn>0</eqn>
+				<format precision="1"/>
+				<range min="0" max="1"/>
+				<units>Dimensionless</units>
 			</aux>
 			<aux name="switch food demand\npolicy" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -246,37 +260,15 @@
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
-			</aux>
-			<aux name="animal products fraction policy" access="output">
-				<doc>${Policy}
-</doc>
-				<eqn>TIME</eqn>
-				<gf>
-					<xscale min="2020" max="2100"/>
-					<yscale min="0.05" max="0.3"/>
-					<ypts>0.19,0.19,0.19,0.19,0.19,0.19,0.19,0.19,0.19</ypts>
-				</gf>
-				<units>dmnl</units>
-			</aux>
-			<aux name="per person use of energy policy" access="output">
-				<doc>${Policy}
-</doc>
-				<eqn>TIME</eqn>
-				<gf>
-					<xscale min="2020" max="2100"/>
-					<yscale min="5" max="10"/>
-					<ypts>8.64,8.64,8.64,8.64,8.64,8.64,8.64,8.64,8.64</ypts>
-				</gf>
-				<units>MWh/(p*year)</units>
 			</aux>
 			<aux name="switch energy demand policy" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -291,7 +283,7 @@
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -306,9 +298,171 @@
 				</gf>
 				<units>dmnl</units>
 			</aux>
+			<aux name="switch environmental\nconsciousness policy" access="output">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="1"/>
+				<range min="0" max="1"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="per person use of\nenergy policy" access="output">
+				<doc>${Policy}
+</doc>
+				<eqn>IF use_ILE_mode = 1 THEN ILE_per_person_use_of_energy_policy ELSE GF_per_person_use_of_energy_policy</eqn>
+				<units>MWh/(p*year)</units>
+			</aux>
+			<aux name="GF per person use of\nenergy policy">
+				<eqn>TIME</eqn>
+				<gf>
+					<xscale min="2020" max="2100"/>
+					<yscale min="5" max="10"/>
+					<ypts>8.64,8.64,8.64,8.64,8.64,8.64,8.64,8.64,8.64</ypts>
+				</gf>
+				<units>MWh/(p*year)</units>
+			</aux>
+			<aux name="ILE per person use of\nenergy policy">
+				<eqn>Per_Person_use_of_energy_policy_default_value +
+THREEPARM((Per_Person_use_of_energy_policy_level-Per_Person_use_of_energy_policy_default_value), Per_Person_use_of_energy_policy_start_year,  Per_Person_use_of_energy_policy_time_to_implement)</eqn>
+				<units>MWh/(p*year)</units>
+			</aux>
+			<aux name="Per Person use of energy policy start year">
+				<doc>${Policy}
+</doc>
+				<eqn>2025</eqn>
+				<format precision="1"/>
+				<range min="2025" max="2100"/>
+				<units>Year</units>
+			</aux>
+			<aux name="Per Person use of energy\npolicy time to implement">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="50"/>
+				<units>years</units>
+			</aux>
+			<aux name="Per Person use of energy\npolicy level">
+				<doc>${Policy}
+</doc>
+				<eqn>8.640</eqn>
+				<format precision="0.01"/>
+				<range min="5" max="10"/>
+				<units>MWh/(p*year)</units>
+			</aux>
+			<aux name="Per Person use of energy\npolicy default value">
+				<eqn>8.640</eqn>
+				<units>MWh/(p*year)</units>
+			</aux>
+			<aux name="food demand policy" access="output">
+				<doc>${Policy}
+</doc>
+				<eqn>IF use_ILE_mode = 1 THEN ILE_food_demand_policy ELSE GF_food_demand_policy</eqn>
+				<units>kCal/Person/Day</units>
+			</aux>
+			<aux name="GF food demand policy">
+				<eqn>TIME</eqn>
+				<gf>
+					<xscale min="2020" max="2100"/>
+					<yscale min="0" max="5000"/>
+					<ypts>2833,2833,2833,2833,2833,2833,2833,2833,2833</ypts>
+				</gf>
+				<units>kCal/Person/Day</units>
+			</aux>
+			<aux name="ILE food demand policy">
+				<eqn>food_demand_policy_default_value +
+
+THREEPARM((food_demand_policy_level - food_demand_policy_default_value),
+food_demand_policy_start_year,  
+food_demand_policy_time_to_implement)</eqn>
+				<format precision="1" scale_by="1"/>
+				<units>kCal/Person/Day</units>
+			</aux>
+			<aux name="food demand policy\ndefault value">
+				<eqn>2833</eqn>
+				<units>kCal/Person/Day</units>
+			</aux>
+			<aux name="food demand policy level">
+				<doc>${Policy}
+</doc>
+				<eqn>2833</eqn>
+				<format precision="1"/>
+				<range min="1800" max="4000"/>
+				<units>kCal/Person/Day</units>
+			</aux>
+			<aux name="food demand policy time to implement">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="50"/>
+				<units>year</units>
+			</aux>
+			<aux name="food demand policy\nstart year">
+				<doc>${Policy}
+</doc>
+				<eqn>2025</eqn>
+				<format precision="1" scale_by="1"/>
+				<range min="2025" max="2100"/>
+				<units>year</units>
+			</aux>
+			<aux name="animal products\nfraction policy" access="output">
+				<doc>${Policy}
+</doc>
+				<eqn>IF use_ILE_mode = 1 THEN ILE_animal_products_fraction_policy ELSE GF_animal_products_fraction_policy</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="GF animal products\nfraction policy">
+				<eqn>TIME</eqn>
+				<gf>
+					<xscale min="2020" max="2100"/>
+					<yscale min="0.05" max="0.3"/>
+					<ypts>0.19,0.19,0.19,0.19,0.19,0.19,0.19,0.19,0.19</ypts>
+				</gf>
+				<units>dmnl</units>
+			</aux>
+			<aux name="ILE animal products\nfraction policy">
+				<eqn>(animal_products_fraction_policy_default_value +
+THREEPARM((animal_products_fraction_policy_level - animal_products_fraction_policy_default_value),
+animal_products_fraction_policy_start_year,  
+animal_products_fraction_policy_time_to_implement))/100</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="animal products fraction policy start year">
+				<doc>${Policy}
+</doc>
+				<eqn>2025</eqn>
+				<format precision="1"/>
+				<range min="2025" max="2100"/>
+				<units>Year</units>
+			</aux>
+			<aux name="animal products fraction\npolicy time to implement">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="50"/>
+				<units>years</units>
+			</aux>
+			<aux name="animal products fraction\npolicy level">
+				<doc>${Policy}
+</doc>
+				<eqn>19</eqn>
+				<format precision="1" display_as="percent"/>
+				<range min="5" max="40"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="animal products fraction\npolicy default value">
+				<eqn>19</eqn>
+				<units>dmnl</units>
+			</aux>
 			<aux name="additional environmental\nconsciousness policy" access="output">
 				<doc>${Policy}
 </doc>
+				<eqn>IF use_ILE_mode = 1 THEN ILE_additional_environmental_consciousness_policy ELSE GF_additional_environmental_consciousness_policy</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="GF additional environmental\nconsciousness policy">
 				<eqn>TIME</eqn>
 				<gf>
 					<xscale min="2020" max="2100"/>
@@ -317,84 +471,55 @@
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch environmental\nconsciousness policy" access="output">
+			<aux name="ILE additional environmental\nconsciousness policy">
+				<eqn>additional_environment_consciousness_policy_default_value +
+
+THREEPARM((additional_environment_consciousness_policy_level - additional_environment_consciousness_policy_default_value),
+additional_environment_consciousness_policy_start_year,  
+additional_environment_consciousness_policy_time_to_implement)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="additional environment consciousness policy start year">
+				<doc>${Policy}
+</doc>
+				<eqn>2025</eqn>
+				<format precision="1"/>
+				<range min="2025" max="2100"/>
+				<units>Year</units>
+			</aux>
+			<aux name="additional environment consciousness\npolicy time to implement">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="50"/>
+				<units>years</units>
+			</aux>
+			<aux name="additional environment consciousness\npolicy level">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
-				<range min="0" max="1"/>
+				<format precision="1" suffix=" %"/>
+				<range min="0" max="100"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="additional environment consciousness\npolicy default value">
+				<eqn>0</eqn>
 				<units>dmnl</units>
 			</aux>
 		</variables>
 		<views>
-			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
-				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
-				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
-					<isee:series_styles>
-						<isee:series_style color="blue" thickness="1"/>
-						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#FF7F00" thickness="1"/>
-						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#FF007F" thickness="1"/>
-						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#C8C8C8" thickness="1"/>
-					</isee:series_styles>
-				</graph>
-				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
-				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
-				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
-				<slider color="#66CC66" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
-				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
-				<isee:sim_speed_slider color="black" background="white"/>
-				<isee:time_slider color="#E95F74" background="silver"/>
-				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
-				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
-				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
-				<isee:dropdown_input color="black" background="white" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
-				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
-				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
-				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
-				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
-				<lamp color="black" background="white" font_size="9pt"/>
-				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="11" show_numeric_value="true"/>
-				<isee:spatial_map color="black" background="white" font_size="12pt"/>
-				<isee:animation_object color="black" background="white" font_size="12pt"/>
-				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
-				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
-				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			<style>
+				<isee:loop_indicator text_align="left"/>
+				<isee:date_time_input background="white" font_size="10pt"/>
+				<isee:dropdown_input background="white"/>
+				<isee:data_manager_widget background="white" font_size="10pt"/>
+				<isee:chat_bot_widget background="white" font_size="10pt"/>
+				<gauge num_minor_ticks="11"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:scroll_x="31.25" zoom="160" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
-				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
-					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
-						<shape type="rectangle" width="45" height="35"/>
-					</stock>
-					<flow color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
-						<shape type="circle" radius="18"/>
-					</flow>
-					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="11pt" label_side="bottom"/>
-					<module color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
-						<shape type="rectangle" width="67" height="55"/>
-					</module>
-					<aux color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
-						<shape type="circle" radius="18"/>
-					</aux>
-					<group color="red" background="white" font_color="red" font_size="11pt"/>
-					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
-					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-					<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
-					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="2" isee:page_rows="2" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style>
+					<graph>
 						<isee:series_styles>
 							<isee:series_style color="blue" thickness="1"/>
 							<isee:series_style color="red" thickness="1"/>
@@ -411,21 +536,208 @@
 							<isee:series_style color="#C8C8C8" thickness="1"/>
 						</isee:series_styles>
 					</graph>
-					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 				</style>
-				<aux label_side="bottom" x="155.875" y="67.685" name="food demand policy"/>
-				<aux x="293.87" y="67.685" name="switch food demand\npolicy"/>
-				<aux label_side="bottom" x="301.5" y="182.435" name="switch animal products\nfraction policy"/>
-				<aux label_side="bottom" x="148.375" y="182.435" name="animal products fraction policy"/>
-				<aux x="145.875" y="439.455" name="per person use of energy policy"/>
-				<aux x="299" y="439.455" name="switch energy demand policy"/>
-				<aux x="444.5" y="67.685" name="start year"/>
-				<aux x="297.75" y="272.435" name="switch aquatic animal products\nfraction policy"/>
-				<aux label_side="bottom" x="144.625" y="272.435" name="aquatic animal products\nfraction policy"/>
-				<aux label_side="bottom" x="152.125" y="356.06" name="additional environmental\nconsciousness policy"/>
-				<aux x="297.75" y="359.81" name="switch environmental\nconsciousness policy"/>
+				<aux x="520" y="470" name="use ILE mode"/>
+				<aux background="lime" x="707.75" y="356.247" name="switch food demand\npolicy"/>
+				<aux background="lime" label_side="bottom" x="200.031" y="638.747" name="switch animal products\nfraction policy"/>
+				<aux background="lime" x="200.031" y="354.58" name="switch energy demand policy"/>
+				<aux x="589.777" y="60.3701" name="start year"/>
+				<aux x="647.253" y="794.823" name="switch aquatic animal products\nfraction policy"/>
+				<aux label_side="bottom" x="494.128" y="794.823" name="aquatic animal products\nfraction policy"/>
+				<aux background="lime" x="707.75" y="640.413" name="switch environmental\nconsciousness policy"/>
+				<aux x="288.125" y="297.705" name="ILE per person use of\nenergy policy"/>
+				<aux label_side="bottom" x="288.125" y="407.705" name="per person use of\nenergy policy"/>
+				<aux label_side="bottom" x="398.125" y="407.705" name="GF per person use of\nenergy policy"/>
+				<connector uid="101" angle="270">
+					<from>ILE_per_person_use_of_energy_policy</from>
+					<to>per_person_use_of_energy_policy</to>
+				</connector>
+				<connector uid="102" angle="180">
+					<from>GF_per_person_use_of_energy_policy</from>
+					<to>per_person_use_of_energy_policy</to>
+				</connector>
+				<connector uid="103" angle="167.644">
+					<from>use_ILE_mode</from>
+					<to>per_person_use_of_energy_policy</to>
+				</connector>
+				<aux x="232.173" y="167.625" name="Per Person use of energy policy start year"/>
+				<aux x="403.298" y="177.625" name="Per Person use of energy\npolicy time to implement"/>
+				<aux x="459.125" y="257" name="Per Person use of energy\npolicy level"/>
+				<connector uid="1" angle="293.274">
+					<from>Per_Person_use_of_energy_policy_start_year</from>
+					<to>ILE_per_person_use_of_energy_policy</to>
+				</connector>
+				<connector uid="2" angle="226.195">
+					<from>Per_Person_use_of_energy_policy_time_to_implement</from>
+					<to>ILE_per_person_use_of_energy_policy</to>
+				</connector>
+				<connector uid="3" angle="193.39">
+					<from>Per_Person_use_of_energy_policy_level</from>
+					<to>ILE_per_person_use_of_energy_policy</to>
+				</connector>
+				<aux x="459.125" y="354.58" name="Per Person use of energy\npolicy default value"/>
+				<connector uid="4" angle="161.603">
+					<from>Per_Person_use_of_energy_policy_default_value</from>
+					<to>ILE_per_person_use_of_energy_policy</to>
+				</connector>
+				<aux label_side="bottom" x="781.125" y="299.372" name="ILE food demand policy"/>
+				<aux label_side="bottom" x="781.125" y="409.372" name="food demand policy"/>
+				<aux label_side="bottom" x="891.125" y="409.372" name="GF food demand policy"/>
+				<connector uid="104" angle="270">
+					<from>ILE_food_demand_policy</from>
+					<to>food_demand_policy</to>
+				</connector>
+				<connector uid="105" angle="180">
+					<from>GF_food_demand_policy</from>
+					<to>food_demand_policy</to>
+				</connector>
+				<connector uid="106" angle="17.9916">
+					<from>use_ILE_mode</from>
+					<to>food_demand_policy</to>
+				</connector>
+				<aux x="923.375" y="356.247" name="food demand policy\ndefault value"/>
+				<aux x="923.375" y="258.667" name="food demand policy level"/>
+				<aux x="846.027" y="185.167" name="food demand policy time to implement"/>
+				<aux x="707.75" y="185.167" name="food demand policy\nstart year"/>
+				<connector uid="5" angle="302.72">
+					<from>food_demand_policy_start_year</from>
+					<to>ILE_food_demand_policy</to>
+				</connector>
+				<connector uid="6" angle="240.391">
+					<from>food_demand_policy_time_to_implement</from>
+					<to>ILE_food_demand_policy</to>
+				</connector>
+				<connector uid="7" angle="195.969">
+					<from>food_demand_policy_level</from>
+					<to>ILE_food_demand_policy</to>
+				</connector>
+				<connector uid="8" angle="158.207">
+					<from>food_demand_policy_default_value</from>
+					<to>ILE_food_demand_policy</to>
+				</connector>
+				<aux label_side="bottom" x="288.125" y="572.482" name="ILE animal products\nfraction policy"/>
+				<aux label_side="bottom" x="288.125" y="682.482" name="animal products\nfraction policy"/>
+				<aux label_side="bottom" x="398.125" y="682.482" name="GF animal products\nfraction policy"/>
+				<connector uid="107" angle="270">
+					<from>ILE_animal_products_fraction_policy</from>
+					<to>animal_products_fraction_policy</to>
+				</connector>
+				<connector uid="108" angle="180">
+					<from>GF_animal_products_fraction_policy</from>
+					<to>animal_products_fraction_policy</to>
+				</connector>
+				<connector uid="109" angle="0">
+					<from>use_ILE_mode</from>
+					<to>animal_products_fraction_policy</to>
+				</connector>
+				<aux x="232.173" y="461.792" name="animal products fraction policy start year"/>
+				<aux x="400.798" y="461.792" name="animal products fraction\npolicy time to implement"/>
+				<aux x="456.625" y="541.167" name="animal products fraction\npolicy level"/>
+				<aux x="456.625" y="638.747" name="animal products fraction\npolicy default value"/>
+				<connector uid="9" angle="296.399">
+					<from>animal_products_fraction_policy_start_year</from>
+					<to>ILE_animal_products_fraction_policy</to>
+				</connector>
+				<connector uid="10" angle="215.227">
+					<from>animal_products_fraction_policy_time_to_implement</from>
+					<to>ILE_animal_products_fraction_policy</to>
+				</connector>
+				<connector uid="11" angle="189.284">
+					<from>animal_products_fraction_policy_level</from>
+					<to>ILE_animal_products_fraction_policy</to>
+				</connector>
+				<connector uid="12" angle="154.422">
+					<from>animal_products_fraction_policy_default_value</from>
+					<to>ILE_animal_products_fraction_policy</to>
+				</connector>
+				<aux label_side="bottom" x="766.673" y="574.149" name="ILE additional environmental\nconsciousness policy"/>
+				<aux label_side="bottom" x="813.97" y="700.482" name="additional environmental\nconsciousness policy"/>
+				<aux label_side="bottom" x="972.939" y="727.551" name="GF additional environmental\nconsciousness policy"/>
+				<connector uid="110" angle="290.525">
+					<from>ILE_additional_environmental_consciousness_policy</from>
+					<to>additional_environmental_consciousness_policy</to>
+				</connector>
+				<connector uid="111" angle="170.336">
+					<from>GF_additional_environmental_consciousness_policy</from>
+					<to>additional_environmental_consciousness_policy</to>
+				</connector>
+				<connector uid="112" angle="2.86525">
+					<from>use_ILE_mode</from>
+					<to>additional_environmental_consciousness_policy</to>
+				</connector>
+				<aux x="707.75" y="463.458" name="additional environment consciousness policy start year"/>
+				<aux x="920.194" y="463.458" name="additional environment consciousness\npolicy time to implement"/>
+				<aux x="923.375" y="542.833" name="additional environment consciousness\npolicy level"/>
+				<aux x="923.375" y="640.413" name="additional environment consciousness\npolicy default value"/>
+				<connector uid="13" angle="298.027">
+					<from>additional_environment_consciousness_policy_start_year</from>
+					<to>ILE_additional_environmental_consciousness_policy</to>
+				</connector>
+				<connector uid="14" angle="215.792">
+					<from>additional_environment_consciousness_policy_time_to_implement</from>
+					<to>ILE_additional_environmental_consciousness_policy</to>
+				</connector>
+				<connector uid="15" angle="191.301">
+					<from>additional_environment_consciousness_policy_level</from>
+					<to>ILE_additional_environmental_consciousness_policy</to>
+				</connector>
+				<connector uid="16" angle="157.078">
+					<from>additional_environment_consciousness_policy_default_value</from>
+					<to>ILE_additional_environmental_consciousness_policy</to>
+				</connector>
 			</view>
 		</views>
 	</model>
+	<macro name="THREEPARM">
+		<eqn>Output</eqn>
+		<parm>first level</parm>
+		<parm>start year first level</parm>
+		<parm>time to implement first level</parm>
+		<variables>
+			<aux name="Output" access="output">
+				<doc>${Policy}
+</doc>
+				<eqn>RAMP(first_level/time_to_implement_first_level, start_year_first_level, start_year_first_level+time_to_implement_first_level)</eqn>
+				<units>first_level</units>
+			</aux>
+			<aux name="start\nyear first level" access="input">
+				<eqn>2025</eqn>
+				<format precision="1"/>
+				<range min="2025" max="2100"/>
+				<units>year</units>
+			</aux>
+			<aux name="time to implement first level" access="input">
+				<eqn>10</eqn>
+				<format precision="1"/>
+				<range min="5" max="50"/>
+				<units>Year</units>
+			</aux>
+			<aux name="first level" access="input">
+				<eqn>100</eqn>
+				<format precision="1"/>
+				<range min="0" max="300"/>
+				<units>widget</units>
+			</aux>
+		</variables>
+		<view isee:show_pages="false" background="white" page_width="768" page_height="576" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<style/>
+			<aux font_size="9pt" x="485.651" y="284.67" name="Output"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="212.5" name="start\nyear first level"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="311.5" name="time to implement first level"/>
+			<aux font_weight="bold" font_size="9pt" x="298.833" y="396.5" name="first level"/>
+			<connector uid="1" angle="353.82">
+				<from>start_year_first_level</from>
+				<to>Output</to>
+			</connector>
+			<connector uid="2" angle="15.4463">
+				<from>time_to_implement_first_level</from>
+				<to>Output</to>
+			</connector>
+			<connector uid="3" angle="33.0707">
+				<from>first_level</from>
+				<to>Output</to>
+			</connector>
+		</view>
+	</macro>
 </xmile>
 

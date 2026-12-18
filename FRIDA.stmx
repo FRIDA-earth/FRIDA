@@ -12,7 +12,7 @@
 		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
-		<status verified="false" mixed="true" trusted="false" tampered="false" uses="false" analyzed="false" log_truncated="false" agent_log_truncated="false" base_log_truncated="false" log_pasted="false" timestamp="1796996386" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="10" signature="m2ru35SF+xC//0Fz0ouLftP/qufGEwA+/8odq5SyaP2y1swxuE7VT7lgg2Dul69y4o7Le9jBAwOOs3u+dqmICA=="/>
+		<status verified="false" mixed="true" trusted="false" tampered="false" uses="false" analyzed="false" log_truncated="false" agent_log_truncated="false" base_log_truncated="false" log_pasted="false" timestamp="1797600928" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="10" signature="nM71a7/2vQoKiTw4h7qOAAvn+vlODMKH07xH7nlCrUWOsfa5l3PtOTAgzFRhkhJEpzOiy+nXXN7vAqwMEM/IDw=="/>
 	</ai_information>
 	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" isee:save_interval="1" method="RK4" time_units="Year" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="false" isee:loop_scores="false" isee:loop_exhaustive_allowed="1000">
 		<start>1980</start>
@@ -125,7 +125,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<isee:default_format scale_by="1"/>
+	<isee:default_format/>
 	<data>
 		<import isee:overwrite="false" isee:timevarying="true" resource="r../Data/frida_input_data.csv"/>
 	</data>
@@ -1788,7 +1788,6 @@
 	<model>
 		<variables>
 			<module name="Energy" isee:label="" url="r../FRIDA_Modules/Energy.itmx">
-				<format scale_by="auto"/>
 				<connect to="Inflation.average_marginal_net_cost_of_energy_with_historical_cost_adjustment" from="Energy_demand.average_marginal_net_cost_of_energy_with_historical_cost_adjustment"/>
 				<connect2 to="Inflation.average_marginal_net_cost_of_energy_with_historical_cost_adjustment" from="Energy_demand.average_marginal_net_cost_of_energy_with_historical_cost_adjustment"/>
 				<connect to="Emissions.CDD" from="Energy_demand.CDD"/>
@@ -2216,7 +2215,6 @@
 				<eqn>GDP.Nominal_GDP[1] + GDP.nominal_GDP_growth_rate[1] + GDP.nominal_gdp_growth_rate_deviation_from_average_in_calibration_period_summed[1] + GDP.&quot;Real_GDP_in_2021c$&quot;[1] + GDP.real_GDP_growth_rate[1] + GDP.real_gdp_growth_rate_deviation_from_average_in_calibration_period_summed[1] + Inflation.gdp_difference[1] + Government.debt_to_GDP_ratio[1] + Government.government_consumption[1] + Finance.total_investment[1] + Circular_Flow.private_consumption[1] + Circular_Flow.Labour_share_of_GDP[1] + Employment.annual_aggregate_wages[1] + Employment.Employed[1] + Employment.Unemployed[1] + Employment.unemployment_rate[1] + Employment.share_of_employment_in_agriculture[1] + Employment.share_of_employment_in_industry[1] + Employment.share_of_employment_in_services[1] + Inflation.agriculture_percentage_of_GDP[1] + Demographics.nominal_GDP_per_person[1] + Demographics.real_GDP_per_person[1] + Demographics.Aged_0_years[1] + Demographics.Aged_1_to_20_years[1] + Demographics.Aged_20_to_40_years[1] + Demographics.Aged_40_to_60_years[1] + Demographics.Aged_60_to_65_years[1] + Demographics.Aged_65_to_75_years[1] + Demographics.Aged_Over_75_years[1] + Demographics.deaths_0_years[1] + Demographics.deaths_1_to_20_years[1] + Demographics.deaths_20_to_40_years[1] + Demographics.deaths_40_to_60_years[1] + Demographics.deaths_60_to_65_years[1] + Demographics.deaths_65_to_75_years[1] + Demographics.deaths_Over_75_years[1] + Demographics.Population[1] + Demographics.fertility[1] + Demographics.Births[1] + Demographics.total_deaths[1] + Demographics.female_population_literacy_percentage[1] + Land_Use.Forest_Land[1] + Crop.crop_production[1] + Crop.cropland_net_primary_production[1] + Food_Demand.crop_demand_for_food[1] + Food_Demand.Crops_used_for_Seed_or_Lost[1] + Food_Demand.feed_production[1] + Land_Use.Cropland[1] + Animal_Products.animal_products_production[1] + Animal_Products_Demand.average_daily_demand_per_capita[1] + Food_Demand.animal_products_demand[1] + Food_Demand.vegetal_product_demand_per_person_per_day[1] + Food_Demand.direct_food_demand_per_person_per_day[1] + Freshwater.total_water_withdrawal[1] + Freshwater.fraction_of_water_withdrawal_for_agriculture[1] + Freshwater.available_water_supply[1] + Freshwater.irrigated_cropland[1] + Animal_Products.aquatic_animal_product_share[1] + Land_Nutrients.man_made_fertilizer_use[1] + Land_Nutrients.manure_fertilizer_use[1] + Fossil_energy.Secondary_Fossil_Energy_Output[1] + Fossil_energy_coal.Secondary_Fossil_Energy_Output[1] + Fossil_energy_oil.Secondary_Fossil_Energy_Output[1] + Fossil_energy_gas.Secondary_Fossil_Energy_Output[1] + Renewable_energy.Renewable_Energy_Output[1] + Wind_energy.Wind_Energy_Output[1] + Solar_energy.Solar_Energy_Output[1] + Hydropower_energy.Hydropower_Energy_Output[1] + Nuclear_energy.Nuclear_Energy_Output[1] + Bio_fuel_energy.bio_fuel_primary_energy[1] + Bio_fuel_energy.bio_fuel_secondary_energy_output[1] + Energy_supply.Total_Energy_Output[1] + Renewable_energy.Total_Renewable_Energy_Capacity[1] + Solar_energy.Solar_Energy_Capacity[1] + Wind_energy.Wind_Energy_Capacity[1] + Hydropower_energy.Hydropower_Energy_Capacity[1] + Bio_fuel_energy.bio_fuel_production[1] + Nuclear_energy.Nuclear_Energy_Capacity[1] + Fossil_energy.Primary_Fossil_Energy_FUEL[1] + Fossil_energy_coal.Primary_Fossil_Energy_FUEL[1] + Fossil_energy_oil.Primary_Fossil_Energy_FUEL[1] + Fossil_energy_gas.Primary_Fossil_Energy_FUEL[1] + Energy_demand.demand_for_energy[1] + Energy_investments.Gross_Investment_in_Fossil_Fuel_Extraction_Capital[1] + Energy_investments.Coal_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[1] + Energy_investments.Oil_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[1] + Energy_investments.Gas_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[1] + Energy_investments.Gross_Investments_in_Fossil_Energy_Capital[1] + Energy_investments.Coal_Gross_Investments_in_Fossil_Energy_Capital[1] + Energy_investments.Oil_and_Gas_Gross_Investments_in_Fossil_Energy_Capital[1] + Energy_investments.Gross_Investments_in_Renewable_Energy_Capacity[1] + Energy_investments.Nuclear_Gross_Investments_in_Energy_Capacity[1] + Energy_investments.Hydropower_Gross_Investments_in_Energy_Capacity[1] + Energy_investments.Solar_Gross_Investments_in_Energy_Capacity[1] + Energy_investments.Wind_Gross_Investments_in_Energy_Capacity[1] + Energy_investments.Biofuel_Gross_Investments_in_Energy_Capacity[1] + Wind_energy.Installation_Cost_of_Wind_capacity[1] + Solar_energy.Installation_Cost_of_Solar_capacity[1] + Hydropower_energy.Hydropower_Installation_Costs[1] + Nuclear_energy.Nuclear_Installation_Costs[1] + Energy_investments.share_of_GDP_invested_in_fuel_extraction[1] + Energy_investments.share_of_GDP_invested_in_Energy_without_fuel[1] + Fossil_energy_coal.Fossil_Fuel_Extraction_Carbon[1] + Fossil_energy_oil.Fossil_Fuel_Extraction_Carbon[1] + Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon[1] + Fossil_energy.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[1] + Fossil_energy_coal.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[1] + Fossil_energy_oil.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[1] + Fossil_energy_gas.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[1] + Sea_Level.Sea_level_anomaly_from_thermal_expansion[1] + Sea_Level.Sea_level_anomaly_from_mountain_glaciers[1] + Sea_Level.Sea_level_anomaly_from_Greenland_Ice_Sheet[1] + Sea_Level.Sea_level_anomaly_from_Antarctic_Ice_Sheet[1] + Sea_Level.Sea_level_anomaly_from_LWS[1] + Sea_Level.Total_global_sea_level_anomaly[1] + Sea_Level.Land_water_storage_from_water_impoundment[1] + Ocean.Air_sea_co2_flux[1] + Emissions.land_carbon_sink[1] + Terrestrial_Carbon_Balance.Terrestrial_carbon_balance[1] + Terrestrial_Carbon_Balance.Terrestrial_net_primary_production[1] + Terrestrial_Carbon_Balance.deforestation_carbon_loss[1] + Terrestrial_Carbon_Balance.forest_regrowth_carbon_uptake[1] + Concrete.total_yearly_concrete_use[1] + Concrete.residential_concrete_stock_in_use[1] + Concrete.Infrastructure_concrete_stock_in_use[1] + Concrete.In_use_concrete_stock[1] + Concrete.concrete_waste_generation[1] + Concrete.new_RS_construction[1] + Concrete.CO2_emissions[1] + Emissions.CO2_emissions_from_Energy[1] + Emissions.CO2_Emissions_from_Food_and_Land_Use[1] + Emissions.N2O_Emissions_from_Food_and_Land_Use[1] + Emissions.N2O_Emissions_from_Other[1] + Emissions.N2O_Emissions_from_Energy[1] + Emissions.CH4_Emissions_from_Energy[1] + Emissions.CH4_Emissions_from_Food_and_Land_Use[1] + Emissions.CH4_Emissions_from_Other[1] + Emissions.SO2_Emissions_from_Energy[1] + Emissions.SO2_Emissions_from_Food_and_Land_Use[1] + Emissions.CO_Emissions[1] + Emissions.VOC_Emissions[1] + Emissions.NOx_non_AFOLU_Emissions[1] + Emissions.NOx_AFOLU_Emissions[1] + Emissions.HFC134a_eq_Emissions[1] + Emissions.Total_CH4_Emissions[1] + Emissions.Total_CO2_Emissions[1] + Emissions.Total_SO2_Emissions[1] + Emissions.Total_N2O_Emissions[1] + Emissions.Total_NOx_Emissions[1] + CO2_Forcing.CO2_Effective_Radiative_Forcing[1] + CH4_Forcing.CH4_Effective_Radiative_Forcing[1] + N2O_Forcing.N2O_Effective_Radiative_Forcing[1] + CO2_Forcing.Atmospheric_CO2_Concentration[1] + N2O_Forcing.Atmospheric_N2O_Concentration[1] + CH4_Forcing.Atmospheric_CH4_Concentration[1] + Energy_Balance_Model.Surface_Temperature_Anomaly[1]</eqn>
 			</isee:placeholder>
 			<module name="Demographics" isee:label="" url="r../FRIDA_Modules/Demographics.itmx">
-				<format scale_by="auto"/>
 				<connect to="Employment.Aged_1_to_20_years" from="Demographics.Aged_1_to_20_years"/>
 				<connect2 to="Employment.Aged_1_to_20_years" from="Demographics.Aged_1_to_20_years"/>
 				<connect to="Employment.Aged_1_to_20_years_1" from="Demographics.Aged_1_to_20_years"/>
@@ -2321,7 +2319,6 @@
 				<connect2 to="Demographics.today" from="Climate.climate_impact_stoptime"/>
 			</module>
 			<module name="Climate" isee:label="" url="r../FRIDA_Modules/Climate.itmx">
-				<format scale_by="auto"/>
 				<connect to="Climate_Risk_Perception.today" from="Climate.climate_impact_stoptime"/>
 				<connect2 to="Climate_Risk_Perception.today" from="Climate.climate_impact_stoptime"/>
 				<connect to="Coastal_sea_level_rise.today" from="Climate.climate_impact_stoptime"/>
@@ -2810,7 +2807,6 @@
 				<connect2 to="Grassland_carbon_balance.soil_carbon_emissions_grassland_GtC" from="grassland_soil_carbon.soil_carbon_emissions_grassland_GtC"/>
 			</module>
 			<module name="Land Use\nand\nAgriculture" isee:label="" url="r../FRIDA_Modules/Land Use and Agriculture.itmx">
-				<format scale_by="auto"/>
 				<connect to="Land_Use_Forcing.Albedo" from="Land_Use_and_Agriculture.Albedo"/>
 				<connect2 to="Land_Use_Forcing.Albedo" from="Land_Use_and_Agriculture.Albedo"/>
 				<connect to="Animal_Products_Demand.animal_products_production_1" from="Animal_Products.animal_products_production"/>
@@ -3179,7 +3175,6 @@
 				<connect2 to="Terrestrial_Carbon_Balance.litter_emissions_GtC" from="soil_carbon_emissions.litter_emissions_GtC"/>
 			</module>
 			<module name="Behavioral\nChoices" isee:label="" url="r../FRIDA_Modules/Behavioral Choices.itmx">
-				<format scale_by="auto"/>
 				<connect to="Animal_Products_Demand.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
 				<connect2 to="Animal_Products_Demand.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
 				<connect to="Climate_Risk_Perception.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
@@ -3214,9 +3209,10 @@
 				<connect2 to="Climate_Risk_Perception.switch_environmental_consciousness_policy" from="Behavioral_Choices.switch_environmental_consciousness_policy"/>
 				<connect to="Food_Demand.switch_food_demand_policy" from="Behavioral_Choices.switch_food_demand_policy"/>
 				<connect2 to="Food_Demand.switch_food_demand_policy" from="Behavioral_Choices.switch_food_demand_policy"/>
+				<connect to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
+				<connect2 to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
 			</module>
 			<module name="Government\nRegulations" isee:label="" url="r../FRIDA_Modules/Government Regulations.itmx">
-				<format scale_by="auto"/>
 				<connect to="Government.inflation_goal_policy" from="Government_Regulations.actual_inflation_goal"/>
 				<connect2 to="Government.inflation_goal_policy" from="Government_Regulations.actual_inflation_goal"/>
 				<connect to="Government.unemployment_goal_policy" from="Government_Regulations.actual_unemployment_goal"/>
@@ -3471,6 +3467,8 @@
 				<connect2 to="Circular_Flow.time_to_implement_wage_tax_policy" from="Government_Regulations.time_to_implement_wage_tax_policy"/>
 				<connect to="Circular_Flow.time_to_implement_wealth_tax_policy" from="Government_Regulations.time_to_implement_wealth_tax_policy"/>
 				<connect2 to="Circular_Flow.time_to_implement_wealth_tax_policy" from="Government_Regulations.time_to_implement_wealth_tax_policy"/>
+				<connect to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
+				<connect2 to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
 				<connect to="Circular_Flow.wage_tax_policy" from="Government_Regulations.wage_tax_policy"/>
 				<connect2 to="Circular_Flow.wage_tax_policy" from="Government_Regulations.wage_tax_policy"/>
 				<connect to="Circular_Flow.start_year" from="Government_Regulations.wage_tax_policy_start_year"/>
@@ -3481,7 +3479,6 @@
 				<connect2 to="Circular_Flow.wealth_tax_policy_start_year" from="Government_Regulations.wealth_tax_policy_start_year"/>
 			</module>
 			<module name="Behavioral\nChange" isee:label="" url="r../FRIDA_Modules/Behavioral Change.itmx">
-				<format scale_by="auto"/>
 				<connect to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
 				<connect2 to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
 				<connect to="Animal_Products_Demand.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
@@ -3552,7 +3549,6 @@
 				<connect2 to="Transportation_Energy_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 			</module>
 			<module name="Resources" isee:label="" url="r../FRIDA_Modules/Resources.itmx">
-				<format scale_by="auto"/>
 				<connect to="Energy_investments.change_in_DACC_CO2_captured" from="CCS.change_in_DACC_CO2_captured"/>
 				<connect2 to="Energy_investments.change_in_DACC_CO2_captured" from="CCS.change_in_DACC_CO2_captured"/>
 				<connect to="Emissions.Leakage" from="CCS.CO2_Emissions_from_Leakage"/>
@@ -3673,7 +3669,6 @@
 				<connect2 to="Concrete.today" from="Climate.climate_impact_stoptime"/>
 			</module>
 			<module name="Economy" isee:label="" url="r../FRIDA_Modules/Economy.itmx">
-				<format scale_by="auto"/>
 				<connect to="Central_Bank_Policies.central_bank_investment_policy_start_year" from="Government_Regulations.central_bank_led_investment_policy_start_year"/>
 				<connect2 to="Central_Bank_Policies.central_bank_investment_policy_start_year" from="Government_Regulations.central_bank_led_investment_policy_start_year"/>
 				<connect to="Central_Bank_Policies.fraction_of_default_covered_central_bank_insurance" from="Government_Regulations.fraction_of_default_covered_by_central_bank_insurance"/>
@@ -4093,7 +4088,7 @@ This is what determines when the model stops calculating</doc>
 				<isee:chat_bot_widget background="white" font_size="10pt"/>
 				<gauge num_minor_ticks="11"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="5" isee:page_rows="9" isee:scroll_x="1" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="5" isee:page_rows="9" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style>
 					<stock font_size="11pt"/>
 					<flow font_size="11pt"/>
@@ -4389,6 +4384,10 @@ This is what determines when the model stops calculating</doc>
 				</connector>
 				<module label_side="center" x="724" y="72.75" name="Behavioral\nChoices"/>
 				<module label_side="center" x="779" y="169.5" name="Government\nRegulations"/>
+				<connector uid="177" color="#666666" font_color="#666666" isee:thickness="2" angle="119.6">
+					<from>Government_Regulations</from>
+					<to>Behavioral_Choices</to>
+				</connector>
 				<connector uid="119" color="#666666" font_color="#666666" isee:thickness="2" angle="163.322" isee:autocreated="true">
 					<from>Government_Regulations</from>
 					<to>Land_Use_and_Agriculture</to>
@@ -5310,19 +5309,19 @@ RAMP((second_level -first_level)/time_to_implement_second_level, start_year_firs
 			</aux>
 			<aux name="start\nyear first level" access="input">
 				<eqn>2025</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
 			<aux name="time to implement first level" access="input">
 				<eqn>10</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
 			<aux name="first level" access="input">
 				<eqn>100</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="300"/>
 				<units>widget</units>
 			</aux>

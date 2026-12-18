@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xmile version="1.2" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
 	<header>
-		<options namespace="std, isee">
-			<uses_arrays maximum_dimensions="1"/>
-		</options>
+		<smile version="1.0" namespace="std, isee" uses_arrays="1"/>
 		<name>Government Regulations</name>
 		<uuid>309c5090-8988-4575-b19f-edb0ca37529d</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.4" isee:build_number="4016" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
 		<status verified="false"/>
@@ -53,7 +51,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<isee:default_format scale_by="1"/>
+	<default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -425,7 +423,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -444,7 +442,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -463,7 +461,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -542,7 +540,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<eqn>0</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="inflation goal policy">
+			<aux name="inflation goal policy" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.02</eqn>
@@ -550,7 +548,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<range min="0" max="0.1"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="unemployment goal policy">
+			<aux name="unemployment goal policy" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.05</eqn>
@@ -579,9 +577,8 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<units>dmnl</units>
 			</isee:placeholder>
 			<aux name="wage tax policy" access="output" isee:autocreated="true">
-				<doc>${Policy}
-</doc>
-				<eqn>.218</eqn>
+				<eqn>wage_tax_policy_input/100</eqn>
+				<format precision="0.01"/>
 				<range min="0.05" max="0.5"/>
 				<units>dmnl</units>
 			</aux>
@@ -594,9 +591,8 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="profit tax policy" access="output" isee:autocreated="true">
-				<doc>${Policy}
-</doc>
-				<eqn>0.327</eqn>
+				<eqn>profit_tax_policy_input/100</eqn>
+				<format precision="0.01"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -640,14 +636,12 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				<units>dmnl</units>
 			</aux>
 			<aux name="wealth tax policy" access="output" isee:autocreated="true">
-				<doc>${Policy}
-</doc>
-				<eqn>0</eqn>
+				<eqn>wealth_tax_policy_input/100</eqn>
 				<format precision="0.001"/>
 				<range min="0" max="0.02"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="government debt to\nGDP ratio target">
+			<aux name="government debt to\nGDP ratio target" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>1.2</eqn>
@@ -656,9 +650,7 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				<units>year</units>
 			</aux>
 			<aux name="minimum percentage of\ntaxes spent by government" access="output" isee:autocreated="true">
-				<doc>${Policy}
-</doc>
-				<eqn>0.9</eqn>
+				<eqn>minimum_percentage_of_taxes_spent_by_government_policy/100</eqn>
 				<format precision="0.01"/>
 				<range min="0.5" max="1"/>
 				<units>dmnl</units>
@@ -729,7 +721,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<range min="2025" max="2075"/>
 				<units>Year</units>
 			</aux>
-			<aux name="max change per year in inflation">
+			<aux name="max change per year in inflation" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>.001</eqn>
@@ -737,7 +729,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<range min="0.0001" max="0.02"/>
 				<units>1/year^2</units>
 			</aux>
-			<aux name="max change per year\nin unemployment">
+			<aux name="max change per year\nin unemployment" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>.001</eqn>
@@ -752,7 +744,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<eqn>historical_inflation_goal+RAMP(SIGN(inflation_goal_policy-historical_inflation_goal)*max_change_per_year_in_inflation, time_to_start_central_bank_inflation_policy, time_to_start_central_bank_inflation_policy + ABS(historical_inflation_goal-inflation_goal_policy)/max_change_per_year_in_inflation )</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="historical inflation goal">
+			<aux name="historical inflation goal" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -769,7 +761,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<eqn>historical_unemployment_goal+RAMP(SIGN(unemployment_goal_policy-historical_unemployment_goal)*max_change_per_year_in_unemployment, time_to_start_central_bank_unemployment_policy, time_to_start_central_bank_unemployment_policy + ABS(historical_unemployment_goal-unemployment_goal_policy)/max_change_per_year_in_unemployment )</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="historical unemployment goal">
+			<aux name="historical unemployment goal" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -799,7 +791,7 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>Year</units>
 			</aux>
@@ -857,15 +849,6 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<range min="2025" max="2100"/>
 				<units>Year</units>
 			</aux>
-			<aux name="share of ccs capture costs\ncovered by the government" access="output">
-				<eqn>TIME</eqn>
-				<gf>
-					<xscale min="2020" max="2100"/>
-					<yscale min="0" max="1"/>
-					<ypts>0,0,0,0,0,0,0,0,0</ypts>
-				</gf>
-				<units>dmnl</units>
-			</aux>
 			<aux name="Maximum investment into CCS as share of private investment" access="output" isee:autocreated="true">
 				<doc>${Policy,No Sensi}
 </doc>
@@ -885,17 +868,14 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 			<aux name="switch sustainable farming policy" access="output">
 				<doc>${Policy}</doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of ccs storage costs\ncovered by the government" access="output">
-				<eqn>TIME</eqn>
-				<gf>
-					<xscale min="2020" max="2100"/>
-					<yscale min="0" max="1"/>
-					<ypts>0,0,0,0,0,0,0,0,0</ypts>
-				</gf>
+			<aux name="share of ccs storage costs\ncovered by the government" ai_state="E" access="output">
+				<eqn>IF use_ILE_mode = 1 
+THEN ILE_share_of_ccs_storage_costs_covered_by_the_government 
+ELSE GF_share_of_ccs_storage_costs_covered_by_the_government</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="central bank led investment\npolicy start year" access="output" isee:autocreated="true">
@@ -905,7 +885,6 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<units>year</units>
 			</aux>
 			<group name="Climate-driven default\npublic investment policy" run="false">
-				<format scale_by="auto"/>
 				<entity name="central_bank_led_investment_policy_start_year"/>
 				<entity name="fraction_of_public_investments_financed_by_taxation"/>
 				<entity name="government_run_investment_policy_start_year"/>
@@ -997,7 +976,7 @@ This is the desired annual real GDP growth rate the policy tries to support.</do
 				<units>dmnl/year</units>
 			</aux>
 			<group name="Climate-driven default\ninsurance policy" run="false">
-				<format scale_by="auto"/>
+				<entity name="base_fraction_of_loans_insured"/>
 				<entity name="decision_fraction_of_default_covered_by_central_bank_insurance"/>
 				<entity name="decision_fraction_of_default_covered_by_government_insurance"/>
 				<entity name="decision_fraction_of_default_covered_by_private_insurance"/>
@@ -1010,11 +989,8 @@ This is the desired annual real GDP growth rate the policy tries to support.</do
 				<entity name="insurance_coverage_time_to_implement"/>
 				<entity name="total_insurance_coverage"/>
 			</group>
-			<aux name="fraction of loans insured" access="output" isee:autocreated="true">
-				<eqn>RAMP(insurance_coverage_level / insurance_coverage_time_to_implement,
-insurance_coverage_start_year,
-insurance_coverage_start_year + insurance_coverage_time_to_implement)
-/ 100</eqn>
+			<aux name="fraction of loans insured" ai_state="E" access="output" isee:autocreated="true">
+				<eqn>IF use_ILE_mode = 1 THEN ILE_fraction_of_loans_insured ELSE base_fraction_of_loans_insured</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="insurance coverage time\nto implement">
@@ -1055,7 +1031,7 @@ A policy parameter sets how much of climate-caused risky defaults  absorbed or f
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="decision fraction of default\ncovered by private insurance">
+			<aux name="decision fraction of default\ncovered by private insurance" ai_state="B">
 				<doc>${Policy}
 A policy parameter sets how much of climate-caused risky defaults absorbed or funded by private insurance.</doc>
 				<eqn>0</eqn>
@@ -1063,16 +1039,21 @@ A policy parameter sets how much of climate-caused risky defaults absorbed or fu
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
+			<aux name="effective decision fraction of default\ncovered by private insurance">
+				<doc>In ILE mode private insurance absorbs all insured climate-caused risky defaults, so the ILE insurance coverage lever takes effect. Outside ILE mode this is the decision fraction parameter.</doc>
+				<eqn>IF use_ILE_mode = 1 THEN 1 ELSE decision_fraction_of_default_covered_by_private_insurance</eqn>
+				<units>dmnl</units>
+			</aux>
 			<aux name="total insurance coverage">
 				<doc>This variable is the total of funding-share decisions.
 </doc>
-				<eqn>decision_fraction_of_default_covered_by_private_insurance + decision_fraction_of_default_covered_by_central_bank_insurance + decision_fraction_of_default_covered_by_government_insurance</eqn>
+				<eqn>effective_decision_fraction_of_default_covered_by_private_insurance + decision_fraction_of_default_covered_by_central_bank_insurance + decision_fraction_of_default_covered_by_government_insurance</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="fraction of default\ncovered by private insurance" access="output" isee:autocreated="true">
 				<doc>${Policy}
 A policy parameter sets how much of climate-caused risky defaults private insurance absorbs.</doc>
-				<eqn>decision_fraction_of_default_covered_by_private_insurance//total_insurance_coverage*fraction_of_loans_insured</eqn>
+				<eqn>effective_decision_fraction_of_default_covered_by_private_insurance//total_insurance_coverage*fraction_of_loans_insured</eqn>
 				<format precision="0.01"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
@@ -1094,12 +1075,13 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<units>dmnl</units>
 			</aux>
 			<group name="Energy Policy" run="false">
-				<format scale_by="auto"/>
 				<entity name="actual_tax_on_CO2e_emissions"/>
 				<entity name="biofuels_CO2e_emissions_tax_reduction_share"/>
 				<entity name="biofuels_SO2_emissions_tax_reduction_share"/>
 				<entity name="fossil_extraction_capacity_placeholder"/>
 				<entity name="fossil_production_capacity_placeholder"/>
+				<entity name="GF_share_of_ccs_capture_costs_covered_by_the_government"/>
+				<entity name="GF_share_of_ccs_storage_costs_covered_by_the_government"/>
 				<entity name="GF_tax_on_CO2e_emissions"/>
 				<entity name="GF_tax_rate_on_newly_installed_bio_energy_capacity"/>
 				<entity name="GF_tax_rate_on_newly_installed_coal_energy_production_capacity"/>
@@ -1154,7 +1136,6 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<entity name="tax_rate_on_newly_installed_wind_energy_capacity"/>
 			</group>
 			<group name="Concrete Policy Sector" run="false">
-				<format scale_by="auto"/>
 				<entity name="concrete_infrastructure_maintenance_policy"/>
 				<entity name="concrete_policy"/>
 				<entity name="concrete_residential_and_service_maintenance_policy"/>
@@ -1162,7 +1143,6 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<entity name="Residential_and_Service_buildings_longevity_policy"/>
 			</group>
 			<group name="Econ Policy Sector" run="false">
-				<format scale_by="auto"/>
 				<entity name='"three_parm_-_Implementation_time"'/>
 				<entity name='"three_parm_-_Start_Year"'/>
 				<entity name="actual_inflation_goal"/>
@@ -1197,14 +1177,12 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<entity name="wealth_tax_policy_start_year"/>
 			</group>
 			<group name="Sea level rise adaptation Policy Sector" run="false">
-				<format scale_by="auto"/>
 				<entity name="No_SLR_adaptation_strategy"/>
 				<entity name="Protection_as_SLR_adaptation_strategy"/>
 				<entity name="Retreat_as_SLR_adaptation_strategy"/>
 				<entity name="SLR_adaptation_start_year"/>
 			</group>
 			<group name="Land Use Policy Sector" run="false">
-				<format scale_by="auto"/>
 				<entity name="animal_product_efficiency_policy"/>
 				<entity name="forestation_policy"/>
 				<entity name="GF_forestation_policy"/>
@@ -1309,10 +1287,10 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<eqn>IF TIME &gt;= start_year THEN tax_on_CO2e_emissions ELSE 0</eqn>
 				<units>c$/(tCO2e/year)</units>
 			</aux>
-			<aux name="use ILE mode">
+			<aux name="use ILE mode" access="output">
 				<eqn>0</eqn>
 				<format precision="1"/>
-				<scale min="0" max="0"/>
+				<scale min="0" max="1"/>
 				<range min="0" max="1"/>
 				<units>Dimensionless</units>
 			</aux>
@@ -2100,7 +2078,7 @@ forestation_time_to_implement_second_level)</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2211,7 +2189,7 @@ https://www.nature.com/articles/s41586-024-08106-4
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -2226,7 +2204,7 @@ irrigation_fraction_start_year_first_level, irrigation_fraction_time_to_implemen
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2269,7 +2247,7 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2330,38 +2308,270 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<eqn>Government_Regulations.debt_to_gdp_level_start_year + Government_Regulations.wage_tax_policy_start_year + Government_Regulations.wealth_tax_policy_start_year + Government_Regulations.profit_tax_policy_start_year</eqn>
 				<units>years</units>
 			</isee:placeholder>
+			<isee:placeholder name="three parm -\nRate">
+				<eqn>Government_Regulations.government_debt_to_GDP_ratio_target + Government_Regulations.wage_tax_policy_input + Government_Regulations.profit_tax_policy_input + Government_Regulations.wealth_tax_policy_input</eqn>
+			</isee:placeholder>
 			<isee:placeholder name="First Level Placeholder">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_first_level + Government_Regulations.tax_on_CO2e_emissions_first_level + Government_Regulations.forestation_first_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_first_level + Government_Regulations.tax_on_CO2e_emissions_first_level + Government_Regulations.forestation_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_first_level + Government_Regulations.insurance_coverage_first_level</eqn>
 			</isee:placeholder>
 			<isee:placeholder name="Start Year First Level\nPlaceholder" isee:derived_units="true">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_start_year_first_level + Government_Regulations.tax_on_CO2e_emissions_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_start_year_first_level + Government_Regulations.forestation_start_year_first_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_start_year_first_level + Government_Regulations.tax_on_CO2e_emissions_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_start_year_first_level + Government_Regulations.forestation_start_year_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_start_year_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_start_year_first_level + Government_Regulations.insurance_coverage_start_year_first_level</eqn>
 				<units>years</units>
 			</isee:placeholder>
 			<isee:placeholder name="Time to implement first level placeholder">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_first_level + Government_Regulations.forestation_time_to_implement_first_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_first_level + Government_Regulations.forestation_time_to_implement_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_first_level + Government_Regulations.insurance_coverage_time_to_implement_first_level</eqn>
 			</isee:placeholder>
 			<isee:placeholder name="Second Level Placeholder" isee:derived_units="true">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_second_level + Government_Regulations.tax_on_CO2e_emissions_second_level + Government_Regulations.forestation_second_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_second_level + Government_Regulations.tax_on_CO2e_emissions_second_level + Government_Regulations.forestation_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_second_level + Government_Regulations.insurance_coverage_second_level</eqn>
 				<units>dmnl</units>
 			</isee:placeholder>
 			<isee:placeholder name="Start Year Second Level\nPlaceholder" isee:derived_units="true">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_start_second_level + Government_Regulations.forestation_time_to_start_second_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_start_second_level + Government_Regulations.forestation_time_to_start_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_start_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_start_second_level + Government_Regulations.insurance_coverage_time_to_start_second_level</eqn>
 				<units>years</units>
 			</isee:placeholder>
 			<isee:placeholder name="Time to implement second\nlevel placeholder">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level + Government_Regulations.forestation_time_to_implement_second_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level + Government_Regulations.forestation_time_to_implement_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_second_level + Government_Regulations.insurance_coverage_time_to_implement_second_level</eqn>
 			</isee:placeholder>
+			<aux name="GF share of ccs storage costs\ncovered by the government" ai_state="F">
+				<eqn>TIME</eqn>
+				<gf>
+					<xscale min="2020" max="2100"/>
+					<yscale min="0" max="1"/>
+					<ypts>0,0,0,0,0,0,0,0,0</ypts>
+				</gf>
+				<units>dmnl</units>
+			</aux>
+			<aux name="ILE share of ccs capture costs covered by the government" ai_state="F">
+				<eqn>SIXPARM(share_of_ccs_capture_costs_covered_by_the_government_first_level, share_of_ccs_capture_costs_covered_by_the_government_start_year_first_level, share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_first_level, share_of_ccs_capture_costs_covered_by_the_government_second_level, share_of_ccs_capture_costs_covered_by_the_government_time_to_start_second_level, share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_second_level)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="share of ccs capture costs covered\nby the government\nstart year first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>2025</eqn>
+				<format precision="1" scale_by="1"/>
+				<range min="2025" max="2100"/>
+				<units>year</units>
+			</aux>
+			<aux name="share of ccs capture costs covered\nby the government time\nto implement first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="50"/>
+				<units>Year</units>
+			</aux>
+			<aux name="share of ccs capture costs covered\nby the government first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="0.01"/>
+				<range min="0" max="1"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="share of ccs capture costs covered\nby the government time\nto start second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>125</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="125"/>
+				<units>year</units>
+			</aux>
+			<aux name="share of ccs capture costs covered\nby the government time to\nimplement second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="50"/>
+				<units>Year</units>
+			</aux>
+			<aux name="share of ccs capture costs covered\nby the government second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="0.01"/>
+				<range min="0" max="1"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="GF share of ccs capture costs\ncovered by the government" ai_state="F">
+				<eqn>TIME</eqn>
+				<gf>
+					<xscale min="2020" max="2100"/>
+					<yscale min="0" max="1"/>
+					<ypts>0,0,0,0,0,0,0,0,0</ypts>
+				</gf>
+				<units>dmnl</units>
+			</aux>
+			<aux name="share of ccs capture costs\ncovered by the government" ai_state="E" access="output">
+				<eqn>IF use_ILE_mode = 1 
+THEN ILE_share_of_ccs_capture_costs_covered_by_the_government 
+ELSE GF_share_of_ccs_capture_costs_covered_by_the_government</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="ILE share of ccs storage costs covered by the government" ai_state="F">
+				<eqn>SIXPARM(share_of_ccs_storage_costs_covered_by_the_government_first_level, share_of_ccs_storage_costs_covered_by_the_government_start_year_first_level, share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_first_level, share_of_ccs_storage_costs_covered_by_the_government_second_level, share_of_ccs_storage_costs_covered_by_the_government_time_to_start_second_level, share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_second_level)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="share of ccs storage costs covered\nby the government\nstart year first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>2025</eqn>
+				<format precision="1" scale_by="1"/>
+				<range min="2025" max="2100"/>
+				<units>year</units>
+			</aux>
+			<aux name="share of ccs storage costs covered\nby the government time\nto implement first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="50"/>
+				<units>Year</units>
+			</aux>
+			<aux name="share of ccs storage costs covered\nby the government first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="0.01"/>
+				<range min="0" max="1"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="share of ccs storage costs covered\nby the government time\nto start second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>125</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="125"/>
+				<units>year</units>
+			</aux>
+			<aux name="share of ccs storage costs covered\nby the government time to\nimplement second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="50"/>
+				<units>Year</units>
+			</aux>
+			<aux name="share of ccs storage costs covered\nby the government second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="0.01"/>
+				<range min="0" max="1"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="base fraction of loans insured" ai_state="F" access="output" isee:autocreated="true">
+				<eqn>RAMP(insurance_coverage_level / insurance_coverage_time_to_implement,
+insurance_coverage_start_year,
+insurance_coverage_start_year + insurance_coverage_time_to_implement)
+/ 100</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="ILE fraction of loans insured" ai_state="F">
+				<eqn>SIXPARM(insurance_coverage_first_level, insurance_coverage_start_year_first_level, insurance_coverage_time_to_implement_first_level, insurance_coverage_second_level, insurance_coverage_time_to_start_second_level, insurance_coverage_time_to_implement_second_level) / 100</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="insurance coverage\nstart year first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>2030</eqn>
+				<format precision="1" scale_by="1"/>
+				<range min="2025" max="2100"/>
+				<units>year</units>
+			</aux>
+			<aux name="insurance coverage time\nto implement first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>1</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="1" max="50"/>
+				<units>Year</units>
+			</aux>
+			<aux name="insurance coverage first level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="1"/>
+				<range min="0" max="100"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="insurance coverage time\nto start second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>125</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="5" max="125"/>
+				<units>year</units>
+			</aux>
+			<aux name="insurance coverage time\nto implement second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>10</eqn>
+				<format precision="1" suffix=" years"/>
+				<range min="1" max="50"/>
+				<units>Year</units>
+			</aux>
+			<aux name="insurance coverage second level" ai_state="F">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="1"/>
+				<range min="0" max="100"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="minimum percentage of\ntaxes spent by government policy">
+				<doc>${Policy}
+</doc>
+				<eqn>0.9*100</eqn>
+				<format precision="1" display_as="percent"/>
+				<range min="50" max="100"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="wealth tax policy input">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="0.1" display_as="percent"/>
+				<range min="0" max="2"/>
+				<units>1/year</units>
+			</aux>
+			<aux name="profit tax policy input">
+				<doc>${Policy}
+</doc>
+				<eqn>32.7</eqn>
+				<format precision="1" display_as="percent"/>
+				<range min="0" max="100"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="wage tax policy input">
+				<doc>${Policy}
+</doc>
+				<eqn>21.8</eqn>
+				<format precision="1" display_as="percent"/>
+				<range min="5" max="50"/>
+				<units>dmnl</units>
+			</aux>
 		</variables>
 		<views>
 			<style>
 				<isee:loop_indicator text_align="left"/>
+				<graph font_color="white" font_size="14pt" axis_color="white" grid_color="white" axis_title_font_color="white" axis_title_font_size="14pt" axis_label_font_color="white" axis_label_font_size="12pt">
+					<isee:series_styles>
+						<isee:series_style color="#00FFB3" thickness="1"/>
+						<isee:series_style color="#FF6666" thickness="1"/>
+						<isee:series_style color="#CC66FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#66FFFF" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF9966" thickness="1"/>
+						<isee:series_style color="white" thickness="1" pen_style="dot_dashed"/>
+					</isee:series_styles>
+				</graph>
 				<isee:date_time_input background="white" font_size="10pt"/>
 				<isee:dropdown_input background="white"/>
 				<isee:data_manager_widget background="white" font_size="10pt"/>
 				<isee:chat_bot_widget background="white" font_size="10pt"/>
 				<gauge num_minor_ticks="11"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="6" isee:page_rows="9" isee:scroll_x="2091" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="6" isee:page_rows="9" isee:scroll_y="73.3333" zoom="60" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style>
 					<graph>
 						<isee:series_styles>
@@ -2383,34 +2593,34 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				</style>
 				<aux label_side="top" x="1044.79" y="1218.09" name="forestation policy"/>
 				<aux x="639.25" y="50" name="start year"/>
-				<aux x="3819.56" y="1015.44" name="rate of decommissioning oil fossil\nfuel extraction capital"/>
-				<aux x="3815.95" y="938.031" name="rate of decommissioning coal fossil\nfuel extraction capital"/>
-				<aux x="3819.56" y="1081.64" name="rate of decommissioning gas fossil\nfuel extraction capital"/>
-				<aux label_side="top" x="2220.2" y="907.167" name="tax on CO2e emissions"/>
-				<aux x="3874.67" y="1319" name="tax on SO2 emissions"/>
-				<text_box uid="1" x="1926.11" y="807.17" width="164.32" height="94.66">Tax for emissions that cause increase in global warming.
+				<aux x="3739.06" y="941.94" name="rate of decommissioning oil fossil\nfuel extraction capital"/>
+				<aux x="3735.45" y="864.531" name="rate of decommissioning coal fossil\nfuel extraction capital"/>
+				<aux x="3739.06" y="1008.14" name="rate of decommissioning gas fossil\nfuel extraction capital"/>
+				<aux label_side="top" x="2220.7" y="904.667" name="tax on CO2e emissions"/>
+				<aux x="3775.17" y="1178" name="tax on SO2 emissions"/>
+				<text_box uid="1" x="1926.61" y="804.67" width="164.32" height="94.66">Tax for emissions that cause increase in global warming.
 CO2e consists of 
 CO2 1:1
 CH4 1:27.9
 N2O 1:273</text_box>
-				<text_box uid="2" x="2572.72" y="823.698" width="131.778" height="32.6663">Tax for SO2 emissions 
+				<text_box uid="2" x="2573.22" y="821.198" width="131.778" height="32.6663">Tax for SO2 emissions 
 (air pollution)</text_box>
-				<text_box text_align="center" uid="3" x="3669.57" y="1556.33" width="301.806" height="29.6667">Budgetary Limits to Subsidies as % of real GDP</text_box>
-				<aux x="3979.44" y="938.031" name="Moratorium on fossil energy year"/>
-				<aux label_side="top" x="2222.75" y="1501.5" name="tax rate on newly installed\nhydropower capacity"/>
-				<aux label_side="top" x="2779.61" y="1625" name="tax rate on newly installed\nnuclear energy capacity"/>
-				<aux label_side="top" x="2222.75" y="1087.5" name="tax rate on newly installed\ncoal extraction capacity"/>
-				<aux label_side="top" x="2779.61" y="1087.5" name="tax rate on newly installed\ncoal energy production capacity"/>
-				<text_box uid="4" x="3491.24" y="1594.66" width="77.2222" height="21.3333">Fossil Fuel</text_box>
-				<text_box uid="5" x="3640.74" y="1594.66" width="77.2222" height="21.3333">Fossil Energy</text_box>
-				<text_box uid="6" x="3875.04" y="1595.55" width="119.056" height="19.5555">Renewable Energy</text_box>
-				<aux label_side="top" x="2222.75" y="1212" name="tax rate on newly installed\noil extraction capacity"/>
-				<aux label_side="top" x="2779.61" y="1220.33" name="tax rate on newly installed\noil energy production capacity"/>
-				<aux label_side="top" x="2222.75" y="1357" name="tax rate on newly installed\ngas extraction capacity"/>
-				<aux label_side="top" x="2779.61" y="1357" name="tax rate on newly installed\ngas energy production capacity"/>
-				<text_box uid="8" x="2113.55" y="806.855" width="384.889" height="26.3526">Taxes on Emissions (currently only in Energy Sector)</text_box>
-				<text_box uid="9" x="3779" y="898.379" width="260" height="26.4757">Decommissioning of fossil fuels</text_box>
-				<aux label_side="top" x="2779.61" y="1484.29" name="tax rate on newly installed\nbio energy capacity"/>
+				<text_box text_align="center" uid="3" x="3813.07" y="2123.83" width="301.806" height="29.6667">Budgetary Limits to Subsidies as % of real GDP</text_box>
+				<aux x="3898.94" y="864.531" name="Moratorium on fossil energy year"/>
+				<aux label_side="top" x="2223.25" y="1499" name="tax rate on newly installed\nhydropower capacity"/>
+				<aux label_side="top" x="2780.11" y="1622.5" name="tax rate on newly installed\nnuclear energy capacity"/>
+				<aux label_side="top" x="2223.25" y="1085" name="tax rate on newly installed\ncoal extraction capacity"/>
+				<aux label_side="top" x="2780.11" y="1085" name="tax rate on newly installed\ncoal energy production capacity"/>
+				<text_box uid="4" x="3634.74" y="2162.16" width="77.2222" height="21.3333">Fossil Fuel</text_box>
+				<text_box uid="5" x="3784.24" y="2162.16" width="182.222" height="21.3333">Fossil Energy</text_box>
+				<text_box uid="6" x="4018.54" y="2163.05" width="119.056" height="19.5555">Renewable Energy</text_box>
+				<aux label_side="top" x="2223.25" y="1209.5" name="tax rate on newly installed\noil extraction capacity"/>
+				<aux label_side="top" x="2780.11" y="1217.83" name="tax rate on newly installed\noil energy production capacity"/>
+				<aux label_side="top" x="2223.25" y="1354.5" name="tax rate on newly installed\ngas extraction capacity"/>
+				<aux label_side="top" x="2780.11" y="1354.5" name="tax rate on newly installed\ngas energy production capacity"/>
+				<text_box uid="8" x="2114.05" y="804.355" width="384.889" height="26.3526">Taxes on Emissions (currently only in Energy Sector)</text_box>
+				<text_box uid="9" x="3698.5" y="824.879" width="260" height="26.4757">Decommissioning of fossil fuels</text_box>
+				<aux label_side="top" x="2780.11" y="1481.79" name="tax rate on newly installed\nbio energy capacity"/>
 				<aux x="221.82" y="214.824" name="concrete residential and service\nmaintenance policy"/>
 				<aux x="221.82" y="285.717" name="concrete infrastructure maintenance policy"/>
 				<aux x="1136.21" y="874.129" name="switch animal product\nefficiency policy"/>
@@ -2420,19 +2630,19 @@ N2O 1:273</text_box>
 				<aux x="1044.79" y="1456.13" name="switch non agricultural\nwater use policy"/>
 				<aux label_side="top" x="1044.79" y="1407.08" name="non agricultural\nwater use policy"/>
 				<aux label_side="bottom" x="1327.95" y="874.129" name="irrigation efficiency multiplier"/>
-				<text_box uid="10" x="4170.45" y="960.087" width="192.5" height="26.3333">CCS of emissions from Energy</text_box>
-				<aux x="4261.83" y="995.42" name="minimum share of coal emissions stored"/>
-				<aux x="4262.67" y="1055.17" name="minimum share of oil\nemissions stored"/>
-				<aux x="4262.67" y="1112.78" name="minimum share of gas\nemissions stored"/>
-				<aux x="4010.79" y="1244.17" name="biofuels CO2e emissions tax reduction share"/>
-				<aux x="4010.79" y="1319" name="biofuels SO2 emissions\ntax reduction share"/>
+				<text_box uid="10" x="4250.95" y="884.587" width="192.5" height="26.3333">CCS of emissions from Energy</text_box>
+				<aux x="4342.33" y="919.92" name="minimum share of coal emissions stored"/>
+				<aux x="4343.17" y="979.67" name="minimum share of oil\nemissions stored"/>
+				<aux x="4343.17" y="1037.28" name="minimum share of gas\nemissions stored"/>
+				<aux x="3911.29" y="1103.17" name="biofuels CO2e emissions tax reduction share"/>
+				<aux x="3911.29" y="1178" name="biofuels SO2 emissions\ntax reduction share"/>
 				<aux label_side="top" x="1363.5" y="2112.02" name="inflation goal policy"/>
 				<aux label_side="top" x="1554" y="2103.45" name="unemployment goal policy"/>
-				<isee:placeholder x="3426.94" y="1102" name="fossil extraction\ncapacity placeholder"/>
-				<isee:placeholder x="3581.72" y="1102" name="fossil production\ncapacity placeholder"/>
-				<isee:placeholder x="3806.11" y="1169.78" name="renewable capacity placeholder"/>
-				<isee:placeholder x="4005.94" y="1050.14" name="rate of decommissioning\nextraction capital"/>
-				<isee:placeholder x="4266.7" y="1260.37" name="share of emissions stored"/>
+				<isee:placeholder x="3346.44" y="1028.5" name="fossil extraction\ncapacity placeholder"/>
+				<isee:placeholder x="3501.22" y="1028.5" name="fossil production\ncapacity placeholder"/>
+				<isee:placeholder x="3725.61" y="1096.28" name="renewable capacity placeholder"/>
+				<isee:placeholder x="3925.44" y="976.64" name="rate of decommissioning\nextraction capital"/>
+				<isee:placeholder x="4347.2" y="1184.87" name="share of emissions stored"/>
 				<aux x="942.611" y="1758.36" name="wage tax policy"/>
 				<aux x="942.611" y="1703.5" name="switch wage tax policy"/>
 				<aux x="1150.54" y="1758.36" name="profit tax policy"/>
@@ -2443,6 +2653,11 @@ N2O 1:273</text_box>
 				<aux x="1341.83" y="1758.36" name="wealth tax policy"/>
 				<aux label_side="top" x="816.917" y="2121.86" name="government debt to\nGDP ratio target"/>
 				<aux x="1547" y="1703.5" name="minimum percentage of\ntaxes spent by government"/>
+				<aux x="1617" y="1758.36" name="minimum percentage of\ntaxes spent by government policy"/>
+				<connector uid="280" angle="142">
+					<from>minimum_percentage_of_taxes_spent_by_government_policy</from>
+					<to>minimum_percentage_of_taxes_spent_by_government</to>
+				</connector>
 				<isee:placeholder x="495.5" y="246.542" name="concrete policy"/>
 				<aux x="1011.33" y="263.466" name="No SLR adaptation strategy"/>
 				<aux x="1011.33" y="325.966" name="Protection as SLR\nadaptation strategy"/>
@@ -2498,8 +2713,8 @@ N2O 1:273</text_box>
 					<from>historical_unemployment_goal</from>
 					<to>actual_unemployment_goal</to>
 				</connector>
-				<aux label_side="top" x="2779.61" y="1752.5" name="tax rate on newly installed\nsolar energy capacity"/>
-				<aux label_side="top" x="2779.61" y="1891" name="tax rate on newly installed\nwind energy capacity"/>
+				<aux label_side="top" x="2780.11" y="1750" name="tax rate on newly installed\nsolar energy capacity"/>
+				<aux label_side="top" x="2780.11" y="1888.5" name="tax rate on newly installed\nwind energy capacity"/>
 				<aux x="1011.33" y="476.796" name="SLR adaptation start year"/>
 				<aux label_side="bottom" x="1554" y="2292.19" name="time to start\ncentral bank\nunemployment policy"/>
 				<connector uid="44" angle="35.7161">
@@ -2516,11 +2731,10 @@ N2O 1:273</text_box>
 				<aux x="1150.54" y="1885.11" name="profit tax policy\nstart year"/>
 				<aux x="1341.83" y="1812.36" name="time to implement\nwealth tax policy"/>
 				<aux x="1341.83" y="1885.11" name="wealth tax policy\nstart year"/>
-				<aux x="4266.7" y="1336.5" name="share of ccs capture costs\ncovered by the government"/>
-				<aux x="4270" y="1488.44" name="Maximum investment into CCS as share of private investment"/>
+				<aux x="4277.5" y="1863.94" name="Maximum investment into CCS as share of private investment"/>
 				<aux x="1522.11" y="952.163" name="sustainable farming\npolicy"/>
 				<aux x="1522.11" y="874.129" name="switch sustainable farming policy"/>
-				<aux x="4266.7" y="1413.92" name="share of ccs storage costs\ncovered by the government"/>
+				<aux label_side="top" x="3911.29" y="1585.42" name="share of ccs storage costs\ncovered by the government"/>
 				<aux color="black" background="#00F900" font_color="black" x="1279" y="241.76" name="central bank led investment\npolicy start year"/>
 				<group locked="true" color="black" font_color="black" x="1197.79" y="75.1883" width="1028.88" height="489.086" name="Climate-driven default\npublic investment policy"/>
 				<aux color="black" background="#00F900" font_color="black" x="1465.66" y="249.848" name="government run investment\npolicy start year"/>
@@ -2546,81 +2760,81 @@ N2O 1:273</text_box>
 					<from>share_of_public_investments_financed_by_rent_taxation</from>
 					<to>sum_of_public_investment_tax_share</to>
 				</connector>
-				<aux color="black" background="#FFD479" font_color="black" x="1453.09" y="475.654" name="growth rate target for\ngovernment public investments"/>
-				<aux background="white" label_side="bottom" x="4270" y="1558.57" name="share of excess atmospheric\nCO2 stored"/>
-				<group locked="true" color="black" font_color="black" x="2482.33" y="75.285" width="751.311" height="659.022" name="Climate-driven default\ninsurance policy"/>
-				<aux color="black" background="#00F900" font_color="black" x="2832.31" y="452.554" name="fraction of loans insured"/>
-				<aux color="black" background="#D4FB79" font_color="black" label_side="bottom" x="3026.03" y="556.371" name="insurance coverage time\nto implement"/>
-				<connector uid="57" angle="151.813">
-					<from>insurance_coverage_time_to_implement</from>
-					<to>fraction_of_loans_insured</to>
+				<aux color="black" background="#FFD479" font_color="black" x="1447.66" y="394.474" name="growth rate target for\ngovernment public investments"/>
+				<aux background="white" label_side="bottom" x="4277.5" y="1934.07" name="share of excess atmospheric\nCO2 stored"/>
+				<group locked="true" color="black" font_color="black" x="2482.33" y="75.285" width="751.311" height="659.022" name="Climate-driven default\ninsurance policy">
+					<item uid="272"/>
+					<item uid="273"/>
+				</group>
+				<aux color="black" background="#00F900" font_color="black" label_side="left" x="2832.31" y="452.554" name="fraction of loans insured"/>
+				<aux color="black" background="#D4FB79" font_color="black" label_side="bottom" x="2984.28" y="682.172" name="insurance coverage time\nto implement"/>
+				<aux color="black" background="#D4FB79" font_color="black" label_side="bottom" x="2672.64" y="682.172" name="insurance coverage\nstart year"/>
+				<aux color="black" background="#D4FB79" font_color="black" label_side="bottom" x="2832.31" y="682.172" name="insurance coverage level"/>
+				<aux color="black" background="#D4FB79" font_color="black" label_side="top" x="3008.03" y="228.745" name="decision fraction of default\ncovered by government insurance"/>
+				<aux color="black" background="#D4FB79" font_color="black" label_side="top" x="2832.31" y="175.866" name="decision fraction of default\ncovered by central\nbank insurance"/>
+				<aux color="black" background="#D4FB79" font_color="black" label_side="top" x="2633.39" y="231.745" name="decision fraction of default\ncovered by private insurance"/>
+				<aux color="black" background="#00F900" font_color="black" x="2832.31" y="274.647" name="total insurance coverage"/>
+				<aux label_side="left" x="2633.39" y="291.71" name="effective decision fraction of default\ncovered by private insurance"/>
+				<connector uid="281" angle="270">
+					<from>decision_fraction_of_default_covered_by_private_insurance</from>
+					<to>effective_decision_fraction_of_default_covered_by_private_insurance</to>
 				</connector>
-				<aux color="black" background="#D4FB79" font_color="black" label_side="bottom" x="2697.08" y="552.589" name="insurance coverage\nstart year"/>
-				<connector uid="58" angle="30.0558">
-					<from>insurance_coverage_start_year</from>
-					<to>fraction_of_loans_insured</to>
+				<connector uid="282" angle="8.5">
+					<from>effective_decision_fraction_of_default_covered_by_private_insurance</from>
+					<to>total_insurance_coverage</to>
 				</connector>
-				<aux color="black" background="#D4FB79" font_color="black" label_side="bottom" x="2836.11" y="556.371" name="insurance coverage level"/>
-				<connector uid="59" angle="85.4652">
-					<from>insurance_coverage_level</from>
-					<to>fraction_of_loans_insured</to>
+				<connector uid="283" angle="270">
+					<from>effective_decision_fraction_of_default_covered_by_private_insurance</from>
+					<to>fraction_of_default_covered_by_private_insurance</to>
 				</connector>
-				<aux color="black" background="#D4FB79" font_color="black" label_side="top" x="3012.69" y="220.033" name="decision fraction of default\ncovered by government insurance"/>
-				<aux color="black" background="#D4FB79" font_color="black" label_side="top" x="2836.52" y="220.033" name="decision fraction of default\ncovered by central\nbank insurance"/>
-				<aux color="black" background="#D4FB79" font_color="black" label_side="top" x="2651.39" y="227.078" name="decision fraction of default\ncovered by private insurance"/>
-				<aux color="black" background="#00F900" font_color="black" x="2836.11" y="286.314" name="total insurance coverage"/>
-				<connector uid="60" angle="200.574">
+				<connector uid="284" angle="353">
+					<from>use_ILE_mode</from>
+					<to>effective_decision_fraction_of_default_covered_by_private_insurance</to>
+				</connector>
+				<connector uid="60" angle="194.64">
 					<from>decision_fraction_of_default_covered_by_government_insurance</from>
 					<to>total_insurance_coverage</to>
 				</connector>
-				<connector uid="61" angle="269.646">
+				<connector uid="61" angle="270">
 					<from>decision_fraction_of_default_covered_by_central_bank_insurance</from>
 					<to>total_insurance_coverage</to>
 				</connector>
-				<connector uid="62" angle="342.22">
-					<from>decision_fraction_of_default_covered_by_private_insurance</from>
-					<to>total_insurance_coverage</to>
-				</connector>
-				<aux color="black" background="#00F900" font_color="black" label_side="bottom" x="2651.39" y="351.675" name="fraction of default\ncovered by private insurance"/>
-				<connector uid="63" angle="150.856">
+				<aux color="black" background="#00F900" font_color="black" label_side="bottom" x="2633.39" y="351.675" name="fraction of default\ncovered by private insurance"/>
+				<connector uid="63" angle="153.109">
 					<from>fraction_of_loans_insured</from>
 					<to>fraction_of_default_covered_by_private_insurance</to>
 				</connector>
-				<connector uid="64" angle="199.486">
+				<connector uid="64" angle="201.168">
 					<from>total_insurance_coverage</from>
 					<to>fraction_of_default_covered_by_private_insurance</to>
 				</connector>
-				<connector uid="65" angle="270">
-					<from>decision_fraction_of_default_covered_by_private_insurance</from>
-					<to>fraction_of_default_covered_by_private_insurance</to>
-				</connector>
-				<aux color="black" background="#00F900" font_color="black" label_side="bottom" x="2838.38" y="351.675" name="fraction of default covered\nby central bank insurance"/>
-				<connector uid="66" angle="86.5566">
+				<aux color="black" background="#00F900" font_color="black" label_side="bottom" x="2832.31" y="351.675" name="fraction of default covered\nby central bank insurance"/>
+				<connector uid="66" angle="90">
 					<from>fraction_of_loans_insured</from>
 					<to>fraction_of_default_covered_by_central_bank_insurance</to>
 				</connector>
-				<connector uid="67" angle="271.989">
+				<connector uid="67" angle="270">
 					<from>total_insurance_coverage</from>
 					<to>fraction_of_default_covered_by_central_bank_insurance</to>
 				</connector>
-				<connector uid="68" angle="234.155">
+				<connector uid="68" angle="233.346">
 					<from>decision_fraction_of_default_covered_by_central_bank_insurance</from>
 					<to>fraction_of_default_covered_by_central_bank_insurance</to>
 				</connector>
 				<aux color="black" background="#00F900" font_color="black" label_side="bottom" x="3008.03" y="351.675" name="fraction of default covered\nby government insurance"/>
-				<connector uid="69" angle="29.8597">
+				<connector uid="69" angle="29.0355">
 					<from>fraction_of_loans_insured</from>
 					<to>fraction_of_default_covered_by_government_insurance</to>
 				</connector>
-				<connector uid="70" angle="339.184">
+				<connector uid="70" angle="336.33">
 					<from>total_insurance_coverage</from>
 					<to>fraction_of_default_covered_by_government_insurance</to>
 				</connector>
-				<connector uid="71" angle="267.973">
+				<connector uid="71" angle="270">
 					<from>decision_fraction_of_default_covered_by_government_insurance</from>
 					<to>fraction_of_default_covered_by_government_insurance</to>
 				</connector>
-				<group locked="true" color="black" font_color="black" x="1921.5" y="805" width="2528.33" height="1460.22" name="Energy Policy">
+				<group locked="true" color="black" font_color="black" x="1922" y="802.5" width="2528.33" height="1697.72" name="Energy Policy">
 					<item uid="1"/>
 					<item uid="10"/>
 					<item uid="104"/>
@@ -2644,6 +2858,10 @@ N2O 1:273</text_box>
 					<item uid="205"/>
 					<item uid="209"/>
 					<item uid="210"/>
+					<item uid="247"/>
+					<item uid="248"/>
+					<item uid="258"/>
+					<item uid="259"/>
 					<item uid="3"/>
 					<item uid="4"/>
 					<item uid="5"/>
@@ -2668,21 +2886,21 @@ N2O 1:273</text_box>
 					<item uid="236"/>
 					<item uid="237"/>
 				</group>
-				<text_box uid="72" x="4068.82" y="1595.55" width="119.056" height="19.5555">Nuclear Energy</text_box>
-				<aux x="3515.14" y="1634.51" name="Max Share of GDP expended for Coal Extraction Subsidies"/>
-				<aux x="3515.14" y="1701.19" name="Max Share of GDP expended for\nOil Extraction Subsidies"/>
-				<aux x="3515.14" y="1766.74" name="Max Share of GDP expended for\nGas Extraction Subsidies"/>
-				<aux x="3680.7" y="1634.52" name="Max Share of GDP expended for\nCoal Energy Conversion Capital"/>
-				<aux x="3680.7" y="1701.19" name="Max Share of GDP expended for\nOil Energy Conversion Capital"/>
-				<aux x="3680.7" y="1766.75" name="Max Share of GDP expended for\nGas Energy Conversion Capital"/>
-				<aux x="3916.86" y="1634.52" name="Max Share of GDP expended for\nSolar Energy Subsidies"/>
-				<aux x="3916.86" y="1701.19" name="Max Share of GDP expended for\nWind Energy Subsidies"/>
-				<aux x="3916.86" y="1766.75" name="Max Share of GDP expended for\nHydro Energy Subsidies"/>
-				<aux x="3916.86" y="1831.63" name="Max Share of GDP expended for\nBio Energy Subsidies"/>
-				<aux x="4118.97" y="1634.52" name="Max Share of GDP expended for\nNuclear Energy Subsidies"/>
-				<aux x="4262.67" y="1175.1" name="minimum share of biofuel process\nemissions stored"/>
-				<aux x="4261.83" y="906.379" name="SWITCH Use Endogenous\nStorage Choice"/>
-				<aux x="2087.35" y="942" name="actual tax on CO2e emissions"/>
+				<text_box uid="72" x="4212.32" y="2163.05" width="119.056" height="19.5555">Nuclear Energy</text_box>
+				<aux x="3658.64" y="2202.01" name="Max Share of GDP expended for Coal Extraction Subsidies"/>
+				<aux x="3658.64" y="2268.69" name="Max Share of GDP expended for\nOil Extraction Subsidies"/>
+				<aux x="3658.64" y="2334.24" name="Max Share of GDP expended for\nGas Extraction Subsidies"/>
+				<aux x="3824.2" y="2202.02" name="Max Share of GDP expended for\nCoal Energy Conversion Capital"/>
+				<aux x="3824.2" y="2268.69" name="Max Share of GDP expended for\nOil Energy Conversion Capital"/>
+				<aux x="3824.2" y="2334.25" name="Max Share of GDP expended for\nGas Energy Conversion Capital"/>
+				<aux x="4060.36" y="2202.02" name="Max Share of GDP expended for\nSolar Energy Subsidies"/>
+				<aux x="4060.36" y="2268.69" name="Max Share of GDP expended for\nWind Energy Subsidies"/>
+				<aux x="4060.36" y="2334.25" name="Max Share of GDP expended for\nHydro Energy Subsidies"/>
+				<aux x="4060.36" y="2399.13" name="Max Share of GDP expended for\nBio Energy Subsidies"/>
+				<aux x="4262.47" y="2202.02" name="Max Share of GDP expended for\nNuclear Energy Subsidies"/>
+				<aux x="4343.17" y="1099.6" name="minimum share of biofuel process\nemissions stored"/>
+				<aux x="4342.33" y="830.879" name="SWITCH Use Endogenous\nStorage Choice"/>
+				<aux x="2087.85" y="939.5" name="actual tax on CO2e emissions"/>
 				<connector uid="74" angle="194.692">
 					<from>tax_on_CO2e_emissions</from>
 					<to>actual_tax_on_CO2e_emissions</to>
@@ -2725,7 +2943,7 @@ N2O 1:273</text_box>
 					<from>tax_on_CO2e_emissions_second_level</from>
 					<to>ILE_tax_on_CO2e_emissions</to>
 				</connector>
-				<aux x="2220.2" y="974.115" name="GF tax on CO2e emissions"/>
+				<aux x="2220.7" y="971.615" name="GF tax on CO2e emissions"/>
 				<connector uid="82" angle="90">
 					<from>GF_tax_on_CO2e_emissions</from>
 					<to>tax_on_CO2e_emissions</to>
@@ -2773,7 +2991,7 @@ N2O 1:273</text_box>
 					<from>tax_rate_on_newly_installed_coal_extraction_capacity_second_level</from>
 					<to>ILE_tax_rate_on_newly_installed_coal_extraction_capacity</to>
 				</connector>
-				<aux x="2052.75" y="1087.5" name="GF tax rate on newly installed\ncoal extraction capacity"/>
+				<aux x="2053.25" y="1085" name="GF tax rate on newly installed\ncoal extraction capacity"/>
 				<connector uid="93" angle="0">
 					<from>GF_tax_rate_on_newly_installed_coal_extraction_capacity</from>
 					<to>tax_rate_on_newly_installed_coal_extraction_capacity</to>
@@ -2821,7 +3039,7 @@ N2O 1:273</text_box>
 					<from>tax_rate_on_newly_installed_oil_extraction_capacity_second_level</from>
 					<to>ILE_tax_rate_on_newly_installed_oil_extraction_capacity</to>
 				</connector>
-				<aux x="2052.75" y="1212" name="GF tax rate on newly installed\noil extraction capacity"/>
+				<aux x="2053.25" y="1209.5" name="GF tax rate on newly installed\noil extraction capacity"/>
 				<connector uid="106" angle="0">
 					<from>GF_tax_rate_on_newly_installed_oil_extraction_capacity</from>
 					<to>tax_rate_on_newly_installed_oil_extraction_capacity</to>
@@ -2869,7 +3087,7 @@ N2O 1:273</text_box>
 					<from>tax_rate_on_newly_installed_gas_extraction_capacity_second_level</from>
 					<to>ILE_tax_rate_on_newly_installed_gas_extraction_capacity</to>
 				</connector>
-				<aux x="2070.75" y="1357" name="GF tax rate on newly installed\ngas extraction capacity"/>
+				<aux x="2071.25" y="1354.5" name="GF tax rate on newly installed\ngas extraction capacity"/>
 				<connector uid="117" angle="354.328">
 					<from>GF_tax_rate_on_newly_installed_gas_extraction_capacity</from>
 					<to>tax_rate_on_newly_installed_gas_extraction_capacity</to>
@@ -2917,7 +3135,7 @@ N2O 1:273</text_box>
 					<from>tax_rate_on_newly_installed_coal_energy_production_capacity_second_level</from>
 					<to>ILE_tax_rate_on_newly_installed_coal_energy_production_capacity</to>
 				</connector>
-				<aux label_side="bottom" x="2638.61" y="1087.5" name="GF tax rate on newly installed\ncoal energy production capacity"/>
+				<aux label_side="bottom" x="2639.11" y="1085" name="GF tax rate on newly installed\ncoal energy production capacity"/>
 				<connector uid="128" angle="0">
 					<from>GF_tax_rate_on_newly_installed_coal_energy_production_capacity</from>
 					<to>tax_rate_on_newly_installed_coal_energy_production_capacity</to>
@@ -2965,7 +3183,7 @@ N2O 1:273</text_box>
 					<from>tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_second_level</from>
 					<to>ILE_tax_rate_on_newly_installed_oil_energy_production_capacity</to>
 				</connector>
-				<aux label_side="bottom" x="2638.61" y="1220.33" name="GF tax rate on newly installed\noil energy production capacity"/>
+				<aux label_side="bottom" x="2639.11" y="1217.83" name="GF tax rate on newly installed\noil energy production capacity"/>
 				<connector uid="137" angle="0">
 					<from>GF_tax_rate_on_newly_installed_oil_energy_production_capacity</from>
 					<to>tax_rate_on_newly_installed_oil_energy_production_capacity</to>
@@ -3013,7 +3231,7 @@ N2O 1:273</text_box>
 					<from>tax_rate_on_newly_installed_gas_energy_production_capacity_second_level</from>
 					<to>ILE_tax_rate_on_newly_installed_gas_energy_production_capacity</to>
 				</connector>
-				<aux x="2638.61" y="1357" name="GF tax rate on newly installed\ngas energy production capacity"/>
+				<aux x="2639.11" y="1354.5" name="GF tax rate on newly installed\ngas energy production capacity"/>
 				<connector uid="150" angle="180">
 					<from>
 						<alias uid="148"/>
@@ -3061,7 +3279,7 @@ N2O 1:273</text_box>
 					<from>tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level</from>
 					<to>ILE_tax_rate_on_newly_installed_hydropower_capacity</to>
 				</connector>
-				<aux x="2074.08" y="1501.5" name="GF tax rate on newly installed\nhydropower capacity"/>
+				<aux x="2074.58" y="1499" name="GF tax rate on newly installed\nhydropower capacity"/>
 				<connector uid="161" angle="0">
 					<from>GF_tax_rate_on_newly_installed_hydropower_capacity</from>
 					<to>tax_rate_on_newly_installed_hydropower_capacity</to>
@@ -3233,7 +3451,7 @@ N2O 1:273</text_box>
 					<from>forestation_time_to_start_second_level</from>
 					<to>ILE_forestation_policy</to>
 				</connector>
-				<aux label_side="bottom" x="2638.61" y="1484.29" name="GF tax rate on newly installed\nbio energy capacity"/>
+				<aux label_side="bottom" x="2639.11" y="1481.79" name="GF tax rate on newly installed\nbio energy capacity"/>
 				<connector uid="196" angle="0">
 					<from>GF_tax_rate_on_newly_installed_bio_energy_capacity</from>
 					<to>tax_rate_on_newly_installed_bio_energy_capacity</to>
@@ -3250,7 +3468,7 @@ N2O 1:273</text_box>
 					</from>
 					<to>tax_rate_on_newly_installed_bio_energy_capacity</to>
 				</connector>
-				<aux label_side="bottom" x="2638.61" y="1625" name="GF tax rate on newly installed\nnuclear energy capacity"/>
+				<aux label_side="bottom" x="2639.11" y="1622.5" name="GF tax rate on newly installed\nnuclear energy capacity"/>
 				<connector uid="201" angle="0">
 					<from>GF_tax_rate_on_newly_installed_nuclear_energy_capacity</from>
 					<to>tax_rate_on_newly_installed_nuclear_energy_capacity</to>
@@ -3267,7 +3485,7 @@ N2O 1:273</text_box>
 					</from>
 					<to>tax_rate_on_newly_installed_nuclear_energy_capacity</to>
 				</connector>
-				<aux label_side="bottom" x="2638.61" y="1752.5" name="GF tax rate on newly installed\nsolar energy capacity"/>
+				<aux label_side="bottom" x="2639.11" y="1750" name="GF tax rate on newly installed\nsolar energy capacity"/>
 				<connector uid="206" angle="0">
 					<from>GF_tax_rate_on_newly_installed_solar_energy_capacity</from>
 					<to>tax_rate_on_newly_installed_solar_energy_capacity</to>
@@ -3284,7 +3502,7 @@ N2O 1:273</text_box>
 					</from>
 					<to>tax_rate_on_newly_installed_solar_energy_capacity</to>
 				</connector>
-				<aux x="2638.61" y="1891" name="GF tax rate on newly installed\nwind\nenergy capacity"/>
+				<aux x="2639.11" y="1888.5" name="GF tax rate on newly installed\nwind\nenergy capacity"/>
 				<connector uid="211" angle="0">
 					<from>GF_tax_rate_on_newly_installed_wind_energy_capacity</from>
 					<to>tax_rate_on_newly_installed_wind_energy_capacity</to>
@@ -3397,88 +3615,261 @@ N2O 1:273</text_box>
 				</connector>
 				<aux background="lime" x="1341.83" y="1703.5" name="switch wealth tax policy"/>
 				<aux background="#AAFF00" x="945.25" y="2007.64" name="switch government\ndebt to GDP ratio"/>
+				<aux x="1012.61" y="1730.93" name="wage tax policy input"/>
+				<connector uid="277" angle="220">
+					<from>wage_tax_policy_input</from>
+					<to>wage_tax_policy</to>
+				</connector>
+				<aux x="1220.54" y="1730.93" name="profit tax policy input"/>
+				<connector uid="278" angle="220">
+					<from>profit_tax_policy_input</from>
+					<to>profit_tax_policy</to>
+				</connector>
+				<aux x="1411.83" y="1730.93" name="wealth tax policy input"/>
+				<connector uid="279" angle="220">
+					<from>wealth_tax_policy_input</from>
+					<to>wealth_tax_policy</to>
+				</connector>
+				<isee:placeholder x="790.417" y="1956.42" name="three parm -\nRate"/>
 				<isee:placeholder x="790.417" y="1723.86" name="three parm -\nImplementation time"/>
 				<isee:placeholder x="790.417" y="1840.14" name="three parm -\nStart Year"/>
-				<isee:placeholder x="2189.67" y="2554.17" name="First Level Placeholder"/>
-				<isee:placeholder label_side="bottom" x="2450.63" y="2554.17" name="Start Year First Level\nPlaceholder"/>
-				<isee:placeholder x="2326.63" y="2554.17" name="Time to implement first level placeholder"/>
-				<isee:placeholder x="2601.67" y="2554.17" name="Second Level Placeholder"/>
-				<isee:placeholder label_side="bottom" x="2915.34" y="2554.17" name="Start Year Second Level\nPlaceholder"/>
-				<isee:placeholder x="2761.17" y="2554.17" name="Time to implement second\nlevel placeholder"/>
-				<alias font_style="italic" uid="73" x="1956.35" y="933.83" width="18" height="18">
+				<isee:placeholder label_side="bottom" x="2785.92" y="2566.67" name="First Level Placeholder"/>
+				<isee:placeholder label_side="bottom" x="3046.88" y="2566.67" name="Start Year First Level\nPlaceholder"/>
+				<isee:placeholder x="2922.88" y="2566.67" name="Time to implement first level placeholder"/>
+				<isee:placeholder x="3195.92" y="2566.67" name="Second Level Placeholder"/>
+				<isee:placeholder label_side="bottom" x="3511.59" y="2566.67" name="Start Year Second Level\nPlaceholder"/>
+				<isee:placeholder x="3357.42" y="2566.67" name="Time to implement second\nlevel placeholder"/>
+				<aux x="3721.06" y="1585.42" name="GF share of ccs storage costs\ncovered by the government"/>
+				<aux x="3713.66" y="2809.09" name="ILE share of ccs capture costs covered by the government"/>
+				<aux label_side="left" x="3567.72" y="2751.09" name="share of ccs capture costs covered\nby the government\nstart year first level"/>
+				<aux label_side="left" x="3567.72" y="2809.09" name="share of ccs capture costs covered\nby the government time\nto implement first level"/>
+				<aux label_side="left" x="3567.72" y="2876.75" name="share of ccs capture costs covered\nby the government first level"/>
+				<aux label_side="right" x="3834.54" y="2751.09" name="share of ccs capture costs covered\nby the government time\nto start second level"/>
+				<aux label_side="right" x="3834.54" y="2809.09" name="share of ccs capture costs covered\nby the government time to\nimplement second level"/>
+				<aux label_side="right" x="3834.54" y="2876.75" name="share of ccs capture costs covered\nby the government second level"/>
+				<connector uid="241" angle="338.326">
+					<from>share_of_ccs_capture_costs_covered_by_the_government_start_year_first_level</from>
+					<to>ILE_share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="242" angle="0">
+					<from>share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_first_level</from>
+					<to>ILE_share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="243" angle="24.8732">
+					<from>share_of_ccs_capture_costs_covered_by_the_government_first_level</from>
+					<to>ILE_share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="244" angle="205.633">
+					<from>share_of_ccs_capture_costs_covered_by_the_government_time_to_start_second_level</from>
+					<to>ILE_share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="245" angle="180">
+					<from>share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_second_level</from>
+					<to>ILE_share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="246" angle="150.763">
+					<from>share_of_ccs_capture_costs_covered_by_the_government_second_level</from>
+					<to>ILE_share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<aux x="3721.06" y="1422" name="GF share of ccs capture costs\ncovered by the government"/>
+				<aux label_side="top" x="3911.29" y="1422" name="share of ccs capture costs\ncovered by the government"/>
+				<connector uid="249" angle="0">
+					<from>GF_share_of_ccs_capture_costs_covered_by_the_government</from>
+					<to>share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="250" angle="180.797">
+					<from>
+						<alias uid="248"/>
+					</from>
+					<to>share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="251" angle="157.41">
+					<from>
+						<alias uid="247"/>
+					</from>
+					<to>share_of_ccs_capture_costs_covered_by_the_government</to>
+				</connector>
+				<aux x="3708.66" y="3052.09" name="ILE share of ccs storage costs covered by the government"/>
+				<aux label_side="left" x="3562.72" y="2994.09" name="share of ccs storage costs covered\nby the government\nstart year first level"/>
+				<aux label_side="left" x="3562.72" y="3052.09" name="share of ccs storage costs covered\nby the government time\nto implement first level"/>
+				<aux label_side="left" x="3562.72" y="3119.75" name="share of ccs storage costs covered\nby the government first level"/>
+				<aux label_side="right" x="3829.54" y="2994.09" name="share of ccs storage costs covered\nby the government time\nto start second level"/>
+				<aux label_side="right" x="3829.54" y="3052.09" name="share of ccs storage costs covered\nby the government time to\nimplement second level"/>
+				<aux label_side="right" x="3829.54" y="3119.75" name="share of ccs storage costs covered\nby the government second level"/>
+				<connector uid="252" angle="338.326">
+					<from>share_of_ccs_storage_costs_covered_by_the_government_start_year_first_level</from>
+					<to>ILE_share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="253" angle="0">
+					<from>share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_first_level</from>
+					<to>ILE_share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="254" angle="24.8732">
+					<from>share_of_ccs_storage_costs_covered_by_the_government_first_level</from>
+					<to>ILE_share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="255" angle="205.633">
+					<from>share_of_ccs_storage_costs_covered_by_the_government_time_to_start_second_level</from>
+					<to>ILE_share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="256" angle="180">
+					<from>share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_second_level</from>
+					<to>ILE_share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="257" angle="150.763">
+					<from>share_of_ccs_storage_costs_covered_by_the_government_second_level</from>
+					<to>ILE_share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="260" angle="5.0907">
+					<from>GF_share_of_ccs_storage_costs_covered_by_the_government</from>
+					<to>share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="261" angle="179.248">
+					<from>
+						<alias uid="258"/>
+					</from>
+					<to>share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<connector uid="262" angle="151.942">
+					<from>
+						<alias uid="259"/>
+					</from>
+					<to>share_of_ccs_storage_costs_covered_by_the_government</to>
+				</connector>
+				<aux color="black" background="#00F900" font_color="black" label_side="left" x="2832.31" y="568.422" name="base fraction of loans insured"/>
+				<connector uid="263" angle="90">
+					<from>insurance_coverage_level</from>
+					<to>base_fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="264" angle="143.185">
+					<from>insurance_coverage_time_to_implement</from>
+					<to>base_fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="265" angle="35.4663">
+					<from>insurance_coverage_start_year</from>
+					<to>base_fraction_of_loans_insured</to>
+				</connector>
+				<aux x="3700.66" y="3309.09" name="ILE fraction of loans insured"/>
+				<aux label_side="left" x="3554.72" y="3251.09" name="insurance coverage\nstart year first level"/>
+				<aux label_side="left" x="3554.72" y="3309.09" name="insurance coverage time\nto implement first level"/>
+				<aux label_side="left" x="3554.72" y="3376.75" name="insurance coverage first level"/>
+				<aux label_side="right" x="3821.54" y="3251.09" name="insurance coverage time\nto start second level"/>
+				<aux label_side="right" x="3821.54" y="3309.09" name="insurance coverage time\nto implement second level"/>
+				<aux label_side="right" x="3821.54" y="3376.75" name="insurance coverage second level"/>
+				<connector uid="266" angle="338.326">
+					<from>insurance_coverage_start_year_first_level</from>
+					<to>ILE_fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="267" angle="0">
+					<from>insurance_coverage_time_to_implement_first_level</from>
+					<to>ILE_fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="268" angle="24.8732">
+					<from>insurance_coverage_first_level</from>
+					<to>ILE_fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="269" angle="205.633">
+					<from>insurance_coverage_time_to_start_second_level</from>
+					<to>ILE_fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="270" angle="180">
+					<from>insurance_coverage_time_to_implement_second_level</from>
+					<to>ILE_fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="271" angle="150.763">
+					<from>insurance_coverage_second_level</from>
+					<to>ILE_fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="274" angle="180">
+					<from>
+						<alias uid="272"/>
+					</from>
+					<to>fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="275" angle="146.939">
+					<from>
+						<alias uid="273"/>
+					</from>
+					<to>fraction_of_loans_insured</to>
+				</connector>
+				<connector uid="276" angle="89.2581">
+					<from>base_fraction_of_loans_insured</from>
+					<to>fraction_of_loans_insured</to>
+				</connector>
+				<alias font_style="italic" uid="73" x="1956.85" y="931.33" width="18" height="18">
 					<of>start_year</of>
 				</alias>
-				<alias color="blue" background="white" font_style="italic" label_side="right" uid="84" x="2310.5" y="942.615" width="18" height="18">
+				<alias color="blue" background="white" font_style="italic" label_side="right" uid="84" x="2311" y="940.115" width="18" height="18">
 					<shape type="circle" radius="18"/>
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="83" x="2310.5" y="898.167" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="83" x="2311" y="895.667" width="18" height="18">
 					<of>ILE_tax_on_CO2e_emissions</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="95" x="2310.64" y="1126.22" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="95" x="2311.14" y="1123.72" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="94" x="2310.64" y="1078.5" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="94" x="2311.14" y="1076" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_coal_extraction_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="104" x="2310.64" y="1247" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="104" x="2311.14" y="1244.5" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="105" x="2310.64" y="1203" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="105" x="2311.14" y="1200.5" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_oil_extraction_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="115" x="2310.64" y="1348" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="115" x="2311.14" y="1345.5" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_gas_extraction_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="116" x="2310.64" y="1402.67" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="116" x="2311.14" y="1400.17" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="127" x="2907.74" y="1078.5" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="127" x="2908.24" y="1076" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_coal_energy_production_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="126" x="2907.74" y="1126.22" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="126" x="2908.24" y="1123.72" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="138" x="2907.74" y="1211.33" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="138" x="2908.24" y="1208.83" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_oil_energy_production_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="139" x="2907.74" y="1251.83" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="139" x="2908.24" y="1249.33" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="148" x="2907.74" y="1348" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="148" x="2908.24" y="1345.5" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_gas_energy_production_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="149" x="2907.74" y="1392.8" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="149" x="2908.24" y="1390.3" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="159" x="2310.64" y="1492.5" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="159" x="2311.14" y="1490" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_hydropower_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="160" x="2310.64" y="1540.17" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="160" x="2311.14" y="1537.67" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="194" x="2907.74" y="1475.29" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="194" x="2908.24" y="1472.79" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_bio_energy_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="195" x="2907.79" y="1522.43" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="195" x="2908.29" y="1519.93" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="199" x="2907.79" y="1616" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="199" x="2908.29" y="1613.5" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_nuclear_energy_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="200" x="2907.79" y="1668.38" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="200" x="2908.29" y="1665.88" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="204" x="2907.79" y="1743.5" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="204" x="2908.29" y="1741" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_solar_energy_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="205" x="2907.79" y="1799" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="205" x="2908.29" y="1796.5" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="209" x="2907.79" y="1882" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="209" x="2908.29" y="1879.5" width="18" height="18">
 					<of>ILE_tax_rate_on_newly_installed_wind_energy_capacity</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="210" x="2907.79" y="1947" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="210" x="2908.29" y="1944.5" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
 				<alias font_style="italic" label_side="right" uid="215" x="1193.17" y="1209.09" width="18" height="18">
@@ -3499,6 +3890,24 @@ N2O 1:273</text_box>
 				<alias font_style="italic" label_side="right" uid="237" x="1196.33" y="1447.13" width="18" height="18">
 					<of>use_ILE_mode</of>
 				</alias>
+				<alias font_style="italic" label_side="right" uid="248" x="4046" y="1411" width="18" height="18">
+					<of>ILE_share_of_ccs_capture_costs_covered_by_the_government</of>
+				</alias>
+				<alias font_style="italic" label_side="right" uid="247" x="4046" y="1472.79" width="18" height="18">
+					<of>use_ILE_mode</of>
+				</alias>
+				<alias font_style="italic" label_side="right" uid="258" x="4046" y="1576.42" width="18" height="18">
+					<of>ILE_share_of_ccs_storage_costs_covered_by_the_government</of>
+				</alias>
+				<alias font_style="italic" label_side="right" uid="259" x="4046" y="1639.79" width="18" height="18">
+					<of>use_ILE_mode</of>
+				</alias>
+				<alias font_style="italic" label_side="right" uid="273" x="2926.24" y="510.554" width="18" height="18">
+					<of>use_ILE_mode</of>
+				</alias>
+				<alias font_style="italic" label_side="right" uid="272" x="2926.24" y="443.554" width="18" height="18">
+					<of>ILE_fraction_of_loans_insured</of>
+				</alias>
 			</view>
 		</views>
 	</model>
@@ -3517,8 +3926,26 @@ ELSE 1</eqn>
 			</aux>
 		</variables>
 		<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
-			<style>
-				<graph>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
+					<shape type="rectangle" width="45" height="35"/>
+				</stock>
+				<flow color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
+					<shape type="circle" radius="18"/>
+				</flow>
+				<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="11pt" label_side="bottom"/>
+				<module color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
+					<shape type="rectangle" width="67" height="55"/>
+				</module>
+				<aux color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<group color="red" background="white" font_color="red" font_size="11pt"/>
+				<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
 					<isee:series_styles>
 						<isee:series_style color="blue" thickness="1"/>
 						<isee:series_style color="red" thickness="1"/>
@@ -3535,6 +3962,7 @@ ELSE 1</eqn>
 						<isee:series_style color="#C8C8C8" thickness="1"/>
 					</isee:series_styles>
 				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
 			<aux font_weight="bold" font_size="9pt" x="306" y="123" name="input"/>
 			<aux font_size="9pt" x="310" y="229" name="output"/>
@@ -3605,8 +4033,26 @@ RAMP((second_level -first_level)/time_to_implement_second_level, start_year_firs
 			</aux>
 		</variables>
 		<view isee:show_pages="false" background="white" page_width="768" page_height="576" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
-			<style>
-				<graph>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
+					<shape type="rectangle" width="45" height="35"/>
+				</stock>
+				<flow color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
+					<shape type="circle" radius="18"/>
+				</flow>
+				<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="11pt" label_side="bottom"/>
+				<module color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
+					<shape type="rectangle" width="67" height="55"/>
+				</module>
+				<aux color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<group color="red" background="white" font_color="red" font_size="11pt"/>
+				<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
 					<isee:series_styles>
 						<isee:series_style color="blue" thickness="1"/>
 						<isee:series_style color="red" thickness="1"/>
@@ -3623,6 +4069,7 @@ RAMP((second_level -first_level)/time_to_implement_second_level, start_year_firs
 						<isee:series_style color="#C8C8C8" thickness="1"/>
 					</isee:series_styles>
 				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
 			<aux font_size="9pt" x="485.651" y="284.67" name="Output"/>
 			<aux font_weight="bold" font_size="9pt" x="298.833" y="212.5" name="start\nyear first level"/>
@@ -3671,25 +4118,62 @@ RAMP((second_level -first_level)/time_to_implement_second_level, start_year_firs
 			</aux>
 			<aux name="start\nyear first level" access="input">
 				<eqn>2025</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
 			<aux name="time to implement first level" access="input">
 				<eqn>10</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
 			<aux name="first level" access="input">
 				<eqn>100</eqn>
-				<format precision="1" scale_by="auto"/>
+				<format precision="1"/>
 				<range min="0" max="300"/>
 				<units>widget</units>
 			</aux>
 		</variables>
 		<view isee:show_pages="false" background="white" page_width="768" page_height="576" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
-			<style/>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
+					<shape type="rectangle" width="45" height="35"/>
+				</stock>
+				<flow color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
+					<shape type="circle" radius="18"/>
+				</flow>
+				<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="11pt" label_side="bottom"/>
+				<module color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
+					<shape type="rectangle" width="67" height="55"/>
+				</module>
+				<aux color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<group color="red" background="white" font_color="red" font_size="11pt"/>
+				<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
 			<aux font_size="9pt" x="485.651" y="284.67" name="Output"/>
 			<aux font_weight="bold" font_size="9pt" x="298.833" y="212.5" name="start\nyear first level"/>
 			<aux font_weight="bold" font_size="9pt" x="298.833" y="311.5" name="time to implement first level"/>
