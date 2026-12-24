@@ -5,16 +5,21 @@ name: Deploy docs to GitHub Pages
 #   https://metno.github.io/WorldTransFRIDA/main/   shown in the selector as "v3.1"
 #   https://metno.github.io/WorldTransFRIDA/v2/     shown in the selector as "v2.1"
 # The site root redirects to whichever version is the default (main).
+# A release tag is published in the same way, e.g. .../v3.1/ for the tag v3.1. This
+# is the address to cite, because main moves on. Moving a tag publishes it again.
 #
-# This file is intentionally identical on main and v2: a push only ever runs the
-# copy on the branch that was pushed, so one shared file covers both and will not
-# conflict if the branches are merged.
+# A push only ever runs the copy of this file on the branch or tag that was pushed.
+# The v2 branch has its own copy, without the release tags, and does not need to be
+# updated when this one changes.
 
 on:
   push:
     branches:
       - main
       - v2
+    tags:
+      - 'v[0-9]+.[0-9]+'    # releases get an address that does not change with main
+      - '!v2.*'             # v2.1 is published from the v2 branch
   workflow_dispatch:        # allow manual runs from the Actions tab
 
 # mike commits the built site to the gh-pages branch, so the token needs write access.
@@ -65,6 +70,7 @@ jobs:
           case "${{ github.ref_name }}" in
             main) title="v3.1" ;;
             v2)   title="v2.1" ;;
+            v[0-9]*) title="${{ github.ref_name }} (release)" ;;
             *)    title="${{ github.ref_name }}" ;;
           esac
           mike deploy --push --title "$title" "${{ github.ref_name }}"

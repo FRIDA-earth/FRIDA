@@ -29,6 +29,7 @@ from parse_frida_model import (
     REPO, build_registry, norm, ident, qualify,
     build_connect_map, resolve_source, build_dimension_names,
 )
+from diagrams import load_views, render as render_diagram
 
 DOCS = os.path.join(REPO, "docs")
 SCIENCE = os.path.join(DOCS, "science")  # authored prose partials, inlined into overviews
@@ -305,6 +306,36 @@ def render_var(v, mnorm) -> str:
     return "\n".join(parts)
 
 
+VIEWS = load_views()
+
+
+def structure_diagram(md) -> list[str]:
+    """The stock-and-flow diagram of the sub-model, laid out as in the model file.
+    The symbols link to the entries of the variables further down the page."""
+    view = VIEWS.get(md.name)
+    if view is None:
+        return []
+    inputs = {ident(norm(v.raw_name)) for v in md.vars if is_input(md.name, v)}
+    anchors = {ident(norm(v.raw_name)): anchor(qualify(md.name, v.raw_name))
+               for v in md.vars if not is_input(md.name, v)}
+
+    def link(name):
+        a = anchors.get(ident(norm(name)))
+        return f"#{a}" if a else None
+
+    svg = render_diagram(view, link, lambda name: ident(norm(name)) in inputs)
+    if not svg:
+        return []
+    return [
+        "## Structure", "",
+        "Stock-and-flow diagram with the layout used in the model. Rectangles are "
+        "stocks, double lines are flows, and circles are auxiliaries and parameters. "
+        "Variables shown in grey come from other modules. Click on a variable to go "
+        "to its equation.", "",
+        f'<div class="sf-box"><div class="sf-frame">{svg}</div></div>', "",
+    ]
+
+
 def render_reference(md, top, depth_label) -> str:
     mnorm = md.name
     inset = module_inputs.get(mnorm, {})
@@ -327,6 +358,8 @@ def render_reference(md, top, depth_label) -> str:
         "tags, units, range, the modeller's notes, and the model equation."
     )
     lines.append("")
+
+    lines.extend(structure_diagram(md))
 
     # Inputs received from other modules — resolved to their true source so a
     # generic port name (e.g. Converter_2) shows its real origin.
@@ -735,6 +768,9 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/diagram-zoom.js
 
 # Per-branch deploys are published with `mike`; this adds a branch/version
 # selector to the header. See .github/workflows/deploy-docs.yml.
