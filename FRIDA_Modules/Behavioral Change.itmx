@@ -5756,15 +5756,16 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<units>c$/bc$</units>
 			</aux>
 			<aux name="sensitivity of demand\nto scarcity">
-				<doc>${Internal Calibration Parameter}
+				<doc>${Assumption}
+Assumed to be similar to food demand, as the historical data does not constrain it.
 </doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<element subscript="1">
-					<eqn>-1</eqn>
+					<eqn>0.4</eqn>
 				</element>
-				<range min="-1" max="1"/>
+				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
 			<aux name="effect of\nenergy scarcity\non demand">

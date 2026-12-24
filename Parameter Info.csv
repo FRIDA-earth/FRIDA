@@ -137,7 +137,7 @@ Variable,Value,Min,Max,Assumption,Calibrated Output,Climate Impact Parameter,Dis
 "Transportation Energy Demand.reference GDP per person for socioeconomic effect[1]",50000,45000,55000,,,,,,1,,,,,,
 "Transportation Energy Demand.reference weight of accessibility[1]",0.333333333333,,,1,,,,,,,,,,,
 "Transportation Energy Demand.relative weight of personal norm[1]",0.5,,,1,,,,,,,,,,,
-"Transportation Energy Demand.sensitivity of demand to scarcity[1]",-1,-1,1,,,,,,,1,,,,,
+"Transportation Energy Demand.sensitivity of demand to scarcity[1]",0.4,0,1,1,,,,,,,,,,,
 "Transportation Energy Demand.sensitivity of personal norm to climate risk[1]",-0.801054121984422,-6,-0.01,,,,,,,1,,,,,
 "Transportation Energy Demand.sensitivity of personal norm to consumption risk[1]",-0.143684559098656,-1,-0.1,,,,,,,1,,,,,
 "Transportation Energy Demand.sensitivity of personal norm to social value[1]",0.912744291285098,0.1,1,,,,,,,1,,,,,
