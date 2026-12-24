@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+<xmile version="1.2" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
 	<header>
-		<smile version="1.0" namespace="std, isee" uses_arrays="1"/>
+		<options namespace="std, isee">
+			<uses_arrays maximum_dimensions="1"/>
+		</options>
 		<name>Sea Level</name>
 		<uuid>ec2ca43a-3729-4cbf-9d7d-ec55d3cd7d18</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="4.3.1" isee:build_number="3962" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
 		<status verified="false"/>
@@ -52,7 +54,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<isee:default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -828,304 +830,304 @@ ELSE
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<element subscript="1">
-					<eqn>24812843742200000</eqn>
+					<eqn>24812849326900000</eqn>
 				</element>
 				<element subscript="2">
-					<eqn>24805538493800000</eqn>
+					<eqn>24805527903800000</eqn>
 				</element>
 				<element subscript="3">
-					<eqn>24806792505700000</eqn>
+					<eqn>24806896173400000</eqn>
 				</element>
 				<element subscript="4">
-					<eqn>24807349182000000</eqn>
+					<eqn>24807357495900000</eqn>
 				</element>
 				<element subscript="5">
-					<eqn>24812766112600000</eqn>
+					<eqn>24812738749000000</eqn>
 				</element>
 				<element subscript="6">
-					<eqn>24817302921500000</eqn>
+					<eqn>24817241781800000</eqn>
 				</element>
 				<element subscript="7">
-					<eqn>24818321913600000</eqn>
+					<eqn>24818298742000000</eqn>
 				</element>
 				<element subscript="8">
-					<eqn>24806905029800000</eqn>
+					<eqn>24806897681100000</eqn>
 				</element>
 				<element subscript="9">
-					<eqn>24815319536400000</eqn>
+					<eqn>24815290496900000</eqn>
 				</element>
 				<element subscript="10">
-					<eqn>24814900499600000</eqn>
+					<eqn>24814875417400000</eqn>
 				</element>
 				<element subscript="11">
-					<eqn>24813182266400000</eqn>
+					<eqn>24813153077600000</eqn>
 				</element>
 				<element subscript="12">
-					<eqn>24813216746900000</eqn>
+					<eqn>24813146615100000</eqn>
 				</element>
 				<element subscript="13">
-					<eqn>24808189794000000</eqn>
+					<eqn>24808180359500000</eqn>
 				</element>
 				<element subscript="14">
-					<eqn>24810355839500000</eqn>
+					<eqn>24810317477100000</eqn>
 				</element>
 				<element subscript="15">
-					<eqn>24812622337600000</eqn>
+					<eqn>24812617435300000</eqn>
 				</element>
 				<element subscript="16">
-					<eqn>24806415185400000</eqn>
+					<eqn>24806410296200000</eqn>
 				</element>
 				<element subscript="17">
-					<eqn>24814562982000000</eqn>
+					<eqn>24814560287900000</eqn>
 				</element>
 				<element subscript="18">
-					<eqn>24809155811300000</eqn>
+					<eqn>24809135430600000</eqn>
 				</element>
 				<element subscript="19">
-					<eqn>24812247062300000</eqn>
+					<eqn>24812200790400000</eqn>
 				</element>
 				<element subscript="20">
-					<eqn>24806155586700000</eqn>
+					<eqn>24806159055600000</eqn>
 				</element>
 				<element subscript="21">
-					<eqn>24815674696200000</eqn>
+					<eqn>24815644404000000</eqn>
 				</element>
 				<element subscript="22">
-					<eqn>24805400019800000</eqn>
+					<eqn>24805402907200000</eqn>
 				</element>
 				<element subscript="23">
-					<eqn>24810628661400000</eqn>
+					<eqn>24810595970900000</eqn>
 				</element>
 				<element subscript="24">
-					<eqn>24809771723700000</eqn>
+					<eqn>24809720418100000</eqn>
 				</element>
 				<element subscript="25">
-					<eqn>24818349446500000</eqn>
+					<eqn>24818269498800000</eqn>
 				</element>
 				<element subscript="26">
-					<eqn>24815897977000000</eqn>
+					<eqn>24815785509200000</eqn>
 				</element>
 				<element subscript="27">
-					<eqn>24813411468200000</eqn>
+					<eqn>24813389400100000</eqn>
 				</element>
 				<element subscript="28">
-					<eqn>24811953267800000</eqn>
+					<eqn>24811923200600000</eqn>
 				</element>
 				<element subscript="29">
-					<eqn>24805930409400000</eqn>
+					<eqn>24805937188800000</eqn>
 				</element>
 				<element subscript="30">
-					<eqn>24808415992500000</eqn>
+					<eqn>24808396041000000</eqn>
 				</element>
 				<element subscript="31">
-					<eqn>24817978291700000</eqn>
+					<eqn>24817983513600000</eqn>
 				</element>
 				<element subscript="32">
-					<eqn>24803195636800000</eqn>
+					<eqn>24803206109900000</eqn>
 				</element>
 				<element subscript="33">
-					<eqn>24807910895900000</eqn>
+					<eqn>24807870628300000</eqn>
 				</element>
 				<element subscript="34">
-					<eqn>24811683836900000</eqn>
+					<eqn>24811674043900000</eqn>
 				</element>
 				<element subscript="35">
-					<eqn>24804879918300000</eqn>
+					<eqn>24804887639300000</eqn>
 				</element>
 				<element subscript="36">
-					<eqn>24814375531500000</eqn>
+					<eqn>24814358611200000</eqn>
 				</element>
 				<element subscript="37">
-					<eqn>24811368225500000</eqn>
+					<eqn>24811394608400000</eqn>
 				</element>
 				<element subscript="38">
-					<eqn>24808048581700000</eqn>
+					<eqn>24807978664300000</eqn>
 				</element>
 				<element subscript="39">
-					<eqn>24812035314700000</eqn>
+					<eqn>24812055939600000</eqn>
 				</element>
 				<element subscript="40">
-					<eqn>24813196816000000</eqn>
+					<eqn>24813198111300000</eqn>
 				</element>
 				<element subscript="41">
-					<eqn>24809816624900000</eqn>
+					<eqn>24809761758000000</eqn>
 				</element>
 				<element subscript="42">
-					<eqn>24808411581300000</eqn>
+					<eqn>24808397127000000</eqn>
 				</element>
 				<element subscript="43">
-					<eqn>24806542849900000</eqn>
+					<eqn>24806544099100000</eqn>
 				</element>
 				<element subscript="44">
-					<eqn>24806014263100000</eqn>
+					<eqn>24805985585000000</eqn>
 				</element>
 				<element subscript="45">
-					<eqn>24809746683900000</eqn>
+					<eqn>24809735373000000</eqn>
 				</element>
 				<element subscript="46">
-					<eqn>24812724058500000</eqn>
+					<eqn>24812688121900000</eqn>
 				</element>
 				<element subscript="47">
-					<eqn>24814133903000000</eqn>
+					<eqn>24814128856500000</eqn>
 				</element>
 				<element subscript="48">
-					<eqn>24813801420900000</eqn>
+					<eqn>24813757446300000</eqn>
 				</element>
 				<element subscript="49">
-					<eqn>24812873794000000</eqn>
+					<eqn>24812868244600000</eqn>
 				</element>
 				<element subscript="50">
-					<eqn>24808193731900000</eqn>
+					<eqn>24808177032900000</eqn>
 				</element>
 				<element subscript="51">
-					<eqn>24819388124500000</eqn>
+					<eqn>24819386979200000</eqn>
 				</element>
 				<element subscript="52">
-					<eqn>24816109921400000</eqn>
+					<eqn>24816086317300000</eqn>
 				</element>
 				<element subscript="53">
-					<eqn>24813421584100000</eqn>
+					<eqn>24813360103500000</eqn>
 				</element>
 				<element subscript="54">
-					<eqn>24817202280400000</eqn>
+					<eqn>24817193936000000</eqn>
 				</element>
 				<element subscript="55">
-					<eqn>24815479579100000</eqn>
+					<eqn>24815465384500000</eqn>
 				</element>
 				<element subscript="56">
-					<eqn>24808341685300000</eqn>
+					<eqn>24808288196500000</eqn>
 				</element>
 				<element subscript="57">
-					<eqn>24803464783100000</eqn>
+					<eqn>24803473550800000</eqn>
 				</element>
 				<element subscript="58">
-					<eqn>24807327992300000</eqn>
+					<eqn>24807271657400000</eqn>
 				</element>
 				<element subscript="59">
-					<eqn>24806447473900000</eqn>
+					<eqn>24806448860500000</eqn>
 				</element>
 				<element subscript="60">
-					<eqn>24815102798600000</eqn>
+					<eqn>24814987954500000</eqn>
 				</element>
 				<element subscript="61">
-					<eqn>24811222978200000</eqn>
+					<eqn>24811203916600000</eqn>
 				</element>
 				<element subscript="62">
-					<eqn>24810564058400000</eqn>
+					<eqn>24810541194200000</eqn>
 				</element>
 				<element subscript="63">
-					<eqn>24811781409700000</eqn>
+					<eqn>24811758321400000</eqn>
 				</element>
 				<element subscript="64">
-					<eqn>24815796244600000</eqn>
+					<eqn>24815765500800000</eqn>
 				</element>
 				<element subscript="65">
-					<eqn>24806724423600000</eqn>
+					<eqn>24806691546600000</eqn>
 				</element>
 				<element subscript="66">
-					<eqn>24813549611300000</eqn>
+					<eqn>24813534886900000</eqn>
 				</element>
 				<element subscript="67">
-					<eqn>24806857528000000</eqn>
+					<eqn>24806854657500000</eqn>
 				</element>
 				<element subscript="68">
-					<eqn>24817573117500000</eqn>
+					<eqn>24817564108500000</eqn>
 				</element>
 				<element subscript="69">
-					<eqn>24814667509100000</eqn>
+					<eqn>24814637406900000</eqn>
 				</element>
 				<element subscript="70">
-					<eqn>24812323737000000</eqn>
+					<eqn>24812299896500000</eqn>
 				</element>
 				<element subscript="71">
-					<eqn>24805376143900000</eqn>
+					<eqn>24805337224000000</eqn>
 				</element>
 				<element subscript="72">
-					<eqn>24803668504900000</eqn>
+					<eqn>24803687817200000</eqn>
 				</element>
 				<element subscript="73">
-					<eqn>24817045289600000</eqn>
+					<eqn>24817014968100000</eqn>
 				</element>
 				<element subscript="74">
-					<eqn>24802619149400000</eqn>
+					<eqn>24802583941900000</eqn>
 				</element>
 				<element subscript="75">
-					<eqn>24806102702200000</eqn>
+					<eqn>24806121434800000</eqn>
 				</element>
 				<element subscript="76">
-					<eqn>24808252386500000</eqn>
+					<eqn>24808212134800000</eqn>
 				</element>
 				<element subscript="77">
-					<eqn>24812542874200000</eqn>
+					<eqn>24812487484300000</eqn>
 				</element>
 				<element subscript="78">
-					<eqn>24812500515400000</eqn>
+					<eqn>24812475077400000</eqn>
 				</element>
 				<element subscript="79">
-					<eqn>24817582553400000</eqn>
+					<eqn>24817548664200000</eqn>
 				</element>
 				<element subscript="80">
-					<eqn>24806551193700000</eqn>
+					<eqn>24806576902700000</eqn>
 				</element>
 				<element subscript="81">
-					<eqn>24811108513500000</eqn>
+					<eqn>24811099348600000</eqn>
 				</element>
 				<element subscript="82">
-					<eqn>24815752396500000</eqn>
+					<eqn>24815727991200000</eqn>
 				</element>
 				<element subscript="83">
-					<eqn>24815294669700000</eqn>
+					<eqn>24815273295900000</eqn>
 				</element>
 				<element subscript="84">
-					<eqn>24813482663500000</eqn>
+					<eqn>24813482778100000</eqn>
 				</element>
 				<element subscript="85">
-					<eqn>24814325434900000</eqn>
+					<eqn>24814311138800000</eqn>
 				</element>
 				<element subscript="86">
-					<eqn>24804985967100000</eqn>
+					<eqn>24805013794400000</eqn>
 				</element>
 				<element subscript="87">
-					<eqn>24816501876400000</eqn>
+					<eqn>24816499443900000</eqn>
 				</element>
 				<element subscript="88">
-					<eqn>24818631116100000</eqn>
+					<eqn>24818613996100000</eqn>
 				</element>
 				<element subscript="89">
-					<eqn>24804910289400000</eqn>
+					<eqn>24804920321600000</eqn>
 				</element>
 				<element subscript="90">
-					<eqn>24817466450900000</eqn>
+					<eqn>24817430256100000</eqn>
 				</element>
 				<element subscript="91">
-					<eqn>24805286279600000</eqn>
+					<eqn>24805288227000000</eqn>
 				</element>
 				<element subscript="92">
-					<eqn>24817949880800000</eqn>
+					<eqn>24817904580400000</eqn>
 				</element>
 				<element subscript="93">
-					<eqn>24814975008000000</eqn>
+					<eqn>24814957857800000</eqn>
 				</element>
 				<element subscript="94">
-					<eqn>24807011379400000</eqn>
+					<eqn>24806989204200000</eqn>
 				</element>
 				<element subscript="95">
-					<eqn>24803102234200000</eqn>
+					<eqn>24803103647900000</eqn>
 				</element>
 				<element subscript="96">
-					<eqn>24807320184600000</eqn>
+					<eqn>24807311015600000</eqn>
 				</element>
 				<element subscript="97">
-					<eqn>24806081191400000</eqn>
+					<eqn>24806074593300000</eqn>
 				</element>
 				<element subscript="98">
-					<eqn>24806847981700000</eqn>
+					<eqn>24806821307400000</eqn>
 				</element>
 				<element subscript="99">
-					<eqn>24815162674000000</eqn>
+					<eqn>24815144390600000</eqn>
 				</element>
 				<element subscript="100">
-					<eqn>24803815346700000</eqn>
+					<eqn>24803875123400000</eqn>
 				</element>
 				<units>metre^3</units>
 			</aux>
@@ -1161,304 +1163,304 @@ ELSE
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<element subscript="1">
-					<eqn>-0.0002051379821766</eqn>
+					<eqn>-0.000204814888615</eqn>
 				</element>
 				<element subscript="2">
-					<eqn>-0.000410868071607</eqn>
+					<eqn>-0.000408945251063</eqn>
 				</element>
 				<element subscript="3">
-					<eqn>-0.000314664401138</eqn>
+					<eqn>-0.000311530545395</eqn>
 				</element>
 				<element subscript="4">
-					<eqn>-0.000288337872852</eqn>
+					<eqn>-0.000286172751549</eqn>
 				</element>
 				<element subscript="5">
-					<eqn>-0.000276762646077</eqn>
+					<eqn>-0.000276307530095</eqn>
 				</element>
 				<element subscript="6">
-					<eqn>-0.0000354697986867</eqn>
+					<eqn>-0.0000365949239464</eqn>
 				</element>
 				<element subscript="7">
-					<eqn>-0.0000767615326645</eqn>
+					<eqn>-0.0000773850525057</eqn>
 				</element>
 				<element subscript="8">
-					<eqn>-0.000292059620222</eqn>
+					<eqn>-0.000291377326205</eqn>
 				</element>
 				<element subscript="9">
-					<eqn>-0.0000539443621185</eqn>
+					<eqn>-0.000053907667711</eqn>
 				</element>
 				<element subscript="10">
-					<eqn>-0.0002169679406347</eqn>
+					<eqn>-0.0002179969019283</eqn>
 				</element>
 				<element subscript="11">
-					<eqn>-0.0000365560822784</eqn>
+					<eqn>-0.0000365584415248</eqn>
 				</element>
 				<element subscript="12">
-					<eqn>-0.0000866571359956</eqn>
+					<eqn>-0.0000864087121616</eqn>
 				</element>
 				<element subscript="13">
-					<eqn>-0.000394476576954</eqn>
+					<eqn>-0.000392452891686</eqn>
 				</element>
 				<element subscript="14">
-					<eqn>-0.000284254437279</eqn>
+					<eqn>-0.000283372054679</eqn>
 				</element>
 				<element subscript="15">
-					<eqn>-0.000212749941705</eqn>
+					<eqn>-0.000212218932707</eqn>
 				</element>
 				<element subscript="16">
-					<eqn>-0.000537230774032</eqn>
+					<eqn>-0.000533346649</eqn>
 				</element>
 				<element subscript="17">
-					<eqn>-0.0000687664137545</eqn>
+					<eqn>-0.0000685652047441</eqn>
 				</element>
 				<element subscript="18">
-					<eqn>-0.000230416124103</eqn>
+					<eqn>-0.000228898043784</eqn>
 				</element>
 				<element subscript="19">
-					<eqn>-0.0001438573539762</eqn>
+					<eqn>-0.0001437229533934</eqn>
 				</element>
 				<element subscript="20">
-					<eqn>-0.000430573549564</eqn>
+					<eqn>-0.000427301857974</eqn>
 				</element>
 				<element subscript="21">
-					<eqn>-0.0000762768410919</eqn>
+					<eqn>-0.0000764146624461</eqn>
 				</element>
 				<element subscript="22">
-					<eqn>-0.000500906229483</eqn>
+					<eqn>-0.000496041400609</eqn>
 				</element>
 				<element subscript="23">
-					<eqn>-0.0001034128590694</eqn>
+					<eqn>-0.0001030838269938</eqn>
 				</element>
 				<element subscript="24">
-					<eqn>-0.00044552677266</eqn>
+					<eqn>-0.000444381593773</eqn>
 				</element>
 				<element subscript="25">
-					<eqn>-0.0000115932780224</eqn>
+					<eqn>-0.000012203812636</eqn>
 				</element>
 				<element subscript="26">
-					<eqn>-0.0000160833214299</eqn>
+					<eqn>-0.0000161337906038</eqn>
 				</element>
 				<element subscript="27">
-					<eqn>-0.0001165279438861</eqn>
+					<eqn>-0.0001161978920818</eqn>
 				</element>
 				<element subscript="28">
-					<eqn>-0.000079222959641</eqn>
+					<eqn>-0.0000787447497394</eqn>
 				</element>
 				<element subscript="29">
-					<eqn>-0.000288537144394</eqn>
+					<eqn>-0.000286695194696</eqn>
 				</element>
 				<element subscript="30">
-					<eqn>-0.000354996749029</eqn>
+					<eqn>-0.000352045494798</eqn>
 				</element>
 				<element subscript="31">
-					<eqn>-0.0000043825021405</eqn>
+					<eqn>-0.0000044199858968</eqn>
 				</element>
 				<element subscript="32">
-					<eqn>-0.000849186261114</eqn>
+					<eqn>-0.000842961693092</eqn>
 				</element>
 				<element subscript="33">
-					<eqn>-0.000251525965342</eqn>
+					<eqn>-0.000249479777969</eqn>
 				</element>
 				<element subscript="34">
-					<eqn>-0.000256266747072</eqn>
+					<eqn>-0.000254663051643</eqn>
 				</element>
 				<element subscript="35">
-					<eqn>-0.00050816263959</eqn>
+					<eqn>-0.000506501592696</eqn>
 				</element>
 				<element subscript="36">
-					<eqn>-0.0001532143405254</eqn>
+					<eqn>-0.0001524806896998</eqn>
 				</element>
 				<element subscript="37">
-					<eqn>-0.000280407311303</eqn>
+					<eqn>-0.000276655568944</eqn>
 				</element>
 				<element subscript="38">
-					<eqn>-0.000097482526829</eqn>
+					<eqn>-0.000096418871222</eqn>
 				</element>
 				<element subscript="39">
-					<eqn>-0.000276078763292</eqn>
+					<eqn>-0.00027346373416</eqn>
 				</element>
 				<element subscript="40">
-					<eqn>-0.0001452254581882</eqn>
+					<eqn>-0.0001445369480261</eqn>
 				</element>
 				<element subscript="41">
-					<eqn>-0.000348910171665</eqn>
+					<eqn>-0.000347669448528</eqn>
 				</element>
 				<element subscript="42">
-					<eqn>-0.000360234336838</eqn>
+					<eqn>-0.000358989166712</eqn>
 				</element>
 				<element subscript="43">
-					<eqn>-0.000346829714017</eqn>
+					<eqn>-0.000346939030341</eqn>
 				</element>
 				<element subscript="44">
-					<eqn>-0.000600803751981</eqn>
+					<eqn>-0.000597006694641</eqn>
 				</element>
 				<element subscript="45">
-					<eqn>-0.000243643550945</eqn>
+					<eqn>-0.00024249221901</eqn>
 				</element>
 				<element subscript="46">
-					<eqn>-0.0000638442649391</eqn>
+					<eqn>-0.0000638481331516</eqn>
 				</element>
 				<element subscript="47">
-					<eqn>-0.0001962372920566</eqn>
+					<eqn>-0.00019618699595</eqn>
 				</element>
 				<element subscript="48">
-					<eqn>-0.0001659105582674</eqn>
+					<eqn>-0.0001664011292931</eqn>
 				</element>
 				<element subscript="49">
-					<eqn>-0.0002082482799678</eqn>
+					<eqn>-0.0002071104865601</eqn>
 				</element>
 				<element subscript="50">
-					<eqn>-0.000432874176144</eqn>
+					<eqn>-0.000429199835316</eqn>
 				</element>
 				<element subscript="51">
-					<eqn>-0.0000064731309431</eqn>
+					<eqn>-0.0000067741798864</eqn>
 				</element>
 				<element subscript="52">
-					<eqn>-0.000048091035202</eqn>
+					<eqn>-0.0000481459720826</eqn>
 				</element>
 				<element subscript="53">
-					<eqn>-0.0001444621407982</eqn>
+					<eqn>-0.0001444449364901</eqn>
 				</element>
 				<element subscript="54">
-					<eqn>-0.0001359099600917</eqn>
+					<eqn>-0.0001363996952372</eqn>
 				</element>
 				<element subscript="55">
-					<eqn>-0.0000061803673822</eqn>
+					<eqn>-0.0000062815974245</eqn>
 				</element>
 				<element subscript="56">
-					<eqn>-0.000184496994954</eqn>
+					<eqn>-0.000183386330367</eqn>
 				</element>
 				<element subscript="57">
-					<eqn>-0.000913631700649</eqn>
+					<eqn>-0.000907883977827</eqn>
 				</element>
 				<element subscript="58">
-					<eqn>-0.000740267248802</eqn>
+					<eqn>-0.000736982462372</eqn>
 				</element>
 				<element subscript="59">
-					<eqn>-0.000323733336866</eqn>
+					<eqn>-0.000321495054645</eqn>
 				</element>
 				<element subscript="60">
-					<eqn>-0.0000915616124406</eqn>
+					<eqn>-0.0000919597676045</eqn>
 				</element>
 				<element subscript="61">
-					<eqn>-0.000146588015759</eqn>
+					<eqn>-0.000146125471428</eqn>
 				</element>
 				<element subscript="62">
-					<eqn>-0.000433050793405</eqn>
+					<eqn>-0.000432709134869</eqn>
 				</element>
 				<element subscript="63">
-					<eqn>-0.000280423141902</eqn>
+					<eqn>-0.000278828453578</eqn>
 				</element>
 				<element subscript="64">
-					<eqn>-0.0000188451915521</eqn>
+					<eqn>-0.0000189319333084</eqn>
 				</element>
 				<element subscript="65">
-					<eqn>-0.000509004148495</eqn>
+					<eqn>-0.000503661320898</eqn>
 				</element>
 				<element subscript="66">
-					<eqn>-0.000135237045303</eqn>
+					<eqn>-0.0001348179163944</eqn>
 				</element>
 				<element subscript="67">
-					<eqn>-0.00037279700929</eqn>
+					<eqn>-0.00036912130182</eqn>
 				</element>
 				<element subscript="68">
-					<eqn>-0.0000010625332344</eqn>
+					<eqn>-0.0000010806909899</eqn>
 				</element>
 				<element subscript="69">
-					<eqn>-0.0002058255603561</eqn>
+					<eqn>-0.0002060995609657</eqn>
 				</element>
 				<element subscript="70">
-					<eqn>-0.000254369329449</eqn>
+					<eqn>-0.0002539053802</eqn>
 				</element>
 				<element subscript="71">
-					<eqn>-0.000470435987342</eqn>
+					<eqn>-0.000467497456592</eqn>
 				</element>
 				<element subscript="72">
-					<eqn>-0.000659158338795</eqn>
+					<eqn>-0.000653334563686</eqn>
 				</element>
 				<element subscript="73">
-					<eqn>-0.0000308042448321</eqn>
+					<eqn>-0.0000310217154551</eqn>
 				</element>
 				<element subscript="74">
-					<eqn>-0.00117043819426</eqn>
+					<eqn>-0.00115425832572</eqn>
 				</element>
 				<element subscript="75">
-					<eqn>-0.000529135273427</eqn>
+					<eqn>-0.000522529359096</eqn>
 				</element>
 				<element subscript="76">
-					<eqn>-0.000447462032031</eqn>
+					<eqn>-0.000444521860971</eqn>
 				</element>
 				<element subscript="77">
-					<eqn>-0.0001113486918371</eqn>
+					<eqn>-0.0001111895476848</eqn>
 				</element>
 				<element subscript="78">
-					<eqn>-0.0001361675997786</eqn>
+					<eqn>-0.000136071507108</eqn>
 				</element>
 				<element subscript="79">
-					<eqn>-0.0000214331274755</eqn>
+					<eqn>-0.0000219300140356</eqn>
 				</element>
 				<element subscript="80">
-					<eqn>-0.000309296742943</eqn>
+					<eqn>-0.000307099974747</eqn>
 				</element>
 				<element subscript="81">
-					<eqn>-0.000558413701139</eqn>
+					<eqn>-0.0005532954747</eqn>
 				</element>
 				<element subscript="82">
-					<eqn>-1.51528705e-7</eqn>
+					<eqn>-1.57303943699999e-7</eqn>
 				</element>
 				<element subscript="83">
-					<eqn>-0.0000943966320914</eqn>
+					<eqn>-0.0000940679995617</eqn>
 				</element>
 				<element subscript="84">
-					<eqn>-0.0000978123034918</eqn>
+					<eqn>-0.0000975474541851</eqn>
 				</element>
 				<element subscript="85">
-					<eqn>-0.0000523676798409</eqn>
+					<eqn>-0.0000522388882688</eqn>
 				</element>
 				<element subscript="86">
-					<eqn>-0.00095633240097</eqn>
+					<eqn>-0.0009470670445</eqn>
 				</element>
 				<element subscript="87">
-					<eqn>-0.0001117135265775</eqn>
+					<eqn>-0.0001116506015455</eqn>
 				</element>
 				<element subscript="88">
-					<eqn>-0.0000727956337781</eqn>
+					<eqn>-0.0000739311352309</eqn>
 				</element>
 				<element subscript="89">
-					<eqn>-0.000487769385391</eqn>
+					<eqn>-0.000483109576461</eqn>
 				</element>
 				<element subscript="90">
-					<eqn>-0.0000865310444401</eqn>
+					<eqn>-0.0000866788751877</eqn>
 				</element>
 				<element subscript="91">
-					<eqn>-0.000426011456059</eqn>
+					<eqn>-0.000423895085482</eqn>
 				</element>
 				<element subscript="92">
-					<eqn>-0.0000150804848936</eqn>
+					<eqn>-0.0000156331632873</eqn>
 				</element>
 				<element subscript="93">
-					<eqn>-0.0002874643823579</eqn>
+					<eqn>-0.0002878747593816</eqn>
 				</element>
 				<element subscript="94">
-					<eqn>-0.000415746011543</eqn>
+					<eqn>-0.000414917374464</eqn>
 				</element>
 				<element subscript="95">
-					<eqn>-0.000694592856092</eqn>
+					<eqn>-0.000691585771759</eqn>
 				</element>
 				<element subscript="96">
-					<eqn>-0.000336755920172</eqn>
+					<eqn>-0.000335605433836</eqn>
 				</element>
 				<element subscript="97">
-					<eqn>-0.000432011396309</eqn>
+					<eqn>-0.000430311080942</eqn>
 				</element>
 				<element subscript="98">
-					<eqn>-0.000956160344907</eqn>
+					<eqn>-0.000953405427398</eqn>
 				</element>
 				<element subscript="99">
-					<eqn>-0.0000941077773173</eqn>
+					<eqn>-0.0000941474728529</eqn>
 				</element>
 				<element subscript="100">
-					<eqn>-0.000644141050865</eqn>
+					<eqn>-0.000637313160678</eqn>
 				</element>
 				<units>metre</units>
 			</aux>
@@ -1478,304 +1480,304 @@ ELSE
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<element subscript="1">
-					<eqn>-0.00188632230727</eqn>
+					<eqn>-0.00188409746002</eqn>
 				</element>
 				<element subscript="2">
-					<eqn>-0.00314768236716</eqn>
+					<eqn>-0.00313683176737</eqn>
 				</element>
 				<element subscript="3">
-					<eqn>-0.00259157771938</eqn>
+					<eqn>-0.00257251806144</eqn>
 				</element>
 				<element subscript="4">
-					<eqn>-0.00242272292901</eqn>
+					<eqn>-0.00240921282938</eqn>
 				</element>
 				<element subscript="5">
-					<eqn>-0.00235756214837</eqn>
+					<eqn>-0.00235464498349</eqn>
 				</element>
 				<element subscript="6">
-					<eqn>-0.000458025967609</eqn>
+					<eqn>-0.000470708431043</eqn>
 				</element>
 				<element subscript="7">
-					<eqn>-0.000872550671601</eqn>
+					<eqn>-0.000878319052682</eqn>
 				</element>
 				<element subscript="8">
-					<eqn>-0.00244623816423</eqn>
+					<eqn>-0.0024419645706</eqn>
 				</element>
 				<element subscript="9">
-					<eqn>-0.000673174698635</eqn>
+					<eqn>-0.000672829757925</eqn>
 				</element>
 				<element subscript="10">
-					<eqn>-0.00191009619863</eqn>
+					<eqn>-0.00191758187219</eqn>
 				</element>
 				<element subscript="11">
-					<eqn>-0.000470103200211</eqn>
+					<eqn>-0.000470162283603</eqn>
 				</element>
 				<element subscript="12">
-					<eqn>-0.00096537132913</eqn>
+					<eqn>-0.000963246229597</eqn>
 				</element>
 				<element subscript="13">
-					<eqn>-0.00306051091204</eqn>
+					<eqn>-0.00304883957957</eqn>
 				</element>
 				<element subscript="14">
-					<eqn>-0.00239687440556</eqn>
+					<eqn>-0.00239124158203</eqn>
 				</element>
 				<element subscript="15">
-					<eqn>-0.00193852307347</eqn>
+					<eqn>-0.00193489276425</eqn>
 				</element>
 				<element subscript="16">
-					<eqn>-0.00384437382929</eqn>
+					<eqn>-0.00382394065399</eqn>
 				</element>
 				<element subscript="17">
-					<eqn>-0.000824227310577</eqn>
+					<eqn>-0.00082237417793</eqn>
 				</element>
 				<element subscript="18">
-					<eqn>-0.00203836759548</eqn>
+					<eqn>-0.00202821293993</eqn>
 				</element>
 				<element subscript="19">
-					<eqn>-0.001433858133674</eqn>
+					<eqn>-0.001432852131788</eqn>
 				</element>
 				<element subscript="20">
-					<eqn>-0.00326328139923</eqn>
+					<eqn>-0.00324510278355</eqn>
 				</element>
 				<element subscript="21">
-					<eqn>-0.00086775215832</eqn>
+					<eqn>-0.000869045830071</eqn>
 				</element>
 				<element subscript="22">
-					<eqn>-0.0036313983489</eqn>
+					<eqn>-0.00360553787124</eqn>
 				</element>
 				<element subscript="23">
-					<eqn>-0.00108233509396</eqn>
+					<eqn>-0.00107957595372</eqn>
 				</element>
 				<element subscript="24">
-					<eqn>-0.00335453206236</eqn>
+					<eqn>-0.00334802578172</eqn>
 				</element>
 				<element subscript="25">
-					<eqn>-0.00017023160168</eqn>
+					<eqn>-0.000177652240076</eqn>
 				</element>
 				<element subscript="26">
-					<eqn>-0.000233106417037</eqn>
+					<eqn>-0.00023375546045</eqn>
 				</element>
 				<element subscript="27">
-					<eqn>-0.001232383474793</eqn>
+					<eqn>-0.001229745142716</eqn>
 				</element>
 				<element subscript="28">
-					<eqn>-0.000909096575815</eqn>
+					<eqn>-0.000904867732938</eqn>
 				</element>
 				<element subscript="29">
-					<eqn>-0.00242063631999</eqn>
+					<eqn>-0.00240916621591</eqn>
 				</element>
 				<element subscript="30">
-					<eqn>-0.0028277922776</eqn>
+					<eqn>-0.00281030512374</eqn>
 				</element>
 				<element subscript="31">
-					<eqn>-0.000080586705352</eqn>
+					<eqn>-0.000081168556686</eqn>
 				</element>
 				<element subscript="32">
-					<eqn>-0.00531973214078</eqn>
+					<eqn>-0.005291700311</eqn>
 				</element>
 				<element subscript="33">
-					<eqn>-0.00217647941444</eqn>
+					<eqn>-0.00216310350798</eqn>
 				</element>
 				<element subscript="34">
-					<eqn>-0.00223106978212</eqn>
+					<eqn>-0.00222065582363</eqn>
 				</element>
 				<element subscript="35">
-					<eqn>-0.00366546572315</eqn>
+					<eqn>-0.00365669552536</eqn>
 				</element>
 				<element subscript="36">
-					<eqn>-0.001513410277438</eqn>
+					<eqn>-0.001507972880029</eqn>
 				</element>
 				<element subscript="37">
-					<eqn>-0.00234710434061</eqn>
+					<eqn>-0.00232335186988</eqn>
 				</element>
 				<element subscript="38">
-					<eqn>-0.00105081781781</eqn>
+					<eqn>-0.0010418419378</eqn>
 				</element>
 				<element subscript="39">
-					<eqn>-0.00235356391736</eqn>
+					<eqn>-0.0023369338931</eqn>
 				</element>
 				<element subscript="40">
-					<eqn>-0.001450576202855</eqn>
+					<eqn>-0.00144539563861</eqn>
 				</element>
 				<element subscript="41">
-					<eqn>-0.00279545506968</eqn>
+					<eqn>-0.00278801077457</eqn>
 				</element>
 				<element subscript="42">
-					<eqn>-0.00286160689881</eqn>
+					<eqn>-0.00285425163511</eqn>
 				</element>
 				<element subscript="43">
-					<eqn>-0.00277160913274</eqn>
+					<eqn>-0.00277221461088</eqn>
 				</element>
 				<element subscript="44">
-					<eqn>-0.0041672192252</eqn>
+					<eqn>-0.00414776396321</eqn>
 				</element>
 				<element subscript="45">
-					<eqn>-0.00214093668955</eqn>
+					<eqn>-0.00213340361341</eqn>
 				</element>
 				<element subscript="46">
-					<eqn>-0.000752674447221</eqn>
+					<eqn>-0.000752721844158</eqn>
 				</element>
 				<element subscript="47">
-					<eqn>-0.00182425819572</eqn>
+					<eqn>-0.00182391404853</eqn>
 				</element>
 				<element subscript="48">
-					<eqn>-0.00160039809124</eqn>
+					<eqn>-0.00160397471993</eqn>
 				</element>
 				<element subscript="49">
-					<eqn>-0.00190375388927</eqn>
+					<eqn>-0.00189595238898</eqn>
 				</element>
 				<element subscript="50">
-					<eqn>-0.00327607526717</eqn>
+					<eqn>-0.00325555145617</eqn>
 				</element>
 				<element subscript="51">
-					<eqn>-0.0001099193630147</eqn>
+					<eqn>-0.0001141993223855</eqn>
 				</element>
 				<element subscript="52">
-					<eqn>-0.000612092363282</eqn>
+					<eqn>-0.000612661851324</eqn>
 				</element>
 				<element subscript="53">
-					<eqn>-0.001433646520956</eqn>
+					<eqn>-0.001433548112349</eqn>
 				</element>
 				<element subscript="54">
-					<eqn>-0.001375983708909</eqn>
+					<eqn>-0.001379828097731</eqn>
 				</element>
 				<element subscript="55">
-					<eqn>-0.000102968764987</eqn>
+					<eqn>-0.000104354108877</eqn>
 				</element>
 				<element subscript="56">
-					<eqn>-0.001725426479</eqn>
+					<eqn>-0.00171752732565</eqn>
 				</element>
 				<element subscript="57">
-					<eqn>-0.00562497871692</eqn>
+					<eqn>-0.00559966222089</eqn>
 				</element>
 				<element subscript="58">
-					<eqn>-0.00484740020334</eqn>
+					<eqn>-0.00483138879205</eqn>
 				</element>
 				<element subscript="59">
-					<eqn>-0.00263688559472</eqn>
+					<eqn>-0.00262330470341</eqn>
 				</element>
 				<element subscript="60">
-					<eqn>-0.001001616853755</eqn>
+					<eqn>-0.001005083622014</eqn>
 				</element>
 				<element subscript="61">
-					<eqn>-0.00144943083007</eqn>
+					<eqn>-0.00144594752898</eqn>
 				</element>
 				<element subscript="62">
-					<eqn>-0.00329136721003</eqn>
+					<eqn>-0.00328942028291</eqn>
 				</element>
 				<element subscript="63">
-					<eqn>-0.00237432564481</eqn>
+					<eqn>-0.00236422216412</eqn>
 				</element>
 				<element subscript="64">
-					<eqn>-0.000282342517659</eqn>
+					<eqn>-0.000283506987324</eqn>
 				</element>
 				<element subscript="65">
-					<eqn>-0.0036853262698</eqn>
+					<eqn>-0.003656848885</eqn>
 				</element>
 				<element subscript="66">
-					<eqn>-0.001374103321412</eqn>
+					<eqn>-0.001370903396105</eqn>
 				</element>
 				<element subscript="67">
-					<eqn>-0.00292909050663</eqn>
+					<eqn>-0.0029076569047</eqn>
 				</element>
 				<element subscript="68">
-					<eqn>-0.000024819302673</eqn>
+					<eqn>-0.000025164521204</eqn>
 				</element>
 				<element subscript="69">
-					<eqn>-0.001887888790592</eqn>
+					<eqn>-0.001889811388375</eqn>
 				</element>
 				<element subscript="70">
-					<eqn>-0.00221239197545</eqn>
+					<eqn>-0.00220935174497</eqn>
 				</element>
 				<element subscript="71">
-					<eqn>-0.00345120876809</eqn>
+					<eqn>-0.00343491552691</eqn>
 				</element>
 				<element subscript="72">
-					<eqn>-0.00443536696764</eqn>
+					<eqn>-0.00440695216746</eqn>
 				</element>
 				<element subscript="73">
-					<eqn>-0.000420218783559</eqn>
+					<eqn>-0.000422743993903</eqn>
 				</element>
 				<element subscript="74">
-					<eqn>-0.00672708418628</eqn>
+					<eqn>-0.00666055277523</eqn>
 				</element>
 				<element subscript="75">
-					<eqn>-0.00379542737785</eqn>
+					<eqn>-0.00376072316481</eqn>
 				</element>
 				<element subscript="76">
-					<eqn>-0.00336609234237</eqn>
+					<eqn>-0.00334975625979</eqn>
 				</element>
 				<element subscript="77">
-					<eqn>-0.001176976477939</eqn>
+					<eqn>-0.001175703720005</eqn>
 				</element>
 				<element subscript="78">
-					<eqn>-0.00137962092377</eqn>
+					<eqn>-0.00137888630862</eqn>
 				</element>
 				<element subscript="79">
-					<eqn>-0.00028685314469</eqn>
+					<eqn>-0.000292302505334</eqn>
 				</element>
 				<element subscript="80">
-					<eqn>-0.00254056293858</eqn>
+					<eqn>-0.00252703450454</eqn>
 				</element>
 				<element subscript="81">
-					<eqn>-0.00396866763378</eqn>
+					<eqn>-0.00394192410036</eqn>
 				</element>
 				<element subscript="82">
-					<eqn>-0.00000509051212400002</eqn>
+					<eqn>-0.00000524804703700002</eqn>
 				</element>
 				<element subscript="83">
-					<eqn>-0.001033920964039</eqn>
+					<eqn>-0.001031247051694</eqn>
 				</element>
 				<element subscript="84">
-					<eqn>-0.00108507541578</eqn>
+					<eqn>-0.00108285904537</eqn>
 				</element>
 				<element subscript="85">
-					<eqn>-0.000649620337922</eqn>
+					<eqn>-0.000648423423868</eqn>
 				</element>
 				<element subscript="86">
-					<eqn>-0.0058004616868</eqn>
+					<eqn>-0.00575991055428</eqn>
 				</element>
 				<element subscript="87">
-					<eqn>-0.001187010649283</eqn>
+					<eqn>-0.001186556776277</eqn>
 				</element>
 				<element subscript="88">
-					<eqn>-0.000831582598542</eqn>
+					<eqn>-0.000842118357622</eqn>
 				</element>
 				<element subscript="89">
-					<eqn>-0.00356588859035</eqn>
+					<eqn>-0.00354079909654</eqn>
 				</element>
 				<element subscript="90">
-					<eqn>-0.000967403728269</eqn>
+					<eqn>-0.000968730417725</eqn>
 				</element>
 				<element subscript="91">
-					<eqn>-0.00322714420752</eqn>
+					<eqn>-0.00321536127585</eqn>
 				</element>
 				<element subscript="92">
-					<eqn>-0.000215389221032</eqn>
+					<eqn>-0.00022200073998</eqn>
 				</element>
 				<element subscript="93">
-					<eqn>-0.002428930220546</eqn>
+					<eqn>-0.002431563412637</eqn>
 				</element>
 				<element subscript="94">
-					<eqn>-0.00317878327405</eqn>
+					<eqn>-0.0031740706771</eqn>
 				</element>
 				<element subscript="95">
-					<eqn>-0.00459537555123</eqn>
+					<eqn>-0.00458087879823</eqn>
 				</element>
 				<element subscript="96">
-					<eqn>-0.00270960812213</eqn>
+					<eqn>-0.00270263999539</eqn>
 				</element>
 				<element subscript="97">
-					<eqn>-0.00326075388076</eqn>
+					<eqn>-0.0032512258107</eqn>
 				</element>
 				<element subscript="98">
-					<eqn>-0.00585066214954</eqn>
+					<eqn>-0.00583814249764</eqn>
 				</element>
 				<element subscript="99">
-					<eqn>-0.001041761128239</eqn>
+					<eqn>-0.001042136920729</eqn>
 				</element>
 				<element subscript="100">
-					<eqn>-0.00436076758541</eqn>
+					<eqn>-0.00432732148467</eqn>
 				</element>
 				<units>metre</units>
 			</aux>
@@ -1786,304 +1788,304 @@ ELSE
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<element subscript="1">
-					<eqn>-0.00836977387169</eqn>
+					<eqn>-0.00835833155099</eqn>
 				</element>
 				<element subscript="2">
-					<eqn>-0.0079801969035</eqn>
+					<eqn>-0.0079588200737</eqn>
 				</element>
 				<element subscript="3">
-					<eqn>-0.0095157993638</eqn>
+					<eqn>-0.0094703161539</eqn>
 				</element>
 				<element subscript="4">
-					<eqn>-0.0069475410677</eqn>
+					<eqn>-0.006922044936</eqn>
 				</element>
 				<element subscript="5">
-					<eqn>-0.0091974476224</eqn>
+					<eqn>-0.0091703121844</eqn>
 				</element>
 				<element subscript="6">
-					<eqn>-0.0040797405288</eqn>
+					<eqn>-0.0040908597986</eqn>
 				</element>
 				<element subscript="7">
-					<eqn>-0.0090785962162</eqn>
+					<eqn>-0.0090736451641</eqn>
 				</element>
 				<element subscript="8">
-					<eqn>-0.0095881647224</eqn>
+					<eqn>-0.0095759642155</eqn>
 				</element>
 				<element subscript="9">
-					<eqn>-0.00492853330574</eqn>
+					<eqn>-0.00492027182946</eqn>
 				</element>
 				<element subscript="10">
-					<eqn>-0.00762707308595</eqn>
+					<eqn>-0.00760880979328</eqn>
 				</element>
 				<element subscript="11">
-					<eqn>-0.00349898695764</eqn>
+					<eqn>-0.00349399645289</eqn>
 				</element>
 				<element subscript="12">
-					<eqn>-0.00651037826989</eqn>
+					<eqn>-0.00649439548246</eqn>
 				</element>
 				<element subscript="13">
-					<eqn>-0.0088509419112</eqn>
+					<eqn>-0.0088245956364</eqn>
 				</element>
 				<element subscript="14">
-					<eqn>-0.00774148791124</eqn>
+					<eqn>-0.00772308525572</eqn>
 				</element>
 				<element subscript="15">
-					<eqn>-0.0105098103931</eqn>
+					<eqn>-0.0104891357464</eqn>
 				</element>
 				<element subscript="16">
-					<eqn>-0.0087931923835</eqn>
+					<eqn>-0.0087549063404</eqn>
 				</element>
 				<element subscript="17">
-					<eqn>-0.0038121684074718</eqn>
+					<eqn>-0.0038076162656484</eqn>
 				</element>
 				<element subscript="18">
-					<eqn>-0.00306877602977</eqn>
+					<eqn>-0.00305213566786</eqn>
 				</element>
 				<element subscript="19">
-					<eqn>-0.00690686230868</eqn>
+					<eqn>-0.00689743965547</eqn>
 				</element>
 				<element subscript="20">
-					<eqn>-0.0095423261275</eqn>
+					<eqn>-0.0094979778849</eqn>
 				</element>
 				<element subscript="21">
-					<eqn>-0.00507778442313</eqn>
+					<eqn>-0.00507446050763</eqn>
 				</element>
 				<element subscript="22">
-					<eqn>-0.0091814029275</eqn>
+					<eqn>-0.0091267346507</eqn>
 				</element>
 				<element subscript="23">
-					<eqn>-0.00218907800164</eqn>
+					<eqn>-0.002179366244751</eqn>
 				</element>
 				<element subscript="24">
-					<eqn>-0.0086607439524</eqn>
+					<eqn>-0.0086385862305</eqn>
 				</element>
 				<element subscript="25">
-					<eqn>-0.00546679805507</eqn>
+					<eqn>-0.00548041875271</eqn>
 				</element>
 				<element subscript="26">
-					<eqn>-0.00402804347941</eqn>
+					<eqn>-0.00402613035993</eqn>
 				</element>
 				<element subscript="27">
-					<eqn>-0.00561800437621</eqn>
+					<eqn>-0.00560839516798</eqn>
 				</element>
 				<element subscript="28">
-					<eqn>-0.002517481119239</eqn>
+					<eqn>-0.00250522738142</eqn>
 				</element>
 				<element subscript="29">
-					<eqn>-0.006344579875</eqn>
+					<eqn>-0.0063240504584</eqn>
 				</element>
 				<element subscript="30">
-					<eqn>-0.0085923655995</eqn>
+					<eqn>-0.0085533179003</eqn>
 				</element>
 				<element subscript="31">
-					<eqn>-0.00314710793824</eqn>
+					<eqn>-0.00314986746907</eqn>
 				</element>
 				<element subscript="32">
-					<eqn>-0.0117069448685</eqn>
+					<eqn>-0.0116558911909</eqn>
 				</element>
 				<element subscript="33">
-					<eqn>-0.0073242064836</eqn>
+					<eqn>-0.0072803613227</eqn>
 				</element>
 				<element subscript="34">
-					<eqn>-0.00759666519341</eqn>
+					<eqn>-0.00756443055301</eqn>
 				</element>
 				<element subscript="35">
-					<eqn>-0.0144217294475</eqn>
+					<eqn>-0.0143950061294</eqn>
 				</element>
 				<element subscript="36">
-					<eqn>-0.00913015594965</eqn>
+					<eqn>-0.00910595636754</eqn>
 				</element>
 				<element subscript="37">
-					<eqn>-0.004679941964381</eqn>
+					<eqn>-0.004645402779859</eqn>
 				</element>
 				<element subscript="38">
-					<eqn>-0.00495507138478</eqn>
+					<eqn>-0.00491791039859</eqn>
 				</element>
 				<element subscript="39">
-					<eqn>-0.0083153954539</eqn>
+					<eqn>-0.0082730378193</eqn>
 				</element>
 				<element subscript="40">
-					<eqn>-0.00715977239193</eqn>
+					<eqn>-0.00714185914891</eqn>
 				</element>
 				<element subscript="41">
-					<eqn>-0.0096161351772</eqn>
+					<eqn>-0.0095875158867</eqn>
 				</element>
 				<element subscript="42">
-					<eqn>-0.0105820673576</eqn>
+					<eqn>-0.0105565219367</eqn>
 				</element>
 				<element subscript="43">
-					<eqn>-0.0068036304731</eqn>
+					<eqn>-0.006803507399</eqn>
 				</element>
 				<element subscript="44">
-					<eqn>-0.0127125325191</eqn>
+					<eqn>-0.0126604987072</eqn>
 				</element>
 				<element subscript="45">
-					<eqn>-0.0094561624174</eqn>
+					<eqn>-0.0094342333664</eqn>
 				</element>
 				<element subscript="46">
-					<eqn>-0.00413822344024</eqn>
+					<eqn>-0.00413553951554</eqn>
 				</element>
 				<element subscript="47">
-					<eqn>-0.00913870825557</eqn>
+					<eqn>-0.00913469810182</eqn>
 				</element>
 				<element subscript="48">
-					<eqn>-0.0076005298964</eqn>
+					<eqn>-0.00757095653314</eqn>
 				</element>
 				<element subscript="49">
-					<eqn>-0.00948239514588</eqn>
+					<eqn>-0.00944962202929</eqn>
 				</element>
 				<element subscript="50">
-					<eqn>-0.0105859577494</eqn>
+					<eqn>-0.0105296325676</eqn>
 				</element>
 				<element subscript="51">
-					<eqn>-0.00702786009875</eqn>
+					<eqn>-0.00703198806219</eqn>
 				</element>
 				<element subscript="52">
-					<eqn>-0.00493697975543</eqn>
+					<eqn>-0.00493631505905</eqn>
 				</element>
 				<element subscript="53">
-					<eqn>-0.00736258467481</eqn>
+					<eqn>-0.00734692385862</eqn>
 				</element>
 				<element subscript="54">
-					<eqn>-0.011844919789352</eqn>
+					<eqn>-0.011841159694833</eqn>
 				</element>
 				<element subscript="55">
-					<eqn>-0.0026055160798</eqn>
+					<eqn>-0.0026147112944</eqn>
 				</element>
 				<element subscript="56">
-					<eqn>-0.00635654922765</eqn>
+					<eqn>-0.00632994304272</eqn>
 				</element>
 				<element subscript="57">
-					<eqn>-0.0117668005377</eqn>
+					<eqn>-0.0117252503959</eqn>
 				</element>
 				<element subscript="58">
-					<eqn>-0.0092228980554</eqn>
+					<eqn>-0.0091908075312</eqn>
 				</element>
 				<element subscript="59">
-					<eqn>-0.006962926578</eqn>
+					<eqn>-0.0069264991037</eqn>
 				</element>
 				<element subscript="60">
-					<eqn>-0.003897359369416</eqn>
+					<eqn>-0.003897080697815</eqn>
 				</element>
 				<element subscript="61">
-					<eqn>-0.00537467698146</eqn>
+					<eqn>-0.0053625132627</eqn>
 				</element>
 				<element subscript="62">
-					<eqn>-0.0118340260882</eqn>
+					<eqn>-0.0118267094627</eqn>
 				</element>
 				<element subscript="63">
-					<eqn>-0.00728012966156</eqn>
+					<eqn>-0.00725202168622</eqn>
 				</element>
 				<element subscript="64">
-					<eqn>-0.00367704377633</eqn>
+					<eqn>-0.00367101728353</eqn>
 				</element>
 				<element subscript="65">
-					<eqn>-0.0114606826426</eqn>
+					<eqn>-0.011392832447</eqn>
 				</element>
 				<element subscript="66">
-					<eqn>-0.00775765049981</eqn>
+					<eqn>-0.00773757401751</eqn>
 				</element>
 				<element subscript="67">
-					<eqn>-0.0100501425459</eqn>
+					<eqn>-0.0099965644469</eqn>
 				</element>
 				<element subscript="68">
-					<eqn>-0.00197479059494</eqn>
+					<eqn>-0.0019784104407</eqn>
 				</element>
 				<element subscript="69">
-					<eqn>-0.00714659342611</eqn>
+					<eqn>-0.00713571666058</eqn>
 				</element>
 				<element subscript="70">
-					<eqn>-0.00806654192252</eqn>
+					<eqn>-0.00804740921837</eqn>
 				</element>
 				<element subscript="71">
-					<eqn>-0.0077331256921</eqn>
+					<eqn>-0.0076966610448</eqn>
 				</element>
 				<element subscript="72">
-					<eqn>-0.0111960499392</eqn>
+					<eqn>-0.011141154617</eqn>
 				</element>
 				<element subscript="73">
-					<eqn>-0.005024153705</eqn>
+					<eqn>-0.0050292198292</eqn>
 				</element>
 				<element subscript="74">
-					<eqn>-0.0105903043413</eqn>
+					<eqn>-0.0105038620428</eqn>
 				</element>
 				<element subscript="75">
-					<eqn>-0.0085363885153</eqn>
+					<eqn>-0.0084797824293</eqn>
 				</element>
 				<element subscript="76">
-					<eqn>-0.0089247310218</eqn>
+					<eqn>-0.0088867563311</eqn>
 				</element>
 				<element subscript="77">
-					<eqn>-0.00757693584118</eqn>
+					<eqn>-0.00756237458436</eqn>
 				</element>
 				<element subscript="78">
-					<eqn>-0.00732944382195</eqn>
+					<eqn>-0.0073186977701</eqn>
 				</element>
 				<element subscript="79">
-					<eqn>-0.004551402145</eqn>
+					<eqn>-0.004564538385</eqn>
 				</element>
 				<element subscript="80">
-					<eqn>-0.006292295588</eqn>
+					<eqn>-0.00626710693753</eqn>
 				</element>
 				<element subscript="81">
-					<eqn>-0.0106731729385</eqn>
+					<eqn>-0.0106235021954</eqn>
 				</element>
 				<element subscript="82">
-					<eqn>-0.001189502147</eqn>
+					<eqn>-0.0011951858345</eqn>
 				</element>
 				<element subscript="83">
-					<eqn>-0.006343022119688</eqn>
+					<eqn>-0.006327375468789</eqn>
 				</element>
 				<element subscript="84">
-					<eqn>-0.00785719962619</eqn>
+					<eqn>-0.00784397905895</eqn>
 				</element>
 				<element subscript="85">
-					<eqn>-0.00574203186167</eqn>
+					<eqn>-0.00573123917525</eqn>
 				</element>
 				<element subscript="86">
-					<eqn>-0.0117383667981</eqn>
+					<eqn>-0.0116600107929</eqn>
 				</element>
 				<element subscript="87">
-					<eqn>-0.00879837337469</eqn>
+					<eqn>-0.00877929108788</eqn>
 				</element>
 				<element subscript="88">
-					<eqn>-0.01037945085971</eqn>
+					<eqn>-0.01037955760251</eqn>
 				</element>
 				<element subscript="89">
-					<eqn>-0.009282115651</eqn>
+					<eqn>-0.0092321216313</eqn>
 				</element>
 				<element subscript="90">
-					<eqn>-0.00635518186057</eqn>
+					<eqn>-0.00635246505177</eqn>
 				</element>
 				<element subscript="91">
-					<eqn>-0.0116296296591</eqn>
+					<eqn>-0.0115967240557</eqn>
 				</element>
 				<element subscript="92">
-					<eqn>-0.0044072865603</eqn>
+					<eqn>-0.0044348819278</eqn>
 				</element>
 				<element subscript="93">
-					<eqn>-0.01221714658863</eqn>
+					<eqn>-0.01220892096682</eqn>
 				</element>
 				<element subscript="94">
-					<eqn>-0.0089034963255</eqn>
+					<eqn>-0.0088927293943</eqn>
 				</element>
 				<element subscript="95">
-					<eqn>-0.00997220664</eqn>
+					<eqn>-0.0099462697353</eqn>
 				</element>
 				<element subscript="96">
-					<eqn>-0.0058355300011</eqn>
+					<eqn>-0.0058226542315</eqn>
 				</element>
 				<element subscript="97">
-					<eqn>-0.0118097014666</eqn>
+					<eqn>-0.0117827384848</eqn>
 				</element>
 				<element subscript="98">
-					<eqn>-0.0127780602667</eqn>
+					<eqn>-0.0127458521144</eqn>
 				</element>
 				<element subscript="99">
-					<eqn>-0.004678021392987</eqn>
+					<eqn>-0.004673138877936</eqn>
 				</element>
 				<element subscript="100">
-					<eqn>-0.007887443412</eqn>
+					<eqn>-0.0078359865752</eqn>
 				</element>
 				<units>metre</units>
 			</aux>
@@ -2479,304 +2481,304 @@ https://doi.org/10.1016/j.rser.2024.114439</doc>
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<element subscript="1">
-					<eqn>-0.0017500784687</eqn>
+					<eqn>-0.0017498856497</eqn>
 				</element>
 				<element subscript="2">
-					<eqn>-0.0018523013188</eqn>
+					<eqn>-0.0018514566362</eqn>
 				</element>
 				<element subscript="3">
-					<eqn>-0.0018075098568</eqn>
+					<eqn>-0.00180598115</eqn>
 				</element>
 				<element subscript="4">
-					<eqn>-0.0017940295146</eqn>
+					<eqn>-0.0017929290516</eqn>
 				</element>
 				<element subscript="5">
-					<eqn>-0.0017905677426</eqn>
+					<eqn>-0.0017903165122</eqn>
 				</element>
 				<element subscript="6">
-					<eqn>-0.0016072656319</eqn>
+					<eqn>-0.001608966608</eqn>
 				</element>
 				<element subscript="7">
-					<eqn>-0.0016561849401</eqn>
+					<eqn>-0.0016567791292</eqn>
 				</element>
 				<element subscript="8">
-					<eqn>-0.0017960250721</eqn>
+					<eqn>-0.0017956779373</eqn>
 				</element>
 				<element subscript="9">
-					<eqn>-0.0016338866593</eqn>
+					<eqn>-0.0016338405554</eqn>
 				</element>
 				<element subscript="10">
-					<eqn>-0.0017521084136</eqn>
+					<eqn>-0.0017527509352</eqn>
 				</element>
 				<element subscript="11">
-					<eqn>-0.0016062463999</eqn>
+					<eqn>-0.0016062486825</eqn>
 				</element>
 				<element subscript="12">
-					<eqn>-0.0016642294977</eqn>
+					<eqn>-0.0016640053614</eqn>
 				</element>
 				<element subscript="13">
-					<eqn>-0.0018451767307</eqn>
+					<eqn>-0.0018442668215</eqn>
 				</element>
 				<element subscript="14">
-					<eqn>-0.0017920428572</eqn>
+					<eqn>-0.0017915804154</eqn>
 				</element>
 				<element subscript="15">
-					<eqn>-0.0017545535324</eqn>
+					<eqn>-0.0017542417617</eqn>
 				</element>
 				<element subscript="16">
-					<eqn>-0.001905119835</eqn>
+					<eqn>-0.0019035841439</eqn>
 				</element>
 				<element subscript="17">
-					<eqn>-0.0016498998943</eqn>
+					<eqn>-0.0016497036831</eqn>
 				</element>
 				<element subscript="18">
-					<eqn>-0.0017631776615</eqn>
+					<eqn>-0.0017623141998</eqn>
 				</element>
 				<element subscript="19">
-					<eqn>-0.0017096700839</eqn>
+					<eqn>-0.0017095745212</eqn>
 				</element>
 				<element subscript="20">
-					<eqn>-0.0018613873202</eqn>
+					<eqn>-0.0018599807353</eqn>
 				</element>
 				<element subscript="21">
-					<eqn>-0.0016539392361</eqn>
+					<eqn>-0.001654072094</eqn>
 				</element>
 				<element subscript="22">
-					<eqn>-0.0018900572278</eqn>
+					<eqn>-0.0018880786598</eqn>
 				</element>
 				<element subscript="23">
-					<eqn>-0.0016749885106</eqn>
+					<eqn>-0.0016746940548</eqn>
 				</element>
 				<element subscript="24">
-					<eqn>-0.0018674642241</eqn>
+					<eqn>-0.0018669682584</eqn>
 				</element>
 				<element subscript="25">
-					<eqn>-0.0015505530514</eqn>
+					<eqn>-0.001552673946</eqn>
 				</element>
 				<element subscript="26">
-					<eqn>-0.0015690801499</eqn>
+					<eqn>-0.001569209708</eqn>
 				</element>
 				<element subscript="27">
-					<eqn>-0.0016909623228</eqn>
+					<eqn>-0.0016907105433</eqn>
 				</element>
 				<element subscript="28">
-					<eqn>-0.0016587485461</eqn>
+					<eqn>-0.001658305993</eqn>
 				</element>
 				<element subscript="29">
-					<eqn>-0.0017938117914</eqn>
+					<eqn>-0.0017928754633</eqn>
 				</element>
 				<element subscript="30">
-					<eqn>-0.0018268317943</eqn>
+					<eqn>-0.0018254464213</eqn>
 				</element>
 				<element subscript="31">
-					<eqn>-0.0015297594469</eqn>
+					<eqn>-0.0015299834792</eqn>
 				</element>
 				<element subscript="32">
-					<eqn>-0.0020161071959</eqn>
+					<eqn>-0.0020140471974</eqn>
 				</element>
 				<element subscript="33">
-					<eqn>-0.0017745751109</eqn>
+					<eqn>-0.0017734438479</eqn>
 				</element>
 				<element subscript="34">
-					<eqn>-0.001779199141</eqn>
+					<eqn>-0.001778336414</eqn>
 				</element>
 				<element subscript="35">
-					<eqn>-0.0018924483819</eqn>
+					<eqn>-0.0018917785283</eqn>
 				</element>
 				<element subscript="36">
-					<eqn>-0.0017171426808</eqn>
+					<eqn>-0.0017166490042</eqn>
 				</element>
 				<element subscript="37">
-					<eqn>-0.0017890670268</eqn>
+					<eqn>-0.0017871360009</eqn>
 				</element>
 				<element subscript="38">
-					<eqn>-0.0016720613244</eqn>
+					<eqn>-0.0016711432761</eqn>
 				</element>
 				<element subscript="39">
-					<eqn>-0.0017885684892</eqn>
+					<eqn>-0.001787209005</eqn>
 				</element>
 				<element subscript="40">
-					<eqn>-0.0017109962211</eqn>
+					<eqn>-0.0017105256951</eqn>
 				</element>
 				<element subscript="41">
-					<eqn>-0.0018250606542</eqn>
+					<eqn>-0.0018244676181</eqn>
 				</element>
 				<element subscript="42">
-					<eqn>-0.0018301185863</eqn>
+					<eqn>-0.0018295379715</eqn>
 				</element>
 				<element subscript="43">
-					<eqn>-0.0018225575824</eqn>
+					<eqn>-0.0018226084148</eqn>
 				</element>
 				<element subscript="44">
-					<eqn>-0.0019295748667</eqn>
+					<eqn>-0.0019281283743</eqn>
 				</element>
 				<element subscript="45">
-					<eqn>-0.0017707774389</eqn>
+					<eqn>-0.0017701508341</eqn>
 				</element>
 				<element subscript="46">
-					<eqn>-0.0016407673894</eqn>
+					<eqn>-0.0016407680461</eqn>
 				</element>
 				<element subscript="47">
-					<eqn>-0.0017447173757</eqn>
+					<eqn>-0.0017446870011</eqn>
 				</element>
 				<element subscript="48">
-					<eqn>-0.001726584092</eqn>
+					<eqn>-0.0017268679429</eqn>
 				</element>
 				<element subscript="49">
-					<eqn>-0.0017511830957</eqn>
+					<eqn>-0.0017505117892</eqn>
 				</element>
 				<element subscript="50">
-					<eqn>-0.00186243957</eqn>
+					<eqn>-0.0018608532544</eqn>
 				</element>
 				<element subscript="51">
-					<eqn>-0.0015401235614</eqn>
+					<eqn>-0.0015415474112</eqn>
 				</element>
 				<element subscript="52">
-					<eqn>-0.0016264706579</eqn>
+					<eqn>-0.0016265357034</eqn>
 				</element>
 				<element subscript="53">
-					<eqn>-0.0017099482128</eqn>
+					<eqn>-0.0017099255299</eqn>
 				</element>
 				<element subscript="54">
-					<eqn>-0.0017054299285</eqn>
+					<eqn>-0.0017057804331</eqn>
 				</element>
 				<element subscript="55">
-					<eqn>-0.0015286993761</eqn>
+					<eqn>-0.0015291935097</eqn>
 				</element>
 				<element subscript="56">
-					<eqn>-0.0017353027734</eqn>
+					<eqn>-0.0017346017319</eqn>
 				</element>
 				<element subscript="57">
-					<eqn>-0.0020373291642</eqn>
+					<eqn>-0.0020354790857</eqn>
 				</element>
 				<element subscript="58">
-					<eqn>-0.0019800784361</eqn>
+					<eqn>-0.0019789129044</eqn>
 				</element>
 				<element subscript="59">
-					<eqn>-0.0018122725918</eqn>
+					<eqn>-0.0018111793105</eqn>
 				</element>
 				<element subscript="60">
-					<eqn>-0.0016683701409</eqn>
+					<eqn>-0.0016687160678</eqn>
 				</element>
 				<element subscript="61">
-					<eqn>-0.0017108227051</eqn>
+					<eqn>-0.0017104982007</eqn>
 				</element>
 				<element subscript="62">
-					<eqn>-0.0018626285779</eqn>
+					<eqn>-0.0018624806686</eqn>
 				</element>
 				<element subscript="63">
-					<eqn>-0.0017905012852</eqn>
+					<eqn>-0.0017896749971</eqn>
 				</element>
 				<element subscript="64">
-					<eqn>-0.0015827472219</eqn>
+					<eqn>-0.0015829236845</eqn>
 				</element>
 				<element subscript="65">
-					<eqn>-0.0018937274104</eqn>
+					<eqn>-0.0018915642269</eqn>
 				</element>
 				<element subscript="66">
-					<eqn>-0.0017046087724</eqn>
+					<eqn>-0.0017043072735</eqn>
 				</element>
 				<element subscript="67">
-					<eqn>-0.0018349623412</eqn>
+					<eqn>-0.0018332732194</eqn>
 				</element>
 				<element subscript="68">
-					<eqn>-0.0014994382202</eqn>
+					<eqn>-0.0014996951484</eqn>
 				</element>
 				<element subscript="69">
-					<eqn>-0.001750961727</eqn>
+					<eqn>-0.0017511169531</eqn>
 				</element>
 				<element subscript="70">
-					<eqn>-0.0017781293743</eqn>
+					<eqn>-0.0017778704318</eqn>
 				</element>
 				<element subscript="71">
-					<eqn>-0.0018768376618</eqn>
+					<eqn>-0.0018755876359</eqn>
 				</element>
 				<element subscript="72">
-					<eqn>-0.0019499813483</eqn>
+					<eqn>-0.001947861695</eqn>
 				</element>
 				<element subscript="73">
-					<eqn>-0.001602414583</eqn>
+					<eqn>-0.0016027553426</eqn>
 				</element>
 				<element subscript="74">
-					<eqn>-0.0021165388622</eqn>
+					<eqn>-0.0021117383013</eqn>
 				</element>
 				<element subscript="75">
-					<eqn>-0.0019014273626</eqn>
+					<eqn>-0.0018988062609</eqn>
 				</element>
 				<element subscript="76">
-					<eqn>-0.0018687596399</eqn>
+					<eqn>-0.0018675096568</eqn>
 				</element>
 				<element subscript="77">
-					<eqn>-0.0016856671091</eqn>
+					<eqn>-0.00168553647</eqn>
 				</element>
 				<element subscript="78">
-					<eqn>-0.0017049797051</eqn>
+					<eqn>-0.0017049077365</eqn>
 				</element>
 				<element subscript="79">
-					<eqn>-0.0015722552595</eqn>
+					<eqn>-0.0015734404776</eqn>
 				</element>
 				<element subscript="80">
-					<eqn>-0.0018033769395</eqn>
+					<eqn>-0.0018022853321</eqn>
 				</element>
 				<element subscript="81">
-					<eqn>-0.0019131503403</eqn>
+					<eqn>-0.0019111645691</eqn>
 				</element>
 				<element subscript="82">
-					<eqn>-0.0014786596698</eqn>
+					<eqn>-0.0014789233157</eqn>
 				</element>
 				<element subscript="83">
-					<eqn>-0.0016710052177</eqn>
+					<eqn>-0.0016707445348</eqn>
 				</element>
 				<element subscript="84">
-					<eqn>-0.0016773900771</eqn>
+					<eqn>-0.0016771707494</eqn>
 				</element>
 				<element subscript="85">
-					<eqn>-0.0016298368319</eqn>
+					<eqn>-0.0016297025341</eqn>
 				</element>
 				<element subscript="86">
-					<eqn>-0.0020516241401</eqn>
+					<eqn>-0.0020486695462</eqn>
 				</element>
 				<element subscript="87">
-					<eqn>-0.0016877657175</eqn>
+					<eqn>-0.0016877114215</eqn>
 				</element>
 				<element subscript="88">
-					<eqn>-0.0016513200889</eqn>
+					<eqn>-0.0016524413463</eqn>
 				</element>
 				<element subscript="89">
-					<eqn>-0.0018842571284</eqn>
+					<eqn>-0.0018823385409</eqn>
 				</element>
 				<element subscript="90">
-					<eqn>-0.0016648783789</eqn>
+					<eqn>-0.0016650107901</eqn>
 				</element>
 				<element subscript="91">
-					<eqn>-0.0018584897278</eqn>
+					<eqn>-0.0018575749043</eqn>
 				</element>
 				<element subscript="92">
-					<eqn>-0.0015604970286</eqn>
+					<eqn>-0.0015620958657</eqn>
 				</element>
 				<element subscript="93">
-					<eqn>-0.0017960039041</eqn>
+					<eqn>-0.0017962103795</eqn>
 				</element>
 				<element subscript="94">
-					<eqn>-0.0018543667111</eqn>
+					<eqn>-0.0018540020932</eqn>
 				</element>
 				<element subscript="95">
-					<eqn>-0.0019626674174</eqn>
+					<eqn>-0.0019615906142</eqn>
 				</element>
 				<element subscript="96">
-					<eqn>-0.0018175080295</eqn>
+					<eqn>-0.0018169505149</eqn>
 				</element>
 				<element subscript="97">
-					<eqn>-0.001860914017</eqn>
+					<eqn>-0.0018601780614</eqn>
 				</element>
 				<element subscript="98">
-					<eqn>-0.0020526499712</eqn>
+					<eqn>-0.0020517614814</eqn>
 				</element>
 				<element subscript="99">
-					<eqn>-0.0016729350912</eqn>
+					<eqn>-0.0016729690361</eqn>
 				</element>
 				<element subscript="100">
-					<eqn>-0.0019447458784</eqn>
+					<eqn>-0.0019422419107</eqn>
 				</element>
 				<units>metre</units>
 			</aux>
@@ -2787,304 +2789,304 @@ https://doi.org/10.1016/j.rser.2024.114439</doc>
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<element subscript="1">
-					<eqn>1864682.91974</eqn>
+					<eqn>1864683.10008</eqn>
 				</element>
 				<element subscript="2">
-					<eqn>1864447.00337</eqn>
+					<eqn>1864446.66134</eqn>
 				</element>
 				<element subscript="3">
-					<eqn>1864487.50318</eqn>
+					<eqn>1864490.85121</eqn>
 				</element>
 				<element subscript="4">
-					<eqn>1864505.48136</eqn>
+					<eqn>1864505.74986</eqn>
 				</element>
 				<element subscript="5">
-					<eqn>1864680.41296</eqn>
+					<eqn>1864679.52934</eqn>
 				</element>
 				<element subscript="6">
-					<eqn>1864826.90666</eqn>
+					<eqn>1864824.93255</eqn>
 				</element>
 				<element subscript="7">
-					<eqn>1864859.80798</eqn>
+					<eqn>1864859.05982</eqn>
 				</element>
 				<element subscript="8">
-					<eqn>1864491.13723</eqn>
+					<eqn>1864490.8999</eqn>
 				</element>
 				<element subscript="9">
-					<eqn>1864762.86486</eqn>
+					<eqn>1864761.92717</eqn>
 				</element>
 				<element subscript="10">
-					<eqn>1864749.33417</eqn>
+					<eqn>1864748.52426</eqn>
 				</element>
 				<element subscript="11">
-					<eqn>1864693.85118</eqn>
+					<eqn>1864692.90863</eqn>
 				</element>
 				<element subscript="12">
-					<eqn>1864694.9646</eqn>
+					<eqn>1864692.69995</eqn>
 				</element>
 				<element subscript="13">
-					<eqn>1864532.62899</eqn>
+					<eqn>1864532.32431</eqn>
 				</element>
 				<element subscript="14">
-					<eqn>1864602.57935</eqn>
+					<eqn>1864601.3405</eqn>
 				</element>
 				<element subscript="15">
-					<eqn>1864675.77023</eqn>
+					<eqn>1864675.61192</eqn>
 				</element>
 				<element subscript="16">
-					<eqn>1864475.31729</eqn>
+					<eqn>1864475.15939</eqn>
 				</element>
 				<element subscript="17">
-					<eqn>1864738.43564</eqn>
+					<eqn>1864738.34865</eqn>
 				</element>
 				<element subscript="18">
-					<eqn>1864563.826</eqn>
+					<eqn>1864563.16782</eqn>
 				</element>
 				<element subscript="19">
-					<eqn>1864663.6519</eqn>
+					<eqn>1864662.15769</eqn>
 				</element>
 				<element subscript="20">
-					<eqn>1864466.93326</eqn>
+					<eqn>1864467.04529</eqn>
 				</element>
 				<element subscript="21">
-					<eqn>1864774.33286</eqn>
+					<eqn>1864773.35474</eqn>
 				</element>
 				<element subscript="22">
-					<eqn>1864442.53112</eqn>
+					<eqn>1864442.62437</eqn>
 				</element>
 				<element subscript="23">
-					<eqn>1864611.38963</eqn>
+					<eqn>1864610.33396</eqn>
 				</element>
 				<element subscript="24">
-					<eqn>1864583.71621</eqn>
+					<eqn>1864582.05936</eqn>
 				</element>
 				<element subscript="25">
-					<eqn>1864860.69696</eqn>
+					<eqn>1864858.11563</eqn>
 				</element>
 				<element subscript="26">
-					<eqn>1864781.54249</eqn>
+					<eqn>1864777.91096</eqn>
 				</element>
 				<element subscript="27">
-					<eqn>1864701.25239</eqn>
+					<eqn>1864700.53978</eqn>
 				</element>
 				<element subscript="28">
-					<eqn>1864654.16466</eqn>
+					<eqn>1864653.19373</eqn>
 				</element>
 				<element subscript="29">
-					<eqn>1864459.66087</eqn>
+					<eqn>1864459.87982</eqn>
 				</element>
 				<element subscript="30">
-					<eqn>1864539.93401</eqn>
+					<eqn>1864539.28968</eqn>
 				</element>
 				<element subscript="31">
-					<eqn>1864848.71316</eqn>
+					<eqn>1864848.88177</eqn>
 				</element>
 				<element subscript="32">
-					<eqn>1864371.33506</eqn>
+					<eqn>1864371.67333</eqn>
 				</element>
 				<element subscript="33">
-					<eqn>1864523.62201</eqn>
+					<eqn>1864522.32157</eqn>
 				</element>
 				<element subscript="34">
-					<eqn>1864645.46413</eqn>
+					<eqn>1864645.14789</eqn>
 				</element>
 				<element subscript="35">
-					<eqn>1864425.73345</eqn>
+					<eqn>1864425.98281</eqn>
 				</element>
 				<element subscript="36">
-					<eqn>1864732.38278</eqn>
+					<eqn>1864731.83642</eqn>
 				</element>
 				<element subscript="37">
-					<eqn>1864635.27226</eqn>
+					<eqn>1864636.12423</eqn>
 				</element>
 				<element subscript="38">
-					<eqn>1864528.06856</eqn>
+					<eqn>1864525.81059</eqn>
 				</element>
 				<element subscript="39">
-					<eqn>1864656.81413</eqn>
+					<eqn>1864657.48016</eqn>
 				</element>
 				<element subscript="40">
-					<eqn>1864694.321</eqn>
+					<eqn>1864694.36283</eqn>
 				</element>
 				<element subscript="41">
-					<eqn>1864585.16624</eqn>
+					<eqn>1864583.39438</eqn>
 				</element>
 				<element subscript="42">
-					<eqn>1864539.79155</eqn>
+					<eqn>1864539.32475</eqn>
 				</element>
 				<element subscript="43">
-					<eqn>1864479.44034</eqn>
+					<eqn>1864479.48068</eqn>
 				</element>
 				<element subscript="44">
-					<eqn>1864462.36903</eqn>
+					<eqn>1864461.44284</eqn>
 				</element>
 				<element subscript="45">
-					<eqn>1864582.90758</eqn>
+					<eqn>1864582.54231</eqn>
 				</element>
 				<element subscript="46">
-					<eqn>1864679.05497</eqn>
+					<eqn>1864677.89451</eqn>
 				</element>
 				<element subscript="47">
-					<eqn>1864724.58046</eqn>
+					<eqn>1864724.41751</eqn>
 				</element>
 				<element subscript="48">
-					<eqn>1864713.84436</eqn>
+					<eqn>1864712.42438</eqn>
 				</element>
 				<element subscript="49">
-					<eqn>1864683.89016</eqn>
+					<eqn>1864683.71096</eqn>
 				</element>
 				<element subscript="50">
-					<eqn>1864532.75617</eqn>
+					<eqn>1864532.21687</eqn>
 				</element>
 				<element subscript="51">
-					<eqn>1864894.23314</eqn>
+					<eqn>1864894.19616</eqn>
 				</element>
 				<element subscript="52">
-					<eqn>1864788.38604</eqn>
+					<eqn>1864787.62388</eqn>
 				</element>
 				<element subscript="53">
-					<eqn>1864701.57904</eqn>
+					<eqn>1864699.59376</eqn>
 				</element>
 				<element subscript="54">
-					<eqn>1864823.65711</eqn>
+					<eqn>1864823.38768</eqn>
 				</element>
 				<element subscript="55">
-					<eqn>1864768.0326</eqn>
+					<eqn>1864767.57426</eqn>
 				</element>
 				<element subscript="56">
-					<eqn>1864537.53428</eqn>
+					<eqn>1864535.80688</eqn>
 				</element>
 				<element subscript="57">
-					<eqn>1864380.028</eqn>
+					<eqn>1864380.31118</eqn>
 				</element>
 				<element subscript="58">
-					<eqn>1864504.79703</eqn>
+					<eqn>1864502.97767</eqn>
 				</element>
 				<element subscript="59">
-					<eqn>1864476.36008</eqn>
+					<eqn>1864476.40486</eqn>
 				</element>
 				<element subscript="60">
-					<eqn>1864755.86641</eqn>
+					<eqn>1864752.15809</eqn>
 				</element>
 				<element subscript="61">
-					<eqn>1864630.58184</eqn>
+					<eqn>1864629.96629</eqn>
 				</element>
 				<element subscript="62">
-					<eqn>1864609.3034</eqn>
+					<eqn>1864608.56505</eqn>
 				</element>
 				<element subscript="63">
-					<eqn>1864648.61498</eqn>
+					<eqn>1864647.86941</eqn>
 				</element>
 				<element subscript="64">
-					<eqn>1864778.2576</eqn>
+					<eqn>1864777.2649</eqn>
 				</element>
 				<element subscript="65">
-					<eqn>1864485.30442</eqn>
+					<eqn>1864484.24263</eqn>
 				</element>
 				<element subscript="66">
-					<eqn>1864705.71318</eqn>
+					<eqn>1864705.23771</eqn>
 				</element>
 				<element subscript="67">
-					<eqn>1864489.60313</eqn>
+					<eqn>1864489.51042</eqn>
 				</element>
 				<element subscript="68">
-					<eqn>1864835.63085</eqn>
+					<eqn>1864835.33997</eqn>
 				</element>
 				<element subscript="69">
-					<eqn>1864741.81085</eqn>
+					<eqn>1864740.83885</eqn>
 				</element>
 				<element subscript="70">
-					<eqn>1864666.12787</eqn>
+					<eqn>1864665.35802</eqn>
 				</element>
 				<element subscript="71">
-					<eqn>1864441.76</eqn>
+					<eqn>1864440.50302</eqn>
 				</element>
 				<element subscript="72">
-					<eqn>1864386.60781</eqn>
+					<eqn>1864387.23155</eqn>
 				</element>
 				<element subscript="73">
-					<eqn>1864818.5881</eqn>
+					<eqn>1864817.60906</eqn>
 				</element>
 				<element subscript="74">
-					<eqn>1864352.71541</eqn>
+					<eqn>1864351.57825</eqn>
 				</element>
 				<element subscript="75">
-					<eqn>1864465.22529</eqn>
+					<eqn>1864465.83028</eqn>
 				</element>
 				<element subscript="76">
-					<eqn>1864534.6504</eqn>
+					<eqn>1864533.35048</eqn>
 				</element>
 				<element subscript="77">
-					<eqn>1864673.20421</eqn>
+					<eqn>1864671.41558</eqn>
 				</element>
 				<element subscript="78">
-					<eqn>1864671.83637</eqn>
+					<eqn>1864671.01494</eqn>
 				</element>
 				<element subscript="79">
-					<eqn>1864835.93552</eqn>
+					<eqn>1864834.84129</eqn>
 				</element>
 				<element subscript="80">
-					<eqn>1864479.70981</eqn>
+					<eqn>1864480.5401</eqn>
 				</element>
 				<element subscript="81">
-					<eqn>1864626.88546</eqn>
+					<eqn>1864626.5895</eqn>
 				</element>
 				<element subscript="82">
-					<eqn>1864776.84177</eqn>
+					<eqn>1864776.05374</eqn>
 				</element>
 				<element subscript="83">
-					<eqn>1864762.06191</eqn>
+					<eqn>1864761.37176</eqn>
 				</element>
 				<element subscript="84">
-					<eqn>1864703.55136</eqn>
+					<eqn>1864703.55506</eqn>
 				</element>
 				<element subscript="85">
-					<eqn>1864730.76514</eqn>
+					<eqn>1864730.30351</eqn>
 				</element>
 				<element subscript="86">
-					<eqn>1864429.15851</eqn>
+					<eqn>1864430.05725</eqn>
 				</element>
 				<element subscript="87">
-					<eqn>1864801.04193</eqn>
+					<eqn>1864800.96339</eqn>
 				</element>
 				<element subscript="88">
-					<eqn>1864869.7914</eqn>
+					<eqn>1864869.23864</eqn>
 				</element>
 				<element subscript="89">
-					<eqn>1864426.71434</eqn>
+					<eqn>1864427.03835</eqn>
 				</element>
 				<element subscript="90">
-					<eqn>1864832.18677</eqn>
+					<eqn>1864831.0181</eqn>
 				</element>
 				<element subscript="91">
-					<eqn>1864438.85768</eqn>
+					<eqn>1864438.92057</eqn>
 				</element>
 				<element subscript="92">
-					<eqn>1864847.79583</eqn>
+					<eqn>1864846.33317</eqn>
 				</element>
 				<element subscript="93">
-					<eqn>1864751.74005</eqn>
+					<eqn>1864751.18627</eqn>
 				</element>
 				<element subscript="94">
-					<eqn>1864494.57186</eqn>
+					<eqn>1864493.8557</eqn>
 				</element>
 				<element subscript="95">
-					<eqn>1864368.31832</eqn>
+					<eqn>1864368.36398</eqn>
 				</element>
 				<element subscript="96">
-					<eqn>1864504.54488</eqn>
+					<eqn>1864504.24876</eqn>
 				</element>
 				<element subscript="97">
-					<eqn>1864464.53057</eqn>
+					<eqn>1864464.31748</eqn>
 				</element>
 				<element subscript="98">
-					<eqn>1864489.29482</eqn>
+					<eqn>1864488.43336</eqn>
 				</element>
 				<element subscript="99">
-					<eqn>1864757.79979</eqn>
+					<eqn>1864757.20941</eqn>
 				</element>
 				<element subscript="100">
-					<eqn>1864391.35048</eqn>
+					<eqn>1864393.28114</eqn>
 				</element>
 				<units>metre</units>
 			</aux>
@@ -3104,89 +3106,17 @@ https://doi.org/10.1016/j.rser.2024.114439</doc>
 			</aux>
 		</variables>
 		<views>
-			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
-				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
-				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
-					<isee:series_styles>
-						<isee:series_style color="blue" thickness="1"/>
-						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#FF7F00" thickness="1"/>
-						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#FF007F" thickness="1"/>
-						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#C8C8C8" thickness="1"/>
-					</isee:series_styles>
-				</graph>
-				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
-				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
-				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
-				<slider color="#66CC66" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
-				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
-				<isee:sim_speed_slider color="black" background="white"/>
-				<isee:time_slider color="#E95F74" background="silver"/>
-				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
-				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
-				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
-				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
-				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
-				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
-				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
-				<lamp color="black" background="white" font_size="9pt"/>
-				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="11" show_numeric_value="true"/>
-				<isee:spatial_map color="black" background="white" font_size="12pt"/>
-				<isee:animation_object color="black" background="white" font_size="12pt"/>
-				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
-				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
-				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			<style>
+				<isee:loop_indicator text_align="left"/>
+				<isee:date_time_input background="white" font_size="10pt"/>
+				<isee:dropdown_input background="white"/>
+				<isee:data_manager_widget background="white" font_size="10pt"/>
+				<isee:chat_bot_widget background="white" font_size="10pt"/>
+				<gauge num_minor_ticks="11"/>
 			</style>
 			<view isee:show_pages="false" background="white" page_width="808" page_height="561" isee:page_cols="7" isee:page_rows="4" isee:scroll_y="964.167" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
-				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
-					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
-						<shape type="rectangle" width="45" height="35"/>
-					</stock>
-					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
-						<shape type="circle" radius="18"/>
-					</flow>
-					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
-					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
-						<shape type="rectangle" width="55" height="45"/>
-					</module>
-					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
-						<shape type="circle" radius="18"/>
-					</aux>
-					<group color="red" background="white" font_color="red" font_size="9pt"/>
-					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
-					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-					<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
-					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
-						<isee:series_styles>
-							<isee:series_style color="blue" thickness="1"/>
-							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
-							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
-							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
-							<isee:series_style color="#FF7F00" thickness="1"/>
-							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
-							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
-							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
-							<isee:series_style color="#FF007F" thickness="1"/>
-							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
-							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
-							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
-							<isee:series_style color="#C8C8C8" thickness="1"/>
-						</isee:series_styles>
-					</graph>
-					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="summed" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<style>
+					<table interval="1" report_balances="beginning" report_flows="summed"/>
 				</style>
 				<aux label_side="center" x="519.161" y="668.834" width="65.9167" height="65.9167" name="Total global\nsea level\nanomaly"/>
 				<stock label_side="top" x="885.84" y="301.404" name="Sea level anomaly from GrIS SMB"/>
