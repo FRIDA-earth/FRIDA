@@ -67,3 +67,54 @@ img.cld {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Stock-and-flow diagrams on the reference pages (see docs/diagrams.py). */
+.sf-frame {
+  overflow: auto;
+  max-height: 75vh;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4em;
+  background: var(--md-default-bg-color);
+}
+.md-typeset .sf-diagram { display: block; max-width: 100%; height: auto; }
+/* controls and behaviour added by javascripts/diagram-zoom.js */
+.sf-zoomable .sf-frame { height: 70vh; max-height: none; cursor: grab; user-select: none; }
+.sf-zoomable .sf-frame.sf-dragging, .sf-dragging a { cursor: grabbing; }
+.md-typeset .sf-zoomable .sf-diagram { max-width: none; margin: 0; }
+.sf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em; margin-bottom: 0.4em; font-size: 0.7rem; }
+.sf-bar button {
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.3em;
+  cursor: pointer;
+}
+.sf-bar button:hover { color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
+.sf-bar span { min-width: 3em; text-align: center; }
+.sf-bar small { margin-left: 0.6em; color: var(--md-default-fg-color--light); }
+.sf-box:fullscreen { display: flex; flex-direction: column; padding: 0.8em; background: var(--md-default-bg-color); }
+.sf-box:fullscreen .sf-frame { flex: 1; height: auto; }
+.sf-diagram text {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  fill: var(--md-default-fg-color);
+  stroke: var(--md-default-bg-color);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.sf-link { fill: none; stroke: #ad1457; stroke-width: 0.9; }
+.sf-arrow path { fill: #ad1457; }
+.sf-pipe { fill: none; stroke: #1565c0; stroke-width: 5; }
+.sf-pipe-in { fill: none; stroke: var(--md-default-bg-color); stroke-width: 3; }
+.sf-flow path { fill: #1565c0; }
+.sf-diagram rect, .sf-diagram circle, .sf-cloud {
+  fill: var(--md-default-bg-color);
+  stroke: #1565c0;
+  stroke-width: 1.2;
+}
+.sf-diagram .sf-alias circle { stroke-dasharray: 3 2; }
+.sf-diagram .sf-input circle, .sf-diagram .sf-input rect { stroke: #888; }
+.sf-diagram .sf-input text { fill: var(--md-default-fg-color--light); }
+.sf-diagram a:hover text { fill: var(--md-accent-fg-color); }
+[data-md-color-scheme="slate"] .sf-link { stroke: #f06292; }
+[data-md-color-scheme="slate"] .sf-arrow path { fill: #f06292; }
