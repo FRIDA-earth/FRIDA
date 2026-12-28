@@ -12,7 +12,7 @@
 		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
-		<status verified="false" mixed="true" trusted="false" tampered="false" uses="false" analyzed="false" log_truncated="false" agent_log_truncated="false" base_log_truncated="false" log_pasted="false" timestamp="1798495344" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="10" signature="RT/VOXJsiDMj4Vpf7rflnRhToeh66Y4455P7FY9LQWe4BfmLsJwRr/sEqOv8dZf4lmgWdVQea0j9ZyNCgXH3Bw=="/>
+		<status verified="false" mixed="true" trusted="false" tampered="false" uses="false" analyzed="false" log_truncated="false" agent_log_truncated="false" base_log_truncated="false" log_pasted="false" timestamp="1798498529" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="10" signature="3UCmJol7qrjBbRx7w9K10Soi2W1pA5NeqjMaIVICpJmqqroZDZB1oWkP2yFJKAXzXazZdLBY0hxHlZzwWcZ+DQ=="/>
 	</ai_information>
 	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" isee:save_interval="1" method="RK4" time_units="Year" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="false" isee:loop_scores="false" isee:loop_exhaustive_allowed="1000">
 		<start>1980</start>

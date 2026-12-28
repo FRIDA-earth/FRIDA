@@ -10302,7 +10302,7 @@ Banks tightening lending increases defaults because firms cannot refinance worki
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>LOGISTICBOUND(-effect_of_default_rate_on_lending_standards_range/2, effect_of_default_rate_on_lending_standards_range/2, measured_default_rate_of_risky_assets_for_lending_standards/perceived_normal_risky_asset_default_rate, 1,  effect_of_default_rate_on_lending_standards_curvature)</eqn>
+				<eqn>LOGISTICBOUND(-effect_of_default_rate_on_lending_standards_range/2, effect_of_default_rate_on_lending_standards_range/2, measured_default_rate_of_risky_assets_for_lending_standards/INIT(measured_default_rate_of_risky_assets_for_lending_standards), 1,  effect_of_default_rate_on_lending_standards_curvature)</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="effect of default rate\non lending standards range">
@@ -11075,15 +11075,6 @@ Banks plan for at least the usual 2 percent inflation target, so that investment
 				<eqn>MAX(safe_asset_default_rate_threshold, SMTH1(measured_default_rate_of_safe_assets, bank_reference_formation_time, safe_asset_default_rate_threshold))</eqn>
 				<isee:delay_aux/>
 				<units>1/year</units>
-			</aux>
-			<aux name="perceived normal\nrisky asset default rate">
-				<doc>What banks regard as a normal default rate on risky assets when setting lending standards. It is a very long memory of the default rates they have experienced, formed over the same time as their other references. It is formed in three stages, so it responds to lasting changes but hardly to single credit cycles.</doc>
-				<dimensions>
-					<dim name="Run"/>
-				</dimensions>
-				<eqn>SMTH3(measured_default_rate_of_risky_assets_for_lending_standards, bank_reference_formation_time, measured_default_rate_of_risky_assets_for_lending_standards)</eqn>
-				<isee:delay_aux/>
-				<units>Per Year</units>
 			</aux>
 		</variables>
 		<views>
@@ -13132,23 +13123,6 @@ SDG 10.5.1</text_box>
 					</from>
 					<to>perceived_normal_safe_asset_default_rate</to>
 				</connector>
-				<aux x="1446" y="2964" name="perceived normal\nrisky asset default rate"/>
-				<connector uid="828" angle="42">
-					<from>perceived_normal_risky_asset_default_rate</from>
-					<to>effect_of_risky_default_rate_on_lending_standards</to>
-				</connector>
-				<connector uid="830" angle="338.344">
-					<from>
-						<alias uid="829"/>
-					</from>
-					<to>perceived_normal_risky_asset_default_rate</to>
-				</connector>
-				<connector uid="832" angle="24.1576">
-					<from>
-						<alias uid="831"/>
-					</from>
-					<to>perceived_normal_risky_asset_default_rate</to>
-				</connector>
 				<aux font_style="italic" font_weight="bold" x="2450" y="3290" name="non bank profits"/>
 				<aux x="2620" y="3400" name="highest risk premium\nfirms can afford"/>
 				<aux x="2620" y="3480" name="effect of affordability on\nrisk premium increase"/>
@@ -13411,12 +13385,6 @@ SDG 10.5.1</text_box>
 					<of>&quot;Real_GDP_in_2021c$_1&quot;</of>
 				</alias>
 				<alias font_style="italic" uid="826" x="1660.65" y="3411" width="18" height="18">
-					<of>bank_reference_formation_time</of>
-				</alias>
-				<alias font_style="italic" uid="829" x="1301" y="2901" width="18" height="18">
-					<of>measured_default_rate_of_risky_assets_for_lending_standards</of>
-				</alias>
-				<alias font_style="italic" uid="831" x="1301" y="3016" width="18" height="18">
 					<of>bank_reference_formation_time</of>
 				</alias>
 				<alias font_style="italic" uid="833" x="2600" y="3281" width="18" height="18">
