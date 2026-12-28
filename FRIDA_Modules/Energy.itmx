@@ -488,6 +488,8 @@
 				<connect2 to="Energy_investments.UNIT_MtCO2_to_tCO2_1" from="Energy_Units.UNIT_MtCO2_to_tCO2"/>
 				<connect to="Energy_investments.UNIT_TWh_to_kWh" from="Energy_Units.UNIT_TWh_to_kWh"/>
 				<connect2 to="Energy_investments.UNIT_TWh_to_kWh" from="Energy_Units.UNIT_TWh_to_kWh"/>
+				<connect to="Energy_investments.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
+				<connect2 to="Energy_investments.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
 			</module>
 			<module name="Energy supply" isee:label="">
 				<format scale_by="auto"/>
@@ -3155,11 +3157,12 @@ ELSE NAN</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="desired investment\nby source">
+				<doc>Bio fuel attracts less investment the larger the share of the harvest it already takes, because it competes with food and feed for the remaining crops.</doc>
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="EnergySource"/>
 				</dimensions>
-				<eqn>Energy_Investment_Allocated_to_Capacity_Construction[Run]
+				<eqn>(Energy_Investment_Allocated_to_Capacity_Construction[Run]
 -
 (IF (EnergySource = EnergySource.Coal_fuel_extraction 
 OR EnergySource = EnergySource.Oil_fuel_extraction
@@ -3169,7 +3172,9 @@ OR EnergySource = EnergySource.Oil_energy_conversion
 OR EnergySource = EnergySource.Gas_energy_conversion ) AND TIME &gt; Moratorium_on_fossil_energy_year THEN
 Energy_Investment_Allocated_to_Capacity_Construction[Run]
 ELSE 
-0)</eqn>
+0))
+*
+effect_of_exhaustion_on_fossil_fuel_investment[Run,EnergySource] * (IF EnergySource = EnergySource.Bio THEN 1-Fraction_of_crop_production_for_energy[Run] ELSE 1)</eqn>
 				<units>c$/year</units>
 			</aux>
 			<aux name="priority by source">
@@ -3651,7 +3656,7 @@ ELSE
 					<dim name="Run"/>
 					<dim name="EnergySource"/>
 				</dimensions>
-				<eqn>MAX(1e-12, cost_to_build_per_unit[Run,EnergySource]*interpolated_historical_cost_adjustment[Run,EnergySource])</eqn>
+				<eqn>MIN(backstop_energy_cost, MAX(1e-12, cost_to_build_per_unit[Run,EnergySource]*interpolated_historical_cost_adjustment[Run,EnergySource]))</eqn>
 				<units>c$*Years/kWh</units>
 			</aux>
 			<aux name="pct of history">
@@ -4440,6 +4445,34 @@ depreciation_rate_1 *perceived_share_of_investment_into_DACC_usable_energy_sourc
 				<eqn>SUM(total_investment_by_source[Run,*])</eqn>
 				<units>c$/Year</units>
 			</aux>
+			<aux name="effect of exhaustion on\nfossil fuel investment">
+				<doc>Share of the available energy investment that a fossil source can attract as it runs out. Unrestricted up to half the backstop energy cost (far above historical fossil costs), then falling to zero at the backstop cost, where the source is no longer a real alternative.</doc>
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="EnergySource"/>
+				</dimensions>
+				<eqn>IF (EnergySource = EnergySource.Coal_fuel_extraction 
+OR EnergySource = EnergySource.Oil_fuel_extraction
+OR EnergySource = EnergySource.Gas_fuel_extraction 
+OR EnergySource = EnergySource.Coal_energy_conversion
+OR EnergySource = EnergySource.Oil_energy_conversion 
+OR EnergySource = EnergySource.Gas_energy_conversion) THEN
+MAX(0, MIN(1, (backstop_energy_cost-adjusted_cost[Run,EnergySource])/(backstop_energy_cost/2)))
+ELSE 1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="backstop energy cost">
+				<doc>Highest cost per unit used when comparing energy sources and averaging energy costs. Exhausted sources have a computed cost that goes to infinity because no amount of capital can replace the missing fuel; above this cost (roughly ten times the historical level) a source is no longer a real alternative and must not set the energy price.</doc>
+				<eqn>2</eqn>
+				<units>c$*Years/kWh</units>
+			</aux>
+			<aux name="Fraction of crop\nproduction for energy" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>1</units>
+			</aux>
 		</variables>
 		<views>
 			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="8" isee:page_rows="8" isee:scroll_x="633" isee:scroll_y="1028" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
@@ -4621,7 +4654,7 @@ https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_c
 				<aux x="1235.88" y="1757.31" name="cost to build\nper unit"/>
 				<aux x="1316.63" y="1477.3" name="priority spread"/>
 				<aux x="1279.63" y="1541.81" name="shape"/>
-				<aux x="1156.13" y="1545.31" name="desired investment\nby source"/>
+				<aux label_side="right" x="2480" y="1600" name="desired investment\nby source"/>
 				<aux x="1229.13" y="1612.64" name="priority by source"/>
 				<aux font_style="italic" font_weight="bold" x="807.792" y="1907.57" name="cost of extra energy output through fuel extraction per unit"/>
 				<aux font_style="italic" font_weight="bold" x="807.792" y="1987.57" name="Cost of Extra Energy Output through Capital per Unit"/>
@@ -4710,8 +4743,10 @@ https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_c
 					<to>Oil_and_Gas_Gross_Investments_in_Fossil_Energy_Capital</to>
 				</connector>
 				<aux x="623.972" y="1444.14" name="baseline energy investments"/>
-				<connector uid="426" angle="343.838">
-					<from>Energy_Investment_Allocated_to_Capacity_Construction</from>
+				<connector uid="426" angle="270">
+					<from>
+						<alias uid="769"/>
+					</from>
 					<to>desired_investment_by_source</to>
 				</connector>
 				<connector uid="427" angle="161.303">
@@ -4939,8 +4974,8 @@ https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_c
 					<from>Relative_Energy_Supply_Mismatch_with_Buffer</from>
 					<to>Differentiating_Relative_Energy_Supply_Missmatch</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="1351.23" y="1581.31" name="Moratorium on fossil energy year"/>
-				<connector uid="499" angle="169.545">
+				<aux font_style="italic" font_weight="bold" x="2600" y="1510" name="Moratorium on fossil energy year"/>
+				<connector uid="499" angle="216.87">
 					<from>Moratorium_on_fossil_energy_year</from>
 					<to>desired_investment_by_source</to>
 				</connector>
@@ -5662,7 +5697,9 @@ https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_c
 					<to>investment_by_source</to>
 				</connector>
 				<connector uid="732" angle="58.91">
-					<from>desired_investment_by_source</from>
+					<from>
+						<alias uid="768"/>
+					</from>
 					<to>investment_by_source</to>
 				</connector>
 				<connector uid="733" angle="220.022">
@@ -5776,6 +5813,45 @@ https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_c
 				<alias font_style="italic" uid="766" x="1968.29" y="1870.1" width="18" height="18">
 					<of>Energy_Investment_Allocated_to_Capacity_Construction</of>
 				</alias>
+				<alias font_style="italic" x="1147.13" y="1536.31" width="18" height="18" uid="768">
+					<of>desired_investment_by_source</of>
+				</alias>
+				<alias font_style="italic" label_side="top" x="2471" y="1491" width="18" height="18" uid="769">
+					<of>Energy_Investment_Allocated_to_Capacity_Construction</of>
+				</alias>
+				<aux label_side="top" x="2330" y="1540" name="effect of exhaustion on\nfossil fuel investment"/>
+				<connector uid="770" angle="338.199">
+					<from>effect_of_exhaustion_on_fossil_fuel_investment</from>
+					<to>desired_investment_by_source</to>
+				</connector>
+				<aux x="2180" y="1500" name="backstop energy cost"/>
+				<connector uid="771" angle="345.069">
+					<from>backstop_energy_cost</from>
+					<to>effect_of_exhaustion_on_fossil_fuel_investment</to>
+				</connector>
+				<alias font_style="italic" x="2171" y="1566" width="18" height="18" uid="772">
+					<of>adjusted_cost</of>
+				</alias>
+				<connector uid="773" angle="13.134">
+					<from>
+						<alias uid="772"/>
+					</from>
+					<to>effect_of_exhaustion_on_fossil_fuel_investment</to>
+				</connector>
+				<alias font_style="italic" label_side="right" x="1313" y="1673" width="18" height="18" uid="774">
+					<of>backstop_energy_cost</of>
+				</alias>
+				<connector uid="775" angle="175.502">
+					<from>
+						<alias uid="774"/>
+					</from>
+					<to>adjusted_cost</to>
+				</connector>
+				<aux font_style="italic" font_weight="bold" x="2330" y="1660" name="Fraction of crop\nproduction for energy"/>
+				<connector uid="776" angle="21.8014">
+					<from>Fraction_of_crop_production_for_energy</from>
+					<to>desired_investment_by_source</to>
+				</connector>
 			</view>
 		</views>
 	</model>
@@ -8353,8 +8429,7 @@ https://en.wikipedia.org/wiki/British_thermal_unit</doc>
  -Primary_Fossil_Energy_FUEL*Primary_Fossil_Energy_Scaling_Parameter
  +
  (
-  -(
-    (
+  -(MIN(-1e-4, (
      (Fossil_Energy_Capital*Fossil_Energy_Capital_Orders_of_Mag_Scale*Fossil_Energy_Capital_Scaling_Parameter)^Substitution_Parameter_in_Fossil_Energy_Output
      -
      (Fossil_Energy_Capital*Fossil_Energy_Capital_Orders_of_Mag_Scale*Fossil_Energy_Capital_Scaling_Parameter)^Substitution_Parameter_in_Fossil_Energy_Output*share_of_primary_energy_in_fossil_energy
@@ -8363,7 +8438,7 @@ https://en.wikipedia.org/wiki/British_thermal_unit</doc>
      (deltaEnergy_for_costs+Secondary_Fossil_Energy_Output) 
      /
      (Total_Factor_Productivity_Fossil_Energy*zJ_to_TWh)
-    )^Substitution_Parameter_in_Fossil_Energy_Output)/share_of_primary_energy_in_fossil_energy
+    )^Substitution_Parameter_in_Fossil_Energy_Output)/share_of_primary_energy_in_fossil_energy)
    )
   )^(1/Substitution_Parameter_in_Fossil_Energy_Output)
 )/Primary_Fossil_Energy_Scaling_Parameter</eqn>
@@ -10591,8 +10666,7 @@ https://en.wikipedia.org/wiki/British_thermal_unit</doc>
  -Primary_Fossil_Energy_FUEL*Primary_Fossil_Energy_Scaling_Parameter
  +
  (
-  -(
-    (
+  -(MIN(-1e-4, (
      (Fossil_Energy_Capital*Fossil_Energy_Capital_Orders_of_Mag_Scale*Fossil_Energy_Capital_Scaling_Parameter)^Substitution_Parameter_in_Fossil_Energy_Output
      -
      (Fossil_Energy_Capital*Fossil_Energy_Capital_Orders_of_Mag_Scale*Fossil_Energy_Capital_Scaling_Parameter)^Substitution_Parameter_in_Fossil_Energy_Output*share_of_primary_energy_in_fossil_energy
@@ -10601,7 +10675,7 @@ https://en.wikipedia.org/wiki/British_thermal_unit</doc>
      (deltaEnergy+Secondary_Fossil_Energy_Output) 
      /
      (Total_Factor_Productivity_Fossil_Energy*zJ_to_TWh)
-    )^Substitution_Parameter_in_Fossil_Energy_Output)/share_of_primary_energy_in_fossil_energy
+    )^Substitution_Parameter_in_Fossil_Energy_Output)/share_of_primary_energy_in_fossil_energy)
    )
   )^(1/Substitution_Parameter_in_Fossil_Energy_Output)
 )/Primary_Fossil_Energy_Scaling_Parameter</eqn>
@@ -12806,8 +12880,7 @@ https://en.wikipedia.org/wiki/British_thermal_unit</doc>
  -Primary_Liquid_FUEL*Primary_Fossil_Energy_Scaling_Parameter
  +
  (
-  -(
-    (
+  -(MIN(-1e-4, (
      (Fossil_Energy_Capital*Fossil_Energy_Capital_Orders_of_Mag_Scale*Fossil_Energy_Capital_Scaling_Parameter)^Substitution_Parameter_in_Fossil_Energy_Output
      -
      (Fossil_Energy_Capital*Fossil_Energy_Capital_Orders_of_Mag_Scale*Fossil_Energy_Capital_Scaling_Parameter)^Substitution_Parameter_in_Fossil_Energy_Output*share_of_primary_energy_in_fossil_energy
@@ -12816,7 +12889,7 @@ https://en.wikipedia.org/wiki/British_thermal_unit</doc>
      (deltaEnergy+secondary_energy_output_from_liquid_fuels) 
      /
      (Total_Factor_Productivity_Fossil_Energy*zJ_to_TWh)
-    )^Substitution_Parameter_in_Fossil_Energy_Output)/share_of_primary_energy_in_fossil_energy
+    )^Substitution_Parameter_in_Fossil_Energy_Output)/share_of_primary_energy_in_fossil_energy)
    )
   )^(1/Substitution_Parameter_in_Fossil_Energy_Output)
 )/Primary_Fossil_Energy_Scaling_Parameter</eqn>
@@ -15709,7 +15782,7 @@ Default 5% rate</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>0.0000194444124741148</eqn>
+				<eqn>1.960810352041919e-05</eqn>
 				<range min="0.000001" max="0.0001"/>
 				<units>zJ/Mt of fuel</units>
 			</aux>
@@ -15784,7 +15857,7 @@ CO2e_tax_burden_of_extra_energy_output_through_fuel_extraction_per_unit</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>0.0112324255608402</eqn>
+				<eqn>0.01125612060744786</eqn>
 				<range min="0.01" max="0.4"/>
 				<units>dmnl</units>
 			</aux>
@@ -15794,7 +15867,7 @@ CO2e_tax_burden_of_extra_energy_output_through_fuel_extraction_per_unit</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>1180011478.13519</eqn>
+				<eqn>1186372811.8368201</eqn>
 				<range min="100000000" max="100000000000"/>
 				<units>c$/(Mt of fuel/year)</units>
 			</aux>
@@ -15828,7 +15901,7 @@ CO2e_tax_burden_of_extra_energy_output_through_fuel_extraction_per_unit</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>0.465906558512743</eqn>
+				<eqn>0.39619744389983713</eqn>
 				<range min="0.1" max="0.5"/>
 				<units>dmnl</units>
 			</aux>
@@ -15887,7 +15960,7 @@ CO2e_tax_burden_of_extra_energy_output_through_fuel_extraction_per_unit</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>2067408.17373183</eqn>
+				<eqn>7150300.460574499</eqn>
 				<range min="1000000" max="1000000000"/>
 				<units>c$/(Mt of fuel/year)</units>
 			</aux>

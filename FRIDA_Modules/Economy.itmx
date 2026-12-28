@@ -8888,7 +8888,7 @@ It is a baseline rate at which firms fail in a healthy economy, without any clim
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>reference_bank_investment_growth_rate*effect_of_equity_gap_on_indicated_bank_investment_growth_rate</eqn>
+				<eqn>MAX(minimum_reference_bank_investment_growth_rate, reference_bank_investment_growth_rate)*effect_of_equity_gap_on_indicated_bank_investment_growth_rate</eqn>
 				<units>dmnl/year</units>
 			</aux>
 			<aux name="max change\nin failure rate">
@@ -10353,7 +10353,7 @@ Banks tightening lending increases defaults because firms cannot refinance worki
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>LOGISTICBOUND(-effect_of_default_rate_on_lending_standards_range/2, effect_of_default_rate_on_lending_standards_range/2, measured_default_rate_of_risky_assets_for_lending_standards/INIT(measured_default_rate_of_risky_assets_for_lending_standards), 1,  effect_of_default_rate_on_lending_standards_curvature)</eqn>
+				<eqn>LOGISTICBOUND(-effect_of_default_rate_on_lending_standards_range/2, effect_of_default_rate_on_lending_standards_range/2, measured_default_rate_of_risky_assets_for_lending_standards/perceived_normal_risky_asset_default_rate, 1,  effect_of_default_rate_on_lending_standards_curvature)</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="effect of default rate\non lending standards range">
@@ -10448,7 +10448,7 @@ Safe-loan defaults are treated as a clear prudential trigger. FRIDA uses a strai
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>1+ sensitivity_of_effect_of_safe_default_rate_on_lending_standards*(measured_default_rate_of_safe_assets/safe_asset_default_rate_threshold-1)</eqn>
+				<eqn>1+ sensitivity_of_effect_of_safe_default_rate_on_lending_standards*(measured_default_rate_of_safe_assets/perceived_normal_safe_asset_default_rate-1)</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="sensitivity of\neffect of safe default rate\non lending standards">
@@ -11078,6 +11078,29 @@ average_private_debt_safe_interest</eqn>
 			<aux name="fraction of climate caused\ndefaults not impacting lending standards">
 				<eqn>0</eqn>
 				<units>dmnl</units>
+			</aux>
+			<aux name="minimum reference bank\ninvestment growth rate">
+				<doc>Banks plan for at least the usual 2 percent inflation target, so that investment is maintained in real terms. Without a floor, the reference is only a smoothed copy of past growth and can never recover once growth reaches zero.</doc>
+				<eqn>0.02</eqn>
+				<units>1/year</units>
+			</aux>
+			<aux name="perceived normal\nsafe asset default rate">
+				<doc>What banks regard as a normal default rate on safe assets. Banks slowly get used to the rate they experience, over the same time they form their other references, but never below the calibrated threshold. In the calibration period defaults are below the threshold, so this equals the threshold.</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>MAX(safe_asset_default_rate_threshold, SMTH1(measured_default_rate_of_safe_assets, bank_reference_formation_time, safe_asset_default_rate_threshold))</eqn>
+				<isee:delay_aux/>
+				<units>1/year</units>
+			</aux>
+			<aux name="perceived normal\nrisky asset default rate">
+				<doc>What banks regard as a normal default rate on risky assets when setting lending standards. It is a very long memory of the default rates they have experienced, formed over the same time as their other references. It is formed in three stages, so it responds to lasting changes but hardly to single credit cycles.</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>SMTH3(measured_default_rate_of_risky_assets_for_lending_standards, bank_reference_formation_time, measured_default_rate_of_risky_assets_for_lending_standards)</eqn>
+				<isee:delay_aux/>
+				<units>Per Year</units>
 			</aux>
 		</variables>
 		<views>
@@ -12388,10 +12411,10 @@ SDG 10.5.1</text_box>
 					<from>sensitivity_of_effect_of_safe_default_rate_on_lending_standards</from>
 					<to>effect_of_safe_default_rate_on_lending_standards</to>
 				</connector>
-				<aux x="1669.65" y="3284.74" name="safe asset default rate threshold"/>
-				<connector uid="561" angle="85.7641">
+				<aux x="1530" y="3385" name="safe asset default rate threshold"/>
+				<connector uid="561" angle="28.2383">
 					<from>safe_asset_default_rate_threshold</from>
-					<to>effect_of_safe_default_rate_on_lending_standards</to>
+					<to>perceived_normal_safe_asset_default_rate</to>
 				</connector>
 				<connector uid="562" angle="138.442">
 					<from>effect_of_safe_default_rate_on_lending_standards</from>
@@ -13311,6 +13334,52 @@ SDG 10.5.1</text_box>
 				<alias font_style="italic" font_weight="bold" uid="820" x="744.509" y="2387.47" width="18" height="18">
 					<of>&quot;Real_GDP_in_2021c$_1&quot;</of>
 				</alias>
+				<aux x="775" y="2692" name="minimum reference bank\ninvestment growth rate"/>
+				<connector uid="823" angle="64.1773">
+					<from>minimum_reference_bank_investment_growth_rate</from>
+					<to>indicated_bank_investment_growth_rate</to>
+				</connector>
+				<aux x="1669.65" y="3310" name="perceived normal\nsafe asset default rate"/>
+				<connector uid="824" angle="86.7003">
+					<from>perceived_normal_safe_asset_default_rate</from>
+					<to>effect_of_safe_default_rate_on_lending_standards</to>
+				</connector>
+				<connector uid="825" angle="172">
+					<from>measured_default_rate_of_safe_assets</from>
+					<to>perceived_normal_safe_asset_default_rate</to>
+				</connector>
+				<alias font_style="italic" x="1660.65" y="3411" width="18" height="18" uid="826">
+					<of>bank_reference_formation_time</of>
+				</alias>
+				<connector uid="827" angle="90">
+					<from>
+						<alias uid="826"/>
+					</from>
+					<to>perceived_normal_safe_asset_default_rate</to>
+				</connector>
+				<aux x="1446" y="2964" name="perceived normal\nrisky asset default rate"/>
+				<connector uid="828" angle="42">
+					<from>perceived_normal_risky_asset_default_rate</from>
+					<to>effect_of_risky_default_rate_on_lending_standards</to>
+				</connector>
+				<alias font_style="italic" x="1301" y="2901" width="18" height="18" uid="829">
+					<of>measured_default_rate_of_risky_assets_for_lending_standards</of>
+				</alias>
+				<connector uid="830" angle="338.344">
+					<from>
+						<alias uid="829"/>
+					</from>
+					<to>perceived_normal_risky_asset_default_rate</to>
+				</connector>
+				<alias font_style="italic" x="1301" y="3016" width="18" height="18" uid="831">
+					<of>bank_reference_formation_time</of>
+				</alias>
+				<connector uid="832" angle="24.1576">
+					<from>
+						<alias uid="831"/>
+					</from>
+					<to>perceived_normal_risky_asset_default_rate</to>
+				</connector>
 			</view>
 		</views>
 	</model>
@@ -15594,7 +15663,8 @@ ELSE
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>smoothed_total_unallocated_public_tax_income*proportion_of_taxes_to_public_spending - Paid_Total_Nominal_SLR_protection_cost</eqn>
+				<eqn>smoothed_total_unallocated_public_tax_income*proportion_of_taxes_to_public_spending - Paid_Total_Nominal_SLR_protection_cost
+- spending_cut_to_contain_debt</eqn>
 				<units>b$/year</units>
 			</aux>
 			<aux name="sum of energy taxes in real terms">
@@ -17532,6 +17602,14 @@ ELSE
 				</dimensions>
 				<eqn>&quot;public_expenditure_in_2021c$&quot;/Population</eqn>
 				<units>bc$/Mp/year</units>
+			</aux>
+			<aux name="spending cut\nto contain debt">
+				<doc>The normal response of spending to debt is used up once debt reaches the end point of that effect. Beyond it further spending is cut in proportion to the overshoot relative to the debt to GDP target. Without this debt grows without limit once interest exceeds nominal growth.</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>smoothed_total_unallocated_public_tax_income*MAX(0, debt_to_GDP_ratio-effect_end_effect_of_debt_to_GDP_ratio_on_government_spending)/one_to_one_effect_of_debt_to_GDP_ratio_on_government_spending</eqn>
+				<units>b$/year</units>
 			</aux>
 		</variables>
 		<views>
@@ -20435,6 +20513,47 @@ ELSE
 				<alias font_style="italic" font_weight="bold" uid="867" x="2691" y="160.083" width="18" height="18">
 					<of>Population</of>
 				</alias>
+				<aux x="1122.5" y="683.833" name="spending cut\nto contain debt"/>
+				<connector uid="871" angle="308.945">
+					<from>spending_cut_to_contain_debt</from>
+					<to>public_expenditure_before_subsidies_and_interest_payments</to>
+				</connector>
+				<alias font_style="italic" x="963.5" y="674.833" width="18" height="18" uid="872">
+					<of>debt_to_GDP_ratio</of>
+				</alias>
+				<connector uid="873" angle="0">
+					<from>
+						<alias uid="872"/>
+					</from>
+					<to>spending_cut_to_contain_debt</to>
+				</connector>
+				<alias font_style="italic" label_side="top" x="1109.33" y="591.5" width="18" height="18" uid="874">
+					<of>effect_end_effect_of_debt_to_GDP_ratio_on_government_spending</of>
+				</alias>
+				<connector uid="875" angle="272.862">
+					<from>
+						<alias uid="874"/>
+					</from>
+					<to>spending_cut_to_contain_debt</to>
+				</connector>
+				<alias font_style="italic" x="921.833" y="741.5" width="18" height="18" uid="876">
+					<of>one_to_one_effect_of_debt_to_GDP_ratio_on_government_spending</of>
+				</alias>
+				<connector uid="877" angle="19.179">
+					<from>
+						<alias uid="876"/>
+					</from>
+					<to>spending_cut_to_contain_debt</to>
+				</connector>
+				<alias font_style="italic" label_side="top" x="913.5" y="604" width="18" height="18" uid="878">
+					<of>smoothed_total_unallocated_public_tax_income</of>
+				</alias>
+				<connector uid="879" angle="340.498">
+					<from>
+						<alias uid="878"/>
+					</from>
+					<to>spending_cut_to_contain_debt</to>
+				</connector>
 			</view>
 		</views>
 	</model>
