@@ -3,13 +3,13 @@
 	<header>
 		<options namespace="std, isee">
 			<uses_arrays maximum_dimensions="2"/>
-			<uses_conveyor/>
+			<uses_conveyors/>
 			<uses_submodels/>
 		</options>
 		<name>Economy</name>
 		<uuid>656dacef-005e-41a3-aedc-d19f6fd6e9f6</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="4.5" isee:build_number="4098" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
 		<status verified="false"/>
@@ -64,7 +64,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<isee:default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -258,7 +258,6 @@
 	<model name="Economy">
 		<variables>
 			<module name="GDP" isee:label="">
-				<format scale_by="auto"/>
 				<connect to="Finance.initial_nominal_GDP_growth_rate" from="GDP.initial_nominal_GDP_growth_rate"/>
 				<connect2 to="Finance.initial_nominal_GDP_growth_rate" from="GDP.initial_nominal_GDP_growth_rate"/>
 				<connect to="Circular_Flow.Nominal_GDP" from="GDP.Nominal_GDP"/>
@@ -345,7 +344,6 @@
 				<connect2 to="GDP.worker_consumption" from="Circular_Flow.worker_consumption"/>
 			</module>
 			<module name="Government" isee:label="">
-				<format scale_by="auto"/>
 				<connect to="GDP.bailouts" from="Government.bailouts"/>
 				<connect2 to="GDP.bailouts" from="Government.bailouts"/>
 				<connect to="Inflation.bailouts" from="Government.bailouts"/>
@@ -656,7 +654,6 @@
 				<connect2 to="Government.wealth_tax" from="Circular_Flow.wealth_tax"/>
 			</module>
 			<module name="Circular Flow" isee:label="">
-				<format scale_by="auto"/>
 				<connect to="Central_Bank_Policies.administrative_costs_of_providing_insurance" from="Circular_Flow.administrative_costs_of_providing_insurance"/>
 				<connect2 to="Central_Bank_Policies.administrative_costs_of_providing_insurance" from="Circular_Flow.administrative_costs_of_providing_insurance"/>
 				<connect to="Private_Insurance.average_private_debt_interest" from="Circular_Flow.average_private_debt_interest"/>
@@ -681,6 +678,8 @@
 				<connect2 to="Government.insurance_taxation" from="Circular_Flow.insurance_taxation"/>
 				<connect to="Employment.non_bank_profits_1" from="Circular_Flow.non_bank_profits"/>
 				<connect2 to="Employment.non_bank_profits_1" from="Circular_Flow.non_bank_profits"/>
+				<connect to="Finance.non_bank_profits" from="Circular_Flow.non_bank_profits"/>
+				<connect2 to="Finance.non_bank_profits" from="Circular_Flow.non_bank_profits"/>
 				<connect to="Inflation.non_bank_profits" from="Circular_Flow.non_bank_profits"/>
 				<connect2 to="Inflation.non_bank_profits" from="Circular_Flow.non_bank_profits"/>
 				<connect to="Finance.owner_savings_1" from="Circular_Flow.owner_savings"/>
@@ -811,7 +810,6 @@
 				<connect2 to="Circular_Flow.wealth_taxation_rate" from="Government_Regulations.wealth_tax_policy"/>
 			</module>
 			<module name="Finance" isee:label="">
-				<format scale_by="auto"/>
 				<connect to="Employment.actual_safe_investment_failure" from="Finance.actual_safe_investment_failure"/>
 				<connect2 to="Employment.actual_safe_investment_failure" from="Finance.actual_safe_investment_failure"/>
 				<connect to="Circular_Flow.bank_profit_payment_1" from="Finance.annual_bank_profit_payment"/>
@@ -946,6 +944,8 @@
 				<connect2 to="Finance.nominal_GDP_growth_rate" from="GDP.nominal_GDP_growth_rate"/>
 				<connect to="Finance.nominal_GDP_growth_rate_1" from="GDP.nominal_GDP_growth_rate"/>
 				<connect2 to="Finance.nominal_GDP_growth_rate_1" from="GDP.nominal_GDP_growth_rate"/>
+				<connect to="Finance.non_bank_profits" from="Circular_Flow.non_bank_profits"/>
+				<connect2 to="Finance.non_bank_profits" from="Circular_Flow.non_bank_profits"/>
 				<connect to="Finance.owner_savings_1" from="Circular_Flow.owner_savings"/>
 				<connect2 to="Finance.owner_savings_1" from="Circular_Flow.owner_savings"/>
 				<connect to="Finance.private_consumption_1" from="Circular_Flow.private_consumption"/>
@@ -984,7 +984,6 @@
 				<connect2 to="Finance.Worker_Savings_1" from="Circular_Flow.Worker_Savings"/>
 			</module>
 			<module name="Employment" isee:label="">
-				<format scale_by="auto"/>
 				<connect to="Circular_Flow.annual_aggregate_wages" from="Employment.annual_aggregate_wages"/>
 				<connect2 to="Circular_Flow.annual_aggregate_wages" from="Employment.annual_aggregate_wages"/>
 				<connect to="Government.Employed" from="Employment.Employed"/>
@@ -1091,7 +1090,6 @@
 				<connect2 to="Employment.working_age_population_2" from="Demographics.working_age_population"/>
 			</module>
 			<module name="Inflation" isee:label="">
-				<format scale_by="auto"/>
 				<connect to='Employment."inflation_adjustment_$_per_c$"' from='Inflation."inflation_adjustment_$_per_c$"'/>
 				<connect2 to='Employment."inflation_adjustment_$_per_c$"' from='Inflation."inflation_adjustment_$_per_c$"'/>
 				<connect to='Circular_Flow."inflation_adjustment_b$_per_bc$"' from='Inflation."inflation_adjustment_b$_per_bc$"'/>
@@ -1186,7 +1184,6 @@
 				<connect2 to="Inflation.wages_1" from="Circular_Flow.wages"/>
 			</module>
 			<module name="Innovation" isee:label="">
-				<format scale_by="auto"/>
 				<connect to="Finance.Firms_Innovation_Orientation_2" from="Innovation.Firms_Innovation_Orientation"/>
 				<connect2 to="Finance.Firms_Innovation_Orientation_2" from="Innovation.Firms_Innovation_Orientation"/>
 				<connect to="Innovation.Firms_Checking_Accounts_1" from="Circular_Flow.Firms_Checking_Accounts"/>
@@ -1196,7 +1193,6 @@
 				<eqn>GDP.Nominal_GDP[1] + GDP.&quot;Real_GDP_in_2021c$&quot;[1] + Circular_Flow.private_consumption[1] + Government.government_consumption[1] + Finance.total_investment[1] + Employment.annual_aggregate_wages[1] + Circular_Flow.Labour_share_of_GDP[1] + Employment.Employed[1] + Employment.Unemployed[1] + Employment.unemployment_rate[1] + Government.debt_to_GDP_ratio[1] + GDP.nominal_gdp_growth_rate_deviation_from_average_in_calibration_period_summed[1] + GDP.real_gdp_growth_rate_deviation_from_average_in_calibration_period_summed[1] + Inflation.gdp_difference[1] + Circular_Flow.bottom_40_share_of_real_income[1]</eqn>
 			</isee:placeholder>
 			<module name="Sea level rise Impacts\nand Adaptation" isee:label="" url="/Users/bschoenberg/code/WorldTrans/Frida/FRIDA_Modules/Sea level rise Impacts and Adaptation.itmx">
-				<format scale_by="auto"/>
 				<connect to="Sea_level_rise_Impacts_and_Adaptation.No_SLR_adaptation_strategy" from="Government_Regulations.No_SLR_adaptation_strategy"/>
 				<connect2 to="Sea_level_rise_Impacts_and_Adaptation.No_SLR_adaptation_strategy" from="Government_Regulations.No_SLR_adaptation_strategy"/>
 				<connect to="Sea_level_rise_Impacts_and_Adaptation.Protection_as_SLR_adaptation_strategy" from="Government_Regulations.Protection_as_SLR_adaptation_strategy"/>
@@ -1275,7 +1271,6 @@
 				<connect2 to="Sea_level_rise_costs_and_impacts.switch_sea_level_rise_relocation_damage" from="Climate.switch_sea_level_rise_relocation_cost_damage"/>
 			</module>
 			<module name="Private\nInsurance" isee:label="">
-				<format scale_by="auto"/>
 				<connect to="Finance.Insurance_Deposits" from="Private_Insurance.Insurance_Deposits"/>
 				<connect2 to="Finance.Insurance_Deposits" from="Private_Insurance.Insurance_Deposits"/>
 				<connect to="Circular_Flow.insurance_premiums" from="Private_Insurance.insurance_premiums"/>
@@ -1294,7 +1289,6 @@
 				<connect2 to="Private_Insurance.total_climate_caused_risky_defaults" from="Finance.total_climate_caused_risky_defaults"/>
 			</module>
 			<module name="Central Bank\nPolicies" isee:label="">
-				<format scale_by="auto"/>
 				<connect to="Finance.climate_induced_bankruptcies" from="Central_Bank_Policies.Central_Bank_insurance_payout"/>
 				<connect2 to="Finance.climate_induced_bankruptcies" from="Central_Bank_Policies.Central_Bank_insurance_payout"/>
 				<connect to="GDP.Central_Bank_insurance_payout" from="Central_Bank_Policies.Central_Bank_insurance_payout"/>
@@ -1338,52 +1332,13 @@
 			</module>
 		</variables>
 		<views>
-			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
-				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
-				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
-					<isee:series_styles>
-						<isee:series_style color="blue" thickness="1"/>
-						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#FF7F00" thickness="1"/>
-						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#FF007F" thickness="1"/>
-						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#C8C8C8" thickness="1"/>
-					</isee:series_styles>
-				</graph>
-				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
-				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
-				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
-				<slider color="#66CC66" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
-				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
-				<isee:sim_speed_slider color="black" background="white"/>
-				<isee:time_slider color="#E95F74" background="silver"/>
-				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
-				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
-				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
-				<isee:dropdown_input color="black" background="white" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
-				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
-				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
-				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
-				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
-				<lamp color="black" background="white" font_size="9pt"/>
-				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="11" show_numeric_value="true"/>
-				<isee:spatial_map color="black" background="white" font_size="12pt"/>
-				<isee:animation_object color="black" background="white" font_size="12pt"/>
-				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
-				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
-				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			<style>
+				<isee:loop_indicator text_align="left"/>
+				<isee:date_time_input background="white" font_size="10pt"/>
+				<isee:dropdown_input background="white"/>
+				<isee:data_manager_widget background="white" font_size="10pt"/>
+				<isee:chat_bot_widget background="white" font_size="10pt"/>
+				<gauge num_minor_ticks="11"/>
 			</style>
 			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="2" isee:page_rows="3" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style>
@@ -1816,7 +1771,6 @@ If the economy was strong last year (positive real GDP growth), the CB reduces i
 				<units>dmnl</units>
 			</aux>
 			<group name="Central Bank Investment Policy" run="false">
-				<format scale_by="auto"/>
 				<entity name='"initial_Firm-owned_Central_Bank_Deposit"'/>
 				<entity name="CB_firm_interest_payment"/>
 				<entity name="CB_investments_policy_stance"/>
@@ -1896,7 +1850,6 @@ Controls how quickly CB investment decreases when GDP is below target. It turns 
 				<units>dmnl</units>
 			</aux>
 			<group name="Central Bank Insurance" run="false">
-				<format scale_by="auto"/>
 				<entity name="administrative_costs_of_providing_insurance"/>
 				<entity name="Central_Bank_insurance_overhead_costs"/>
 				<entity name="Central_Bank_insurance_payout"/>
@@ -3620,7 +3573,6 @@ ELSE 0</eqn>
 				<units>year</units>
 			</aux>
 			<group name="Government Public Investment\nTaxation from\nProfit, Rent, Wealth" run="false">
-				<format scale_by="auto"/>
 				<entity name="actual_profit_tax_rate"/>
 				<entity name="actual_rent_tax_rate"/>
 				<entity name="actual_wealth_tax_rate"/>
@@ -3645,7 +3597,6 @@ ELSE 0</eqn>
 				<units>year</units>
 			</aux>
 			<group name="Government Public Investment\nTaxation from Wage" run="false">
-				<format scale_by="auto"/>
 				<entity name="additional_wage_tax_percentage_target_for_public_investments_policy"/>
 				<entity name="additional_Wage_Tax_Rate_for_public_investments_policy"/>
 				<entity name="change_in_additional_wage_tax_rate_for_policy"/>
@@ -7003,14 +6954,12 @@ Interface explosion stopper</doc>
 				<units>Mp/year</units>
 			</aux>
 			<group name="Impact of Public Investment\nPolicy to Hiring" run="false">
-				<format scale_by="auto"/>
 				<entity name="Central_Bank_investment"/>
 				<entity name="desired_additional_hires_due_to_CB_public_investment"/>
 				<entity name="desired_additional_hires_due_to_government_public_investment"/>
 				<entity name="extra_government_run_public_investment"/>
 			</group>
 			<group name="CB Policy impacts to firing" run="false">
-				<format scale_by="auto"/>
 				<entity name="CB_actual_safe_investment_failure"/>
 				<entity name="CB_safe_loan_defaults"/>
 				<entity name="CB_total_loan_defaults"/>
@@ -9883,7 +9832,7 @@ Markets panic, but not infinitely.</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>max_risk_premium_increase_rate+Risk_Premium</eqn>
+				<eqn>max_risk_premium_increase_rate*effect_of_affordability_on_risk_premium_increase+Risk_Premium</eqn>
 				<units>1/year</units>
 			</aux>
 			<aux name="max risk premium\nincrease rate">
@@ -10901,7 +10850,6 @@ average_private_debt_safe_interest</eqn>
 				<units>b$/year</units>
 			</aux>
 			<group name="Central Bank Investment - Policy Sector" run="false">
-				<format scale_by="auto"/>
 				<entity name="CB_actual_safe_investment_failure"/>
 				<entity name="CB_bad_investment"/>
 				<entity name="CB_bad_loan_defaults_from_from_interest"/>
@@ -10927,7 +10875,6 @@ average_private_debt_safe_interest</eqn>
 				<entity name="risky_interest_1"/>
 			</group>
 			<group name="Safe Loan Defaults Sector" run="false">
-				<format scale_by="auto"/>
 				<entity name="fraction_of_CB_safe_loans"/>
 				<entity name="total_safe_loans"/>
 				<entity name="total_safe_loans_defaults"/>
@@ -10970,13 +10917,11 @@ average_private_debt_safe_interest</eqn>
 				<units>b$/year</units>
 			</aux>
 			<group name="Public Investment impact\nto investment growth" run="false">
-				<format scale_by="auto"/>
 				<entity name="Central_Bank_investment"/>
 				<entity name="government_run_public_investment"/>
 				<entity name="Investment_growth_rate"/>
 			</group>
 			<group name="Impact of Insurance Policy\nto the perceived risky assets defaults" run="false">
-				<format scale_by="auto"/>
 				<entity name="climate_induced_bankruptcies"/>
 				<entity name="government_insurance_payout"/>
 				<entity name="insurance_paid_out_share_of_risky_defaults"/>
@@ -11079,9 +11024,47 @@ average_private_debt_safe_interest</eqn>
 				<eqn>0</eqn>
 				<units>dmnl</units>
 			</aux>
+			<aux name="non bank profits" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>b$/year</units>
+			</aux>
+			<aux name="highest risk premium\nfirms can afford">
+				<doc>The risk premium at which the interest that firms pay on their debt would use up everything they earn before paying interest.</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>MAX(0, non_bank_profits+firms_paying_interest-average_private_debt_safe_interest*(private_safe_bank_assets+risky_bank_assets+exploratory_bank_assets))/risky_bank_assets</eqn>
+				<units>1/year</units>
+			</aux>
+			<aux name="sharpness of effect of\naffordability on risk premium">
+				<doc>${Assumption}
+How late the slowdown sets in as the risk premium approaches the highest value firms can afford. A high value means that the premium is only affected close to that limit, and not in the calibration period.</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>4</eqn>
+				<range min="3" max="6"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="effect of affordability on\nrisk premium increase">
+				<doc>Banks raise the risk premium more slowly the closer it gets to what firms can pay out of their earnings, because a higher premium would then only lead to more defaults.</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>MAX(0, 1-(Risk_Premium/MAX(1e-6, highest_risk_premium_firms_can_afford))^sharpness_of_effect_of_affordability_on_risk_premium)</eqn>
+				<units>dmnl</units>
+			</aux>
 			<aux name="minimum reference bank\ninvestment growth rate">
-				<doc>Banks plan for at least the usual 2 percent inflation target, so that investment is maintained in real terms. Without a floor, the reference is only a smoothed copy of past growth and can never recover once growth reaches zero.</doc>
+				<doc>${Assumption}
+Banks plan for at least the usual 2 percent inflation target, so that investment is maintained in real terms. Without a floor, the reference is only a smoothed copy of past growth and can never recover once growth reaches zero.</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
 				<eqn>0.02</eqn>
+				<range min="0.01" max="0.03"/>
 				<units>1/year</units>
 			</aux>
 			<aux name="perceived normal\nsafe asset default rate">
@@ -11104,7 +11087,7 @@ average_private_debt_safe_interest</eqn>
 			</aux>
 		</variables>
 		<views>
-			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="7" isee:page_rows="9" isee:scroll_x="1222.5" isee:scroll_y="2557.5" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="7" isee:page_rows="9" isee:scroll_x="2166.67" isee:scroll_y="3084.17" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style>
 					<stock font_size="11pt"/>
 					<flow font_size="11pt"/>
@@ -13129,6 +13112,99 @@ SDG 10.5.1</text_box>
 					<from>total_climate_caused_risky_defaults</from>
 					<to>perceived_defaults_of_risky_assets_for_lending_standards</to>
 				</connector>
+				<aux x="775" y="2692" name="minimum reference bank\ninvestment growth rate"/>
+				<connector uid="823" angle="64.1773">
+					<from>minimum_reference_bank_investment_growth_rate</from>
+					<to>indicated_bank_investment_growth_rate</to>
+				</connector>
+				<aux x="1669.65" y="3310" name="perceived normal\nsafe asset default rate"/>
+				<connector uid="824" angle="86.7003">
+					<from>perceived_normal_safe_asset_default_rate</from>
+					<to>effect_of_safe_default_rate_on_lending_standards</to>
+				</connector>
+				<connector uid="825" angle="172">
+					<from>measured_default_rate_of_safe_assets</from>
+					<to>perceived_normal_safe_asset_default_rate</to>
+				</connector>
+				<connector uid="827" angle="90">
+					<from>
+						<alias uid="826"/>
+					</from>
+					<to>perceived_normal_safe_asset_default_rate</to>
+				</connector>
+				<aux x="1446" y="2964" name="perceived normal\nrisky asset default rate"/>
+				<connector uid="828" angle="42">
+					<from>perceived_normal_risky_asset_default_rate</from>
+					<to>effect_of_risky_default_rate_on_lending_standards</to>
+				</connector>
+				<connector uid="830" angle="338.344">
+					<from>
+						<alias uid="829"/>
+					</from>
+					<to>perceived_normal_risky_asset_default_rate</to>
+				</connector>
+				<connector uid="832" angle="24.1576">
+					<from>
+						<alias uid="831"/>
+					</from>
+					<to>perceived_normal_risky_asset_default_rate</to>
+				</connector>
+				<aux font_style="italic" font_weight="bold" x="2450" y="3290" name="non bank profits"/>
+				<aux x="2620" y="3400" name="highest risk premium\nfirms can afford"/>
+				<aux x="2620" y="3480" name="effect of affordability on\nrisk premium increase"/>
+				<aux label_side="right" x="2790" y="3440" name="sharpness of effect of\naffordability on risk premium"/>
+				<connector uid="838" angle="327.095">
+					<from>non_bank_profits</from>
+					<to>highest_risk_premium_firms_can_afford</to>
+				</connector>
+				<connector uid="839" angle="275.711">
+					<from>
+						<alias uid="833"/>
+					</from>
+					<to>highest_risk_premium_firms_can_afford</to>
+				</connector>
+				<connector uid="840" angle="218.357">
+					<from>
+						<alias uid="834"/>
+					</from>
+					<to>highest_risk_premium_firms_can_afford</to>
+				</connector>
+				<connector uid="841" angle="349.665">
+					<from>
+						<alias uid="835"/>
+					</from>
+					<to>highest_risk_premium_firms_can_afford</to>
+				</connector>
+				<connector uid="842" angle="9.6808">
+					<from>
+						<alias uid="836"/>
+					</from>
+					<to>highest_risk_premium_firms_can_afford</to>
+				</connector>
+				<connector uid="843" angle="270">
+					<from>highest_risk_premium_firms_can_afford</from>
+					<to>effect_of_affordability_on_risk_premium_increase</to>
+				</connector>
+				<connector uid="844" angle="193.241">
+					<from>sharpness_of_effect_of_affordability_on_risk_premium</from>
+					<to>effect_of_affordability_on_risk_premium_increase</to>
+				</connector>
+				<connector uid="845" angle="0">
+					<from>
+						<alias uid="837"/>
+					</from>
+					<to>effect_of_affordability_on_risk_premium_increase</to>
+				</connector>
+				<connector uid="846" angle="214.212">
+					<from>effect_of_affordability_on_risk_premium_increase</from>
+					<to>max_indicated_risk_premium</to>
+				</connector>
+				<connector uid="854" angle="202.932">
+					<from>
+						<alias uid="853"/>
+					</from>
+					<to>highest_risk_premium_firms_can_afford</to>
+				</connector>
 				<alias label_side="right" uid="27" x="2212.67" y="2150.55" width="18" height="18">
 					<of>loan_maturation_time</of>
 				</alias>
@@ -13334,52 +13410,33 @@ SDG 10.5.1</text_box>
 				<alias font_style="italic" font_weight="bold" uid="820" x="744.509" y="2387.47" width="18" height="18">
 					<of>&quot;Real_GDP_in_2021c$_1&quot;</of>
 				</alias>
-				<aux x="775" y="2692" name="minimum reference bank\ninvestment growth rate"/>
-				<connector uid="823" angle="64.1773">
-					<from>minimum_reference_bank_investment_growth_rate</from>
-					<to>indicated_bank_investment_growth_rate</to>
-				</connector>
-				<aux x="1669.65" y="3310" name="perceived normal\nsafe asset default rate"/>
-				<connector uid="824" angle="86.7003">
-					<from>perceived_normal_safe_asset_default_rate</from>
-					<to>effect_of_safe_default_rate_on_lending_standards</to>
-				</connector>
-				<connector uid="825" angle="172">
-					<from>measured_default_rate_of_safe_assets</from>
-					<to>perceived_normal_safe_asset_default_rate</to>
-				</connector>
-				<alias font_style="italic" x="1660.65" y="3411" width="18" height="18" uid="826">
+				<alias font_style="italic" uid="826" x="1660.65" y="3411" width="18" height="18">
 					<of>bank_reference_formation_time</of>
 				</alias>
-				<connector uid="827" angle="90">
-					<from>
-						<alias uid="826"/>
-					</from>
-					<to>perceived_normal_safe_asset_default_rate</to>
-				</connector>
-				<aux x="1446" y="2964" name="perceived normal\nrisky asset default rate"/>
-				<connector uid="828" angle="42">
-					<from>perceived_normal_risky_asset_default_rate</from>
-					<to>effect_of_risky_default_rate_on_lending_standards</to>
-				</connector>
-				<alias font_style="italic" x="1301" y="2901" width="18" height="18" uid="829">
+				<alias font_style="italic" uid="829" x="1301" y="2901" width="18" height="18">
 					<of>measured_default_rate_of_risky_assets_for_lending_standards</of>
 				</alias>
-				<connector uid="830" angle="338.344">
-					<from>
-						<alias uid="829"/>
-					</from>
-					<to>perceived_normal_risky_asset_default_rate</to>
-				</connector>
-				<alias font_style="italic" x="1301" y="3016" width="18" height="18" uid="831">
+				<alias font_style="italic" uid="831" x="1301" y="3016" width="18" height="18">
 					<of>bank_reference_formation_time</of>
 				</alias>
-				<connector uid="832" angle="24.1576">
-					<from>
-						<alias uid="831"/>
-					</from>
-					<to>perceived_normal_risky_asset_default_rate</to>
-				</connector>
+				<alias font_style="italic" uid="833" x="2600" y="3281" width="18" height="18">
+					<of>firms_paying_interest</of>
+				</alias>
+				<alias font_style="italic" uid="834" x="2750" y="3281" width="18" height="18">
+					<of>average_private_debt_safe_interest</of>
+				</alias>
+				<alias font_style="italic" uid="835" x="2441" y="3360" width="18" height="18">
+					<of>private_safe_bank_assets</of>
+				</alias>
+				<alias font_style="italic" uid="836" x="2441" y="3420" width="18" height="18">
+					<of>risky_bank_assets</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="837" x="2441" y="3480" width="18" height="18">
+					<of>Risk_Premium</of>
+				</alias>
+				<alias font_style="italic" uid="853" x="2741" y="3336" width="18" height="18">
+					<of>exploratory_bank_assets</of>
+				</alias>
 			</view>
 		</views>
 	</model>
@@ -13404,7 +13461,6 @@ This reflects current-year prices, showing the total economic activity in money 
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>private_consumption_1 + Investment_1 + Government_Spending_1</eqn>
-				<format scale_by="auto"/>
 				<units>b$/year</units>
 			</aux>
 			<aux name="time to measure\nGDP growth\nrate">
@@ -13933,7 +13989,6 @@ ELSE 0</eqn>
 				<units>bc$/year</units>
 			</flow>
 			<group name="Objective 2:\nMaximize NPV of Real GDP" run="false">
-				<format scale_by="auto"/>
 				<entity name="average_NPV_of_real_GDP"/>
 				<entity name="Cumulative_Discount_Exponent"/>
 				<entity name="discount_rate_accumulation"/>
@@ -14024,7 +14079,6 @@ ELSE 0</eqn>
 				<units>Year</units>
 			</aux>
 			<group name="Objective 3:\nMaximize Welfare of Real GDP" run="false">
-				<format scale_by="auto"/>
 				<entity name="average_Discounted_Welfare_of_Real_GDP"/>
 				<entity name="Cumulative_Welfare_Discount_Exponent"/>
 				<entity name="discounted_welfare"/>
@@ -16509,7 +16563,6 @@ It is a parameter governing how strongly the tax system responds when reserve im
 				<units>1/year</units>
 			</aux>
 			<group name="Government Insurance\nTaxation - Policy Structure" run="false">
-				<format scale_by="auto"/>
 				<entity name="bounded_indicated_government_insurance_taxation_rate"/>
 				<entity name="change_in_government_insurance_taxation_rate"/>
 				<entity name="Diagnostic_Government_Insurance_Reserve"/>
@@ -16540,7 +16593,6 @@ ELSE 0</eqn>
 				<units>b$/year</units>
 			</aux>
 			<group name="Government led Public\nInvestment - Policy Structure" run="false">
-				<format scale_by="auto"/>
 				<entity name="change_in_government_public_investment_policy"/>
 				<entity name="desired_profit_taxation_revenue_for_public_investments_policy"/>
 				<entity name="desired_rent_taxation_revenue_for_public_investments_policy"/>
@@ -17604,11 +17656,11 @@ ELSE
 				<units>bc$/Mp/year</units>
 			</aux>
 			<aux name="spending cut\nto contain debt">
-				<doc>The normal response of spending to debt is used up once debt reaches the end point of that effect. Beyond it further spending is cut in proportion to the overshoot relative to the debt to GDP target. Without this debt grows without limit once interest exceeds nominal growth.</doc>
+				<doc>The normal response of spending to debt is used up once debt reaches the end point of that effect. Beyond it further spending is cut more the larger the overshoot is relative to the debt to GDP target. The cut levels off, so it never takes all tax income; it takes half when the overshoot equals the target. Without this debt grows without limit once interest exceeds nominal growth.</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>smoothed_total_unallocated_public_tax_income*MAX(0, debt_to_GDP_ratio-effect_end_effect_of_debt_to_GDP_ratio_on_government_spending)/one_to_one_effect_of_debt_to_GDP_ratio_on_government_spending</eqn>
+				<eqn>smoothed_total_unallocated_public_tax_income*MAX(0, debt_to_GDP_ratio-effect_end_effect_of_debt_to_GDP_ratio_on_government_spending)/(MAX(0, debt_to_GDP_ratio-effect_end_effect_of_debt_to_GDP_ratio_on_government_spending)+one_to_one_effect_of_debt_to_GDP_ratio_on_government_spending)</eqn>
 				<units>b$/year</units>
 			</aux>
 		</variables>
@@ -20311,6 +20363,35 @@ ELSE
 					<from>public_expenditure</from>
 					<to>government_transfers_as_a_share_of_public_expenditure</to>
 				</connector>
+				<aux x="1122.5" y="683.833" name="spending cut\nto contain debt"/>
+				<connector uid="871" angle="308.945">
+					<from>spending_cut_to_contain_debt</from>
+					<to>public_expenditure_before_subsidies_and_interest_payments</to>
+				</connector>
+				<connector uid="873" angle="0">
+					<from>
+						<alias uid="872"/>
+					</from>
+					<to>spending_cut_to_contain_debt</to>
+				</connector>
+				<connector uid="875" angle="272.862">
+					<from>
+						<alias uid="874"/>
+					</from>
+					<to>spending_cut_to_contain_debt</to>
+				</connector>
+				<connector uid="877" angle="19.179">
+					<from>
+						<alias uid="876"/>
+					</from>
+					<to>spending_cut_to_contain_debt</to>
+				</connector>
+				<connector uid="879" angle="340.498">
+					<from>
+						<alias uid="878"/>
+					</from>
+					<to>spending_cut_to_contain_debt</to>
+				</connector>
 				<alias font_style="italic" label_side="right" label_angle="315" uid="73" x="1911.31" y="2437.55" width="18" height="18">
 					<of>baseline_interest</of>
 				</alias>
@@ -20513,47 +20594,18 @@ ELSE
 				<alias font_style="italic" font_weight="bold" uid="867" x="2691" y="160.083" width="18" height="18">
 					<of>Population</of>
 				</alias>
-				<aux x="1122.5" y="683.833" name="spending cut\nto contain debt"/>
-				<connector uid="871" angle="308.945">
-					<from>spending_cut_to_contain_debt</from>
-					<to>public_expenditure_before_subsidies_and_interest_payments</to>
-				</connector>
-				<alias font_style="italic" x="963.5" y="674.833" width="18" height="18" uid="872">
+				<alias font_style="italic" uid="872" x="963.5" y="674.833" width="18" height="18">
 					<of>debt_to_GDP_ratio</of>
 				</alias>
-				<connector uid="873" angle="0">
-					<from>
-						<alias uid="872"/>
-					</from>
-					<to>spending_cut_to_contain_debt</to>
-				</connector>
-				<alias font_style="italic" label_side="top" x="1109.33" y="591.5" width="18" height="18" uid="874">
+				<alias font_style="italic" label_side="top" uid="874" x="1109.33" y="591.5" width="18" height="18">
 					<of>effect_end_effect_of_debt_to_GDP_ratio_on_government_spending</of>
 				</alias>
-				<connector uid="875" angle="272.862">
-					<from>
-						<alias uid="874"/>
-					</from>
-					<to>spending_cut_to_contain_debt</to>
-				</connector>
-				<alias font_style="italic" x="921.833" y="741.5" width="18" height="18" uid="876">
+				<alias font_style="italic" uid="876" x="921.833" y="741.5" width="18" height="18">
 					<of>one_to_one_effect_of_debt_to_GDP_ratio_on_government_spending</of>
 				</alias>
-				<connector uid="877" angle="19.179">
-					<from>
-						<alias uid="876"/>
-					</from>
-					<to>spending_cut_to_contain_debt</to>
-				</connector>
-				<alias font_style="italic" label_side="top" x="913.5" y="604" width="18" height="18" uid="878">
+				<alias font_style="italic" label_side="top" uid="878" x="913.5" y="604" width="18" height="18">
 					<of>smoothed_total_unallocated_public_tax_income</of>
 				</alias>
-				<connector uid="879" angle="340.498">
-					<from>
-						<alias uid="878"/>
-					</from>
-					<to>spending_cut_to_contain_debt</to>
-				</connector>
 			</view>
 		</views>
 	</model>

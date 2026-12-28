@@ -3656,7 +3656,7 @@ effect_of_exhaustion_on_fossil_fuel_investment[Run,EnergySource] * (IF EnergySou
 					<dim name="Run"/>
 					<dim name="EnergySource"/>
 				</dimensions>
-				<eqn>MIN(backstop_energy_cost, MAX(1e-12, cost_to_build_per_unit[Run,EnergySource]*interpolated_historical_cost_adjustment[Run,EnergySource]))</eqn>
+				<eqn>MIN(backstop_energy_cost[Run], MAX(1e-12, cost_to_build_per_unit[Run,EnergySource]*interpolated_historical_cost_adjustment[Run,EnergySource]))</eqn>
 				<units>c$*Years/kWh</units>
 			</aux>
 			<aux name="pct of history">
@@ -4457,13 +4457,18 @@ OR EnergySource = EnergySource.Gas_fuel_extraction
 OR EnergySource = EnergySource.Coal_energy_conversion
 OR EnergySource = EnergySource.Oil_energy_conversion 
 OR EnergySource = EnergySource.Gas_energy_conversion) THEN
-MAX(0, MIN(1, (backstop_energy_cost-adjusted_cost[Run,EnergySource])/(backstop_energy_cost/2)))
+MAX(0, MIN(1, (backstop_energy_cost[Run]-adjusted_cost[Run,EnergySource])/(backstop_energy_cost[Run]/2)))
 ELSE 1</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="backstop energy cost">
-				<doc>Highest cost per unit used when comparing energy sources and averaging energy costs. Exhausted sources have a computed cost that goes to infinity because no amount of capital can replace the missing fuel; above this cost (roughly ten times the historical level) a source is no longer a real alternative and must not set the energy price.</doc>
+				<doc>${Assumption}
+Highest cost per unit used when comparing energy sources and averaging energy costs. Exhausted sources have a computed cost that goes to infinity because no amount of capital can replace the missing fuel; above this cost (roughly ten times the historical level) a source is no longer a real alternative and must not set the energy price.</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
 				<eqn>2</eqn>
+				<range min="1.5" max="4"/>
 				<units>c$*Years/kWh</units>
 			</aux>
 			<aux name="Fraction of crop\nproduction for energy" access="input">

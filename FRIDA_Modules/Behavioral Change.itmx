@@ -2056,7 +2056,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>relative_perceived_temperature_anomaly_information^(sensitivity_to_climate_information*CRP_climate_attribution_policy)</eqn>
+				<eqn>MAX(0.01, relative_perceived_temperature_anomaly_information)^(sensitivity_to_climate_information*CRP_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="sensitivity to climate information">
@@ -2094,7 +2094,7 @@ normal_sensitivity_to_climate_information</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>(relative_perceived_climate_extremes_exposure +
+				<eqn>MAX(0.01, relative_perceived_climate_extremes_exposure +
 relative_perceived_SLR_exposure)^(sensitivity_to_climatic_events_exposure*CRP_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
