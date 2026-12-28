@@ -363,6 +363,8 @@
 				<connect2 to="Fertilizer_Demand.Fossil_Fuel_Extraction_Productivity" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Productivity"/>
 				<connect to="Fertilizer_Demand.Fossil_Fuel_Extraction_Carbon" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon"/>
 				<connect2 to="Fertilizer_Demand.Fossil_Fuel_Extraction_Carbon" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon"/>
+				<connect to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
+				<connect2 to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
 				<connect to="Fertilizer_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect2 to="Fertilizer_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
@@ -1088,7 +1090,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
+				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(MIN(700, growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person))))</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="real GDP per person 1" access="input">
@@ -2054,7 +2056,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>relative_perceived_temperature_anomaly_information^(sensitivity_to_climate_information*CRP_climate_attribution_policy)</eqn>
+				<eqn>MAX(0.01, relative_perceived_temperature_anomaly_information)^(sensitivity_to_climate_information*CRP_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="sensitivity to climate information">
@@ -2092,7 +2094,7 @@ normal_sensitivity_to_climate_information</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>(relative_perceived_climate_extremes_exposure +
+				<eqn>MAX(0.01, relative_perceived_climate_extremes_exposure +
 relative_perceived_SLR_exposure)^(sensitivity_to_climatic_events_exposure*CRP_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
@@ -3071,7 +3073,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>initial_fertilizer_demand_in_1980*effect_of_GDP_per_capita_on_demand*effect_of_scarcity_on_demand*effect_of_cost_of_natural_gas_on_demand*effect_of_natural_gas_scarcity_on_accessibility</eqn>
+				<eqn>MAX(manure_fertilizer_use, initial_fertilizer_demand_in_1980*effect_of_GDP_per_capita_on_demand*effect_of_scarcity_on_demand*effect_of_cost_of_natural_gas_on_demand*effect_of_natural_gas_scarcity_on_accessibility)</eqn>
 				<units>MtN/year</units>
 			</aux>
 			<flow name="change in desired\ndemand from accessibility">
@@ -3196,7 +3198,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
+				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(MIN(700, growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person))))</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="reference weight\nof accessibility">
@@ -3480,7 +3482,7 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>1-Ratio_of_natural_gas_needed_for_fertilizer_over_natural_gas_production</eqn>
+				<eqn>MAX(0, 1-Ratio_of_natural_gas_needed_for_fertilizer_over_natural_gas_production)</eqn>
 				<units>Dimensionless</units>
 			</aux>
 			<aux name="share of man made fertilizer" access="input">
@@ -3489,6 +3491,13 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
+			</aux>
+			<aux name="manure fertilizer use" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>MtN/year</units>
 			</aux>
 		</variables>
 		<views>
@@ -4132,6 +4141,11 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<alias font_style="italic" uid="137" x="397.025" y="1516" width="18" height="18">
 					<of>total_yearly_consumption</of>
 				</alias>
+				<aux font_style="italic" font_weight="bold" x="469" y="860" name="manure fertilizer use"/>
+				<connector uid="150" angle="131.938">
+					<from>manure_fertilizer_use</from>
+					<to>indicated_demand_from_accessibility</to>
+				</connector>
 			</view>
 		</views>
 	</model>
@@ -4684,7 +4698,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
+				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(MIN(700, growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person))))</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="reference weight\nof accessibility">
@@ -5925,7 +5939,7 @@ Assumed to be similar to food demand, as the historical data does not constrain 
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
+				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(MIN(700, growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person))))</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="reference weight\nof accessibility">

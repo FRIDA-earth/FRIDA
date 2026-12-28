@@ -320,7 +320,7 @@ ELSE GF_forestation_policy</eqn>
 			<aux name="Moratorium on fossil energy year" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
-				<eqn>2150</eqn>
+				<eqn>3000</eqn>
 				<format precision="1"/>
 				<range min="2070" max="2150"/>
 				<units>Year</units>
@@ -881,7 +881,7 @@ ELSE GF_share_of_ccs_storage_costs_covered_by_the_government</eqn>
 			<aux name="central bank led investment\npolicy start year" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
-				<eqn>2175</eqn>
+				<eqn>3000</eqn>
 				<units>year</units>
 			</aux>
 			<group name="Climate-driven default\npublic investment policy" run="false">
@@ -898,7 +898,7 @@ ELSE GF_share_of_ccs_storage_costs_covered_by_the_government</eqn>
 			<aux name="government run investment\npolicy start year" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
-				<eqn>2175</eqn>
+				<eqn>3000</eqn>
 				<units>year</units>
 			</aux>
 			<aux name="fraction of public investments\nfinanced by taxation" access="output" isee:autocreated="true">

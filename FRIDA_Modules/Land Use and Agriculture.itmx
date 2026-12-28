@@ -575,6 +575,8 @@ This isn&apos;t in the uncertainty analysis b/c it needs to be integrated with t
 				<connect2 to="Biosphere_Indicators.man_made_fertilizer_use" from="Land_Nutrients.man_made_fertilizer_use"/>
 				<connect to="Emissions.man_made_fertilizer_use" from="Land_Nutrients.man_made_fertilizer_use"/>
 				<connect2 to="Emissions.man_made_fertilizer_use" from="Land_Nutrients.man_made_fertilizer_use"/>
+				<connect to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
+				<connect2 to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
 				<connect to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
 				<connect2 to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
 				<connect to="Crop.total_yearly_demand" from="Land_Nutrients.total_yearly_demand"/>
@@ -719,6 +721,8 @@ This isn&apos;t in the uncertainty analysis b/c it needs to be integrated with t
 				<connect2 to="Crop.today" from="Climate.climate_impact_stoptime"/>
 				<connect to="Crop.total_yearly_demand" from="Land_Nutrients.total_yearly_demand"/>
 				<connect2 to="Crop.total_yearly_demand" from="Land_Nutrients.total_yearly_demand"/>
+				<connect to="Energy_investments.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
+				<connect2 to="Energy_investments.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
 			</module>
 			<module name="Soil" isee:label="">
 				<connect to="Cropland_Carbon_Balance.cropland_landuse_fast_soil_carbon_input" from="cropland_soil_carbon.cropland_landuse_fast_soil_carbon_input"/>
@@ -10969,9 +10973,7 @@ ELSE
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>IF switch_irrigation_fraction_policy AND TIME &gt; start_year THEN irrigation_fraction_policy
-ELSE
-fraction_of_cropland_irrigated_indicated_by_GDP_per_person*effect_of_available_water_supply_on_land_irrigated</eqn>
+				<eqn>IF switch_irrigation_fraction_policy AND TIME &gt; start_year THEN irrigation_fraction_policy ELSE MIN(1, fraction_of_cropland_irrigated_indicated_by_GDP_per_person*effect_of_available_water_supply_on_land_irrigated)</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="effect of available\nwater supply on land\nirrigated">
@@ -13435,7 +13437,7 @@ From Calibration Data</doc>
 				<range min="20" max="25"/>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="manure fertilizer use">
+			<aux name="manure fertilizer use" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
